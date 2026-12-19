@@ -77,7 +77,7 @@ function load(){
   x.open("GET","https://docs.google.com/spreadsheets/d/"+ID+"/gviz/tq?tqx=out:csv&sheet=Affectation%20Auto&range=A5:H11&t="+new Date().getTime(),true);
   x.onreadystatechange=function(){
     if(x.readyState==4&&x.status==200){
-      var lines=x.responseText.trim().split("\n"),html="";
+      var lines=x.responseText.trim().split("\n"),html="",ticker="";
       for(var i=0;i<lines.length;i++){
         var c=lines[i].split('","');
         for(var j=0;j<c.length;j++)c[j]=c[j].replace(/"/g,"");
@@ -85,9 +85,11 @@ function load(){
         var bouton=(ville && ville!=="-")
           ? " <button class='btn-son' data-chauffeur='"+c[0]+"' data-ville='"+ville+"' onclick='parler(this)'>🔊</button>"
           : "";
+        ticker+=c[0]+" "+(ville=="-"?"Ghayeb":ville)+" &nbsp;&nbsp;•&nbsp;&nbsp; ";
         html+="<tr><td>"+c[0]+"</td><td class='dest'>"+ville+bouton+"</td><td class='pts'>"+(c[7]||0)+" pts</td><td>"+(c[5]||"Non")+"</td></tr>";
       }
       document.getElementById("rows").innerHTML=html;
+      var t=document.getElementById("ticker");if(t.dataset.txt!=ticker){t.dataset.txt=ticker;t.innerHTML=ticker+ticker;}
     }
   };
   x.send();
@@ -97,7 +99,7 @@ setInterval(load,30000);
 </script>
 
 <div style="position:fixed;bottom:0;left:0;width:100%;background:#e67e22;color:#fff;font-size:clamp(16px,2.4vw,26px);font-weight:bold;padding:10px 0;z-index:9999;">
-<marquee scrollamount="6">HABITAT ET SERVICES &nbsp;&nbsp;•&nbsp;&nbsp; Merci de respecter les horaires &nbsp;&nbsp;•&nbsp;&nbsp; Bonne journée à tous</marquee>
+<marquee id="ticker" scrollamount="10">HABITAT ET SERVICES</marquee>
 </div>
 </body>
 </html>
