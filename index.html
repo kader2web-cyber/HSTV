@@ -44,20 +44,22 @@ function parler(btn){
   "Tétouan":"تطوان","Tiflet":"تيفلت","Tit Mellil":"تيط مليل",
   "Youssoufia":"اليوسفية","Zaio":"زايو"
   };
+  var chauffeurs={
+  "Jedda":"جدة","Rachid":"رشيد","Said":"سعيد","Yahya":"يحيى",
+  "Zirari":"الزيراري","Souhail":"سوهيل","Mellouk":"مالوك"
+  };
   var ville=villes[btn.dataset.ville.trim()]||btn.dataset.ville;
+  var chauffeur=chauffeurs[btn.dataset.chauffeur.trim()]||btn.dataset.chauffeur;
+
   speechSynthesis.cancel();
-
-  var voix1=new SpeechSynthesisUtterance(btn.dataset.chauffeur);
-  voix1.lang="fr-FR"; voix1.rate=0.85;
-
-  var voix2=new SpeechSynthesisUtterance("غادي تمشي ل"+ville);
-  voix2.lang="ar-MA"; voix2.rate=0.85;
+  var voix=new SpeechSynthesisUtterance(chauffeur+"، غادي تمشي ل"+ville);
+  voix.lang="ar-MA";
+  voix.rate=0.85;
   var voixDispo=speechSynthesis.getVoices();
   for(var i=0;i<voixDispo.length;i++){
-    if(voixDispo[i].lang.indexOf("ar")===0){voix2.voice=voixDispo[i];break;}
+    if(voixDispo[i].lang.indexOf("ar")===0){voix.voice=voixDispo[i];break;}
   }
-  speechSynthesis.speak(voix1);
-  speechSynthesis.speak(voix2);
+  speechSynthesis.speak(voix);
 }
 
 function load(){
