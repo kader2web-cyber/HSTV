@@ -85,11 +85,12 @@ function load(){
         var bouton=(ville && ville!=="-")
           ? " <button class='btn-son' data-chauffeur='"+c[0]+"' data-ville='"+ville+"' onclick='parler(this)'>🔊</button>"
           : "";
-        ticker+=c[0]+" "+(ville=="-"?"Ghayeb":ville)+" &nbsp;&nbsp;•&nbsp;&nbsp; ";
+        if(ville=="-")ticker+=c[0]+" &nbsp;&nbsp;•&nbsp;&nbsp; ";
         html+="<tr><td>"+c[0]+"</td><td class='dest'>"+ville+bouton+"</td><td class='pts'>"+(c[7]||0)+" pts</td><td>"+(c[5]||"Non")+"</td></tr>";
       }
       document.getElementById("rows").innerHTML=html;
-      var t=document.getElementById("ticker");if(t.dataset.txt!=ticker){t.dataset.txt=ticker;t.innerHTML=ticker+ticker;}
+      var texte=ticker?"⚠️ HADOU GHAYBIN : "+ticker:"HABITAT ET SERVICES &nbsp;&nbsp;•&nbsp;&nbsp; Merci de respecter les horaires &nbsp;&nbsp;•&nbsp;&nbsp; ";
+      var t=document.getElementById("ticker");if(t.dataset.txt!=texte){t.dataset.txt=texte;t.innerHTML=texte+texte;}
     }
   };
   x.send();
