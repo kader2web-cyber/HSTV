@@ -81,7 +81,7 @@ function load(){
       for(var i=0;i<lines.length;i++){
         var c=lines[i].split('","');
         for(var j=0;j<c.length;j++)c[j]=c[j].replace(/"/g,"");
-        var ville=((c[5]||"").trim()=="Oui") ? "-" : (c[6]||"-").trim();
+        var ville=((c[5]||"").toLowerCase().indexOf("oui")>-1) ? "-" : (c[6]||"-").trim();
         var bouton=(ville && ville!=="-")
           ? " <button class='btn-son' data-chauffeur='"+c[0]+"' data-ville='"+ville+"' onclick='parler(this)'>🔊</button>"
           : "";
