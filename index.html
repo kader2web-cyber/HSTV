@@ -89,7 +89,7 @@ function load(){
         html+="<tr><td>"+c[0]+"</td><td class='dest'>"+ville+bouton+"</td><td class='pts'>"+(c[7]||0)+" pts</td><td>"+(c[5]||"Non")+"</td></tr>";
       }
       document.getElementById("rows").innerHTML=html;
-var texte=(ticker?"⚠️ ABSENTS AUJOURD'HUI : "+ticker:"")+"HABITAT ET SERVICES &nbsp;&nbsp;•&nbsp;&nbsp; Merci de respecter les horaires &nbsp;&nbsp;•&nbsp;&nbsp; Bonne journée à tous &nbsp;&nbsp;•&nbsp;&nbsp; ";
+var texte=(ticker?"⚠️ Absents Aujourd'hui : "+ticker:"")+"HABITAT ET SERVICES &nbsp;&nbsp;•&nbsp;&nbsp; Merci de respecter les horaires &nbsp;&nbsp;•&nbsp;&nbsp; Bonne journée à tous &nbsp;&nbsp;•&nbsp;&nbsp; ";
       var t=document.getElementById("ticker");if(t.dataset.txt!=texte){t.dataset.txt=texte;t.innerHTML=texte+texte;}
     }
   };
