@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>HS Chauffeurs TV</title>
+<style>
+body{background:#0f172a;color:#fff;font-family:Arial;margin:0;padding:30px}
+h1{font-size:42px;margin:0}
+#date{color:#38bdf8;font-size:24px;margin:10px 0 25px}
+table{width:100%;border-collapse:collapse;font-size:34px}
+th{color:#94a3b8;text-align:left;padding:15px}
+td{padding:18px 15px;background:#1e293b;border-bottom:8px solid #0f172a;font-weight:bold}
+.dest{color:#facc15}.pts{color:#4ade80}
+.btn-son{margin-left:12px;font-size:30px;background:#facc15;border:none;border-radius:50%;width:55px;height:55px;cursor:pointer;vertical-align:middle}
+</style>
+</head>
+<body>
+<h1>HABITAT ET SERVICES</h1>
+<div id="date">AFFECTATIONS</div>
+<table>
+<thead><tr><th>Chauffeur</th><th>Destination</th><th>Points mois</th><th>Ghayeb?</th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+
+<script>
+var ID="10dLt7eronme7kmRlFH3SclOg14fAcQZxpNkCoqQures";
+
+function parler(btn){
+  var villes={
+  "Agadir":"أكادير","Al Aaroui":"العروي","Arfoud":"أرفود","Azrou":"أزرو",
+  "Barrechid":"برشيد","Béni Mellal":"بني ملال","Berkane":"بركان","Bouaarfa":"بوعرفة",
+  "Bouknadel":"بوقنادل","Casablanca":"الدار البيضاء","El Hajeb":"الحاجب",
+  "El Jadid":"الجديدة","Errachidia":"الرشيدية","Fes":"فاس","Fnidq":"الفنيدق",
+  "Hoceima":"الحسيمة","Guercif":"جرسيف","Imzouren":"إمزورن","Jerada":"جرادة",
+  "Kenitra":"القنيطرة","Khénifra":"خنيفرة","Khmissat":"الخميسات","Khouribga":"خريبكة",
+  "Ksar lakbir":"القصر الكبير","Laâyoune Charq":"العيون الشرقية",
+  "Lafkih Ben Saleh":"الفقيه بن صالح","Larache":"العرائش","Lisasfa":"ليساسفة",
+  "Marrakech":"مراكش","Mehdya":"المهدية","Meknès":"مكناس","Midelt":"ميدلت",
+  "Missour":"ميسور","Mohammedia":"المحمدية","Moulay Bousselham":"مولاي بوسلهام",
+  "Nador":"الناظور","Oujda-Angad":"وجدة أنجاد","Rabat":"الرباط","Safi":"آسفي",
+  "Salé":"سلا","Sefrou":"صفرو","Settat":"سطات","Sidi Kasem":"سيدي قاسم",
+  "Sidi Slimane":"سيدي سليمان","Skhirate":"الصخيرات","Tahla":"تاهلة",
+  "Tanger":"طنجة","Taourirt":"تاوريرت","Taza":"تازة","Temara":"تمارة",
+  "Tétouan":"تطوان","Tiflet":"تيفلت","Tit Mellil":"تيط مليل",
+  "Youssoufia":"اليوسفية","Zaio":"زايو"
+  };
+  var ville=villes[btn.dataset.ville.trim()]||btn.dataset.ville;
+  speechSynthesis.cancel();
+
+  var voix1=new SpeechSynthesisUtterance(btn.dataset.chauffeur);
+  voix1.lang="fr-FR"; voix1.rate=0.85;
+
+  var voix2=new SpeechSynthesisUtterance("غادي تمشي ل"+ville);
+  voix2.lang="ar-MA"; voix2.rate=0.85;
+  var voixDispo=speechSynthesis.getVoices();
+  for(var i=0;i<voixDispo.length;i++){
+    if(voixDispo[i].lang.indexOf("ar")===0){voix2.voice=voixDispo[i];break;}
+  }
+  speechSynthesis.speak(voix1);
+  speechSynthesis.speak(voix2);
+}
+
+function load(){
+  document.getElementById("date").innerHTML="AFFECTATIONS - "+new Date().toLocaleDateString("fr-FR");
+  var x=new XMLHttpRequest();
+  x.open("GET","https://docs.google.com/spreadsheets/d/"+ID+"/gviz/tq?tqx=out:csv&sheet=Affectation%20Auto&range=A5:H11&t="+new Date().getTime(),true);
+  x.onreadystatechange=function(){
+    if(x.readyState==4&&x.status==200){
+      var lines=x.responseText.trim().split("\n"),html="";
+      for(var i=0;i<lines.length;i++){
+        var c=lines[i].split('","');
+        for(var j=0;j<c.length;j++)c[j]=c[j].replace(/"/g,"");
+        var ville=(c[6]||"-").trim();
+        var bouton=(ville && ville!=="-")
+          ? " <button class='btn-son' data-chauffeur='"+c[0]+"' data-ville='"+ville+"' onclick='parler(this)'>🔊</button>"
+          : "";
+        html+="<tr><td>"+c[0]+"</td><td class='dest'>"+ville+bouton+"</td><td class='pts'>"+(c[7]||0)+" pts</td><td>"+(c[5]||"Non")+"</td></tr>";
+      }
+      document.getElementById("rows").innerHTML=html;
+    }
+  };
+  x.send();
+}
+load();
+setInterval(load,30000);
+</script>
+
+<div style="position:fixed;bottom:0;left:0;width:100%;background:#e67e22;color:#fff;font-size:26px;font-weight:bold;padding:10px 0;z-index:9999;">
+<marquee scrollamount="6">HABITAT ET SERVICES &nbsp;&nbsp;•&nbsp;&nbsp; Merci de respecter les horaires &nbsp;&nbsp;•&nbsp;&nbsp; Bonne journée à tous</marquee>
+</div>
+</body>
+</html>
