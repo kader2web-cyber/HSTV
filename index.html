@@ -32,10 +32,31 @@ td{padding:0.8vh 10px;background:#1e293b;border-bottom:6px solid #0f172a;font-we
 <script>
 var ID="1j_QsditWIAcLzdoICpJ2JeJnIxeZ8Ex89lQILyVl23w";
 function parler(btn){
+  var villes={"Agadir":"أكادير","Al Aaroui":"العروي","Arfoud":"أرفود","Azrou":"أزرو","Barrechid":"برشيد","Béni Mellal":"بني ملال","Berkane":"بركان","Bouaarfa":"بوعرفة","Bouknadel":"بوقنادل","Casablanca":"الدار البيضاء","El Hajeb":"الحاجب","El Jadid":"الجديدة","Errachidia":"الرشيدية","Fes":"فاس","Fnidq":"الفنيدق","Hoceima":"الحسيمة","Guercif":"جرسيف","Imzouren":"إمزورن","Jerada":"جرادة","Kenitra":"القنيطرة","Khénifra":"خنيفرة","Khmissat":"الخميسات","Khouribga":"خريبكة","Ksar lakbir":"القصر الكبير","Laâyoune Charq":"العيون الشرقية","Lafkih Ben Saleh":"الفقيه بن صالح","Larache":"العرائش","Lisasfa":"ليساسفة","Marrakech":"مراكش","Mehdya":"المهدية","Meknès":"مكناس","Midelt":"ميدلت","Missour":"ميسور","Mohammedia":"المحمدية","Moulay Bousselham":"مولاي بوسلهام","Nador":"الناظور","Oujda-Angad":"وجدة أنجاد","Rabat":"الرباط","Safi":"آسفي","Salé":"سلا","Sefrou":"صفرو","Settat":"سطات","Sidi Kasem":"سيدي قاسم","Sidi Slimane":"سيدي سليمان","Skhirate":"الصخيرات","Tahla":"تاهلة","Tanger":"طنجة","Taourirt":"تاوريرت","Taza":"تازة","Temara":"تمارة","Tétouan":"تطوان","Tiflet":"تيفلت","Tit Mellil":"تيط مليل","Youssoufia":"اليوسفية","Zaio":"زايو"};
+  var chauffeurs={"Jedda":"جدة رشيد","Rachid":"رشيد صبيبيح","Said":"سعيد صبيبيح","Yahya":"يحيى","Zirari":"عبدالرحمان الزيراري","Souhail":"سوهيل","Mellouk":"التاهلاوي مالوك"};
+  var ville=villes[btn.dataset.ville.trim()]||btn.dataset.ville;
+  var chauffeur=chauffeurs[btn.dataset.chauffeur.trim()]||btn.dataset.chauffeur;
+  var texte=chauffeur+"، غادي تمشي ل"+ville;
   var p=document.getElementById("player");
-  p.src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
-  p.play().then(function(){alert("MP3 khdam");})
-  .catch(function(e){alert("MP3: "+e.name);});
+  btn.textContent="⏳";
+  fetch("https://api.ttsfree.online/sounds",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({voice:"ar-AE",text:texte,engine:"google"})})
+  .then(function(r){return r.json();})
+  .then(function(d){
+    var id=d.id||d._id||(d.data&&d.data.id);
+    if(!id){alert(JSON.stringify(d));btn.textContent="🔊";return;}
+    var tries=0;
+    (function check(){
+      fetch("https://api.ttsfree.online/sounds/"+id)
+      .then(function(r){return r.json();})
+      .then(function(s){
+        var url=s.url||s.audio_url||s.file_url||(s.data&&s.data.url);
+        if(url){btn.textContent="🔊";p.src=url;p.play();}
+        else if(++tries<10)setTimeout(check,1000);
+        else{alert(JSON.stringify(s));btn.textContent="🔊";}
+      });
+    })();
+  })
+  .catch(function(e){alert("Erreur: "+e.message);btn.textContent="🔊";});
 }
 function load(){
   document.getElementById("date").innerHTML="AFFECTATIONS - "+new Date().toLocaleDateString("fr-FR");
