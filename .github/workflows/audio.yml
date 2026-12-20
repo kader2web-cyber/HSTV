@@ -1,0 +1,30 @@
+name: Audio
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install edge-tts
+      - run: |
+          mkdir -p audio
+          python3 - << 'PY'
+          import asyncio, edge_tts
+          voix="ar-MA-JamalNeural"
+          chauffeurs={"Jedda":"جدة رشيد، غادي تمشي إلى","Rachid":"رشيد صبيبيح، غادي تمشي إلى","Said":"سعيد صبيبيح، غادي تمشي إلى","Yahya":"يحيى، غادي تمشي إلى","Zirari":"عبدالرحمان الزيراري، غادي تمشي إلى","Souhail":"سوهيل، غادي تمشي إلى","Mellouk":"التاهلاوي مالوك، غادي تمشي إلى"}
+          villes={"Agadir":"أكادير","Al Aaroui":"العروي","Arfoud":"أرفود","Azrou":"أزرو","Barrechid":"برشيد","Béni Mellal":"بني ملال","Berkane":"بركان","Bouaarfa":"بوعرفة","Bouknadel":"بوقنادل","Casablanca":"الدار البيضاء","El Hajeb":"الحاجب","El Jadid":"الجديدة","Errachidia":"الرشيدية","Fes":"فاس","Fnidq":"الفنيدق","Hoceima":"الحسيمة","Guercif":"جرسيف","Imzouren":"إمزورن","Jerada":"جرادة","Kenitra":"القنيطرة","Khénifra":"خنيفرة","Khmissat":"الخميسات","Khouribga":"خريبكة","Ksar lakbir":"القصر الكبير","Laâyoune Charq":"العيون الشرقية","Lafkih Ben Saleh":"الفقيه بن صالح","Larache":"العرائش","Lisasfa":"ليساسفة","Marrakech":"مراكش","Mehdya":"المهدية","Meknès":"مكناس","Midelt":"ميدلت","Missour":"ميسور","Mohammedia":"المحمدية","Moulay Bousselham":"مولاي بوسلهام","Nador":"الناظور","Oujda-Angad":"وجدة أنجاد","Rabat":"الرباط","Safi":"آسفي","Salé":"سلا","Sefrou":"صفرو","Settat":"سطات","Sidi Kasem":"سيدي قاسم","Sidi Slimane":"سيدي سليمان","Skhirate":"الصخيرات","Tahla":"تاهلة","Tanger":"طنجة","Taourirt":"تاوريرت","Taza":"تازة","Temara":"تمارة","Tétouan":"تطوان","Tiflet":"تيفلت","Tit Mellil":"تيط مليل","Youssoufia":"اليوسفية","Zaio":"زايو"}
+          async def main():
+              for nom,texte in chauffeurs.items():
+                  await edge_tts.Communicate(texte,voix).save(f"audio/chauffeur_{nom}.mp3")
+              for nom,texte in villes.items():
+                  await edge_tts.Communicate(texte,voix).save(f"audio/ville_{nom}.mp3")
+          asyncio.run(main())
+          PY
+      - run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add audio
+          git commit -m "audio" || echo "rien"
+          git push
