@@ -33,21 +33,20 @@ td{padding:0.8vh 10px;background:#1e293b;border-bottom:6px solid #0f172a;font-we
 var ID="1j_QsditWIAcLzdoICpJ2JeJnIxeZ8Ex89lQILyVl23w";
 function parler(btn){
   var villes={"Agadir":"أكادير","Al Aaroui":"العروي","Arfoud":"أرفود","Azrou":"أزرو","Barrechid":"برشيد","Béni Mellal":"بني ملال","Berkane":"بركان","Bouaarfa":"بوعرفة","Bouknadel":"بوقنادل","Casablanca":"الدار البيضاء","El Hajeb":"الحاجب","El Jadid":"الجديدة","Errachidia":"الرشيدية","Fes":"فاس","Fnidq":"الفنيدق","Hoceima":"الحسيمة","Guercif":"جرسيف","Imzouren":"إمزورن","Jerada":"جرادة","Kenitra":"القنيطرة","Khénifra":"خنيفرة","Khmissat":"الخميسات","Khouribga":"خريبكة","Ksar lakbir":"القصر الكبير","Laâyoune Charq":"العيون الشرقية","Lafkih Ben Saleh":"الفقيه بن صالح","Larache":"العرائش","Lisasfa":"ليساسفة","Marrakech":"مراكش","Mehdya":"المهدية","Meknès":"مكناس","Midelt":"ميدلت","Missour":"ميسور","Mohammedia":"المحمدية","Moulay Bousselham":"مولاي بوسلهام","Nador":"الناظور","Oujda-Angad":"وجدة أنجاد","Rabat":"الرباط","Safi":"آسفي","Salé":"سلا","Sefrou":"صفرو","Settat":"سطات","Sidi Kasem":"سيدي قاسم","Sidi Slimane":"سيدي سليمان","Skhirate":"الصخيرات","Tahla":"تاهلة","Tanger":"طنجة","Taourirt":"تاوريرت","Taza":"تازة","Temara":"تمارة","Tétouan":"تطوان","Tiflet":"تيفلت","Tit Mellil":"تيط مليل","Youssoufia":"اليوسفية","Zaio":"زايو"};
-  var chauffeurs={"Jedda":"جدة","Rachid":"رشيد","Said":"سعيد","Yahya":"يحيى","Zirari":"الزيراري","Souhail":"سوهيل","Mellouk":"مالوك"};
+  var chauffeurs={"Jedda":"جدة رشيد","Rachid":"رشيد صبيبيح","Said":"سعيد صبيبيح","Yahya":"يحيى","Zirari":"عبدالرحمان الزيراري","Souhail":"سوهيل","Mellouk":"التاهلاوي مالوك"};
   var ville=villes[btn.dataset.ville.trim()]||btn.dataset.ville;
   var chauffeur=chauffeurs[btn.dataset.chauffeur.trim()]||btn.dataset.chauffeur;
   var texte=chauffeur+"، غادي تمشي ل"+ville;
   var p=document.getElementById("player");
-  p.pause();
   p.referrerPolicy="no-referrer";
   p.src="https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=ar&client=gtx&q="+encodeURIComponent(texte);
   p.load();
   var pr=p.play();
-  if(pr)pr.catch(function(){
-    p.src="https://translate.google.com/translate_tts?ie=UTF-8&tl=ar&client=gtx&q="+encodeURIComponent(texte);
+  if(pr)pr.catch(function(e){
+    p.src="https://code.responsivevoice.org/getvoice.php?t="+encodeURIComponent(texte)+"&tl=ar&sv=g1&pitch=0.5&rate=0.5&vol=1";
     p.load();
     var pr2=p.play();
-    if(pr2)pr2.catch(function(){});
+    if(pr2)pr2.catch(function(e2){alert("Erreur audio: "+e2.name+" - "+e2.message);});
   });
 }
 function load(){
