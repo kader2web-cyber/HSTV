@@ -39,19 +39,24 @@ function parler(btn){
   var texte=chauffeur+"، غادي تمشي ل"+ville;
   var p=document.getElementById("player");
   var domaines=["translate.googleapis.com","translate.google.com","translate.google.co.ma","translate.google.fr","translate.google.be"];
-  var essai=0;
+  var essai=0,demarre=false,enCours=false;
+  p.pause();
+  p.onplaying=function(){demarre=true;};
   function tenter(){
+    if(demarre||enCours)return;
     if(essai>=domaines.length){
       var u=new SpeechSynthesisUtterance(texte);u.lang="ar-MA";u.rate=0.85;speechSynthesis.speak(u);return;
     }
+    enCours=true;
     p.referrerPolicy="no-referrer";
-    p.src="https://"+domaines[essai]+"/translate_tts?ie=UTF-8&tl=ar&client=gtx&q="+encodeURIComponent(texte)+"&x="+Date.now();
+    p.src="https://"+domaines[essai]+"/translate_tts?ie=UTF-8&tl=ar&client=gtx&q="+encodeURIComponent(texte);
     essai++;
     p.load();
     var pr=p.play();
-    if(pr)pr.catch(function(){setTimeout(tenter,400);});
+    if(pr)pr.then(function(){demarre=true;enCours=false;}).catch(function(){enCours=false;if(!demarre)setTimeout(tenter,400);});
+    else enCours=false;
   }
-  p.onerror=function(){setTimeout(tenter,400);};
+  p.onerror=function(){enCours=false;if(!demarre)setTimeout(tenter,400);};
   tenter();
 }
 function load(){
