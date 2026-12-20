@@ -27,7 +27,7 @@ td{padding:0.8vh 10px;background:#1e293b;border-bottom:6px solid #0f172a;font-we
 <thead><tr><th>Chauffeur</th><th>Destination</th><th>Points mois</th><th>Ghayeb?</th></tr></thead>
 <tbody id="rows"></tbody>
 </table>
-<audio id="player" referrerpolicy="no-referrer"></audio>
+<audio id="player"></audio>
 <div id="tickerbar"><marquee id="ticker" scrollamount="10">HABITAT ET SERVICES</marquee></div>
 <script>
 var ID="1j_QsditWIAcLzdoICpJ2JeJnIxeZ8Ex89lQILyVl23w";
@@ -37,17 +37,20 @@ function parler(btn){
   var ville=villes[btn.dataset.ville.trim()]||btn.dataset.ville;
   var chauffeur=chauffeurs[btn.dataset.chauffeur.trim()]||btn.dataset.chauffeur;
   var texte=chauffeur+"، غادي تمشي ل"+ville;
-  var p=document.getElementById("player");
-  p.referrerPolicy="no-referrer";
-  p.src="https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=ar&client=gtx&q="+encodeURIComponent(texte);
-  p.load();
-  var pr=p.play();
-  if(pr)pr.catch(function(e){
-    p.src="https://code.responsivevoice.org/getvoice.php?t="+encodeURIComponent(texte)+"&tl=ar&sv=g1&pitch=0.5&rate=0.5&vol=1";
-    p.load();
-    var pr2=p.play();
-    if(pr2)pr2.catch(function(e2){alert("Erreur audio: "+e2.name+" - "+e2.message);});
-  });
+  var google="https://translate.google.com/translate_tts?ie=UTF-8&tl=ar&client=tw-ob&q="+encodeURIComponent(texte);
+  var sources=[
+    "https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(google),
+    "https://api.allorigins.win/raw?url="+encodeURIComponent(google),
+    google
+  ];
+  var p=document.getElementById("player"),i=0;
+  function essayer(){
+    if(i>=sources.length){alert("Sawt ma khdamch, 3awed klik");return;}
+    p.src=sources[i];i++;
+    p.play().catch(function(){essayer();});
+  }
+  p.onerror=function(){essayer();};
+  essayer();
 }
 function load(){
   document.getElementById("date").innerHTML="AFFECTATIONS - "+new Date().toLocaleDateString("fr-FR");
