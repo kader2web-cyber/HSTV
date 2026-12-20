@@ -39,17 +39,21 @@ function parler(btn){
   var texte=chauffeur+"، غادي تمشي ل"+ville;
   var google="https://translate.google.com/translate_tts?ie=UTF-8&tl=ar&client=tw-ob&q="+encodeURIComponent(texte);
   var sources=[
+    "https://fanyi.baidu.com/gettts?lan=ar&spd=3&source=web&text="+encodeURIComponent(texte),
     "https://api.codetabs.com/v1/proxy?quest="+encodeURIComponent(google),
     "https://api.allorigins.win/raw?url="+encodeURIComponent(google),
     google
   ];
-  var p=document.getElementById("player"),i=0;
+  var p=document.getElementById("player"),i=0,occupe=false;
   function essayer(){
-    if(i>=sources.length){alert("Sawt ma khdamch, 3awed klik");return;}
+    if(occupe)return;
+    if(i>=sources.length){alert("Sawt ma khdamch");return;}
+    occupe=true;
     p.src=sources[i];i++;
-    p.play().catch(function(){essayer();});
+    var pr=p.play();
+    if(pr)pr.then(function(){occupe=false;}).catch(function(){occupe=false;essayer();});
   }
-  p.onerror=function(){essayer();};
+  p.onerror=function(){occupe=false;essayer();};
   essayer();
 }
 function load(){
