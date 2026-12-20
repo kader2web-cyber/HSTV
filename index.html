@@ -38,26 +38,16 @@ function parler(btn){
   var chauffeur=chauffeurs[btn.dataset.chauffeur.trim()]||btn.dataset.chauffeur;
   var texte=chauffeur+"، غادي تمشي ل"+ville;
   var p=document.getElementById("player");
-  var domaines=["translate.googleapis.com","translate.google.com","translate.google.co.ma","translate.google.fr","translate.google.be"];
-  var essai=0,demarre=false,enCours=false;
-  p.pause();
-  p.onplaying=function(){demarre=true;};
-  function tenter(){
-    if(demarre||enCours)return;
-    if(essai>=domaines.length){
-      var u=new SpeechSynthesisUtterance(texte);u.lang="ar-MA";u.rate=0.85;speechSynthesis.speak(u);return;
-    }
-    enCours=true;
-    p.referrerPolicy="no-referrer";
-    p.src="https://"+domaines[essai]+"/translate_tts?ie=UTF-8&tl=ar&client=gtx&q="+encodeURIComponent(texte);
-    essai++;
+  p.referrerPolicy="no-referrer";
+  p.src="https://translate.googleapis.com/translate_tts?ie=UTF-8&tl=ar&client=gtx&q="+encodeURIComponent(texte);
+  p.load();
+  var pr=p.play();
+  if(pr)pr.catch(function(e){
+    p.src="https://code.responsivevoice.org/getvoice.php?t="+encodeURIComponent(texte)+"&tl=ar&sv=g1&pitch=0.5&rate=0.5&vol=1";
     p.load();
-    var pr=p.play();
-    if(pr)pr.then(function(){demarre=true;enCours=false;}).catch(function(){enCours=false;if(!demarre)setTimeout(tenter,400);});
-    else enCours=false;
-  }
-  p.onerror=function(){enCours=false;if(!demarre)setTimeout(tenter,400);};
-  tenter();
+    var pr2=p.play();
+    if(pr2)pr2.catch(function(e2){alert("Erreur audio: "+e2.name+" - "+e2.message);});
+  });
 }
 function load(){
   document.getElementById("date").innerHTML="AFFECTATIONS - "+new Date().toLocaleDateString("fr-FR");
