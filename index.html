@@ -1,10 +1,11 @@
 let currentAudio = null;
-
+<script>
 function speak(text){
   if(currentAudio){
     currentAudio.pause();
     currentAudio = null;
   }
+</script>
   const url = "https://translate.google.com/translate_tts?ie=UTF-8&tl=fr&client=tw-ob&q=" + encodeURIComponent(text);
   currentAudio = new Audio(url);
   currentAudio.play().catch(function(){
