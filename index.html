@@ -16,12 +16,7 @@ td{padding:0.8vh 10px;background:#1e293b;border-bottom:6px solid #0f172a;font-we
 .dest{color:#facc15;position:relative;padding-right:65px}.pts{color:#4ade80;white-space:nowrap}
 .btn-son{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:clamp(16px,2.8vmin,30px);background:#facc15;border:none;border-radius:50%;width:clamp(34px,5vmin,55px);height:clamp(34px,5vmin,55px);cursor:pointer}
 #tickerbar{flex:none;margin:1vh -2vw 0;background:#e67e22;color:#fff;font-size:clamp(15px,3vmin,26px);font-weight:bold;padding:1.2vh 0}
-@media(max-width:600px){
-  body{padding:12px 8px 0}
-  th,td{padding:6px 5px}
-  .dest{padding-right:46px}
-  #tickerbar{margin:8px -8px 0}
-}
+@media(max-width:600px){body{padding:12px 8px 0}th,td{padding:6px 5px}.dest{padding-right:46px}#tickerbar{margin:8px -8px 0}}
 </style>
 </head>
 <body>
@@ -32,55 +27,23 @@ td{padding:0.8vh 10px;background:#1e293b;border-bottom:6px solid #0f172a;font-we
 <tbody id="rows"></tbody>
 </table>
 <div id="tickerbar"><marquee id="ticker" scrollamount="10">HABITAT ET SERVICES</marquee></div>
-
 <script>
 var ID="1j_QsditWIAcLzdoICpJ2JeJnIxeZ8Ex89lQILyVl23w";
 var currentAudio=null;
-
 function parler(btn){
-  var villes={
-  "Agadir":"أكادير","Al Aaroui":"العروي","Arfoud":"أرفود","Azrou":"أزرو",
-  "Barrechid":"برشيد","Béni Mellal":"بني ملال","Berkane":"بركان","Bouaarfa":"بوعرفة",
-  "Bouknadel":"بوقنادل","Casablanca":"الدار البيضاء","El Hajeb":"الحاجب",
-  "El Jadid":"الجديدة","Errachidia":"الرشيدية","Fes":"فاس","Fnidq":"الفنيدق",
-  "Hoceima":"الحسيمة","Guercif":"جرسيف","Imzouren":"إمزورن","Jerada":"جرادة",
-  "Kenitra":"القنيطرة","Khénifra":"خنيفرة","Khmissat":"الخميسات","Khouribga":"خريبكة",
-  "Ksar lakbir":"القصر الكبير","Laâyoune Charq":"العيون الشرقية",
-  "Lafkih Ben Saleh":"الفقيه بن صالح","Larache":"العرائش","Lisasfa":"ليساسفة",
-  "Marrakech":"مراكش","Mehdya":"المهدية","Meknès":"مكناس","Midelt":"ميدلت",
-  "Missour":"ميسور","Mohammedia":"المحمدية","Moulay Bousselham":"مولاي بوسلهام",
-  "Nador":"الناظور","Oujda-Angad":"وجدة أنجاد","Rabat":"الرباط","Safi":"آسفي",
-  "Salé":"سلا","Sefrou":"صفرو","Settat":"سطات","Sidi Kasem":"سيدي قاسم",
-  "Sidi Slimane":"سيدي سليمان","Skhirate":"الصخيرات","Tahla":"تاهلة",
-  "Tanger":"طنجة","Taourirt":"تاوريرت","Taza":"تازة","Temara":"تمارة",
-  "Tétouan":"تطوان","Tiflet":"تيفلت","Tit Mellil":"تيط مليل",
-  "Youssoufia":"اليوسفية","Zaio":"زايو"
-  };
-  var chauffeurs={
-  "Jedda":"جدة رشيد","Rachid":"رشيد صبيبيح","Said":"سعيد صبيبيح","Yahya":"يحيى",
-  "Zirari":"عبدالرحمان الزيراري","Souhail":"سوهيل","Mellouk":"التاهلاوي مالوك"
-  };
+  var villes={"Agadir":"أكادير","Al Aaroui":"العروي","Arfoud":"أرفود","Azrou":"أزرو","Barrechid":"برشيد","Béni Mellal":"بني ملال","Berkane":"بركان","Bouaarfa":"بوعرفة","Bouknadel":"بوقنادل","Casablanca":"الدار البيضاء","El Hajeb":"الحاجب","El Jadid":"الجديدة","Errachidia":"الرشيدية","Fes":"فاس","Fnidq":"الفنيدق","Hoceima":"الحسيمة","Guercif":"جرسيف","Imzouren":"إمزورن","Jerada":"جرادة","Kenitra":"القنيطرة","Khénifra":"خنيفرة","Khmissat":"الخميسات","Khouribga":"خريبكة","Ksar lakbir":"القصر الكبير","Laâyoune Charq":"العيون الشرقية","Lafkih Ben Saleh":"الفقيه بن صالح","Larache":"العرائش","Lisasfa":"ليساسفة","Marrakech":"مراكش","Mehdya":"المهدية","Meknès":"مكناس","Midelt":"ميدلت","Missour":"ميسور","Mohammedia":"المحمدية","Moulay Bousselham":"مولاي بوسلهام","Nador":"الناظور","Oujda-Angad":"وجدة أنجاد","Rabat":"الرباط","Safi":"آسفي","Salé":"سلا","Sefrou":"صفرو","Settat":"سطات","Sidi Kasem":"سيدي قاسم","Sidi Slimane":"سيدي سليمان","Skhirate":"الصخيرات","Tahla":"تاهلة","Tanger":"طنجة","Taourirt":"تاوريرت","Taza":"تازة","Temara":"تمارة","Tétouan":"تطوان","Tiflet":"تيفلت","Tit Mellil":"تيط مليل","Youssoufia":"اليوسفية","Zaio":"زايو"};
+  var chauffeurs={"Jedda":"جدة رشيد","Rachid":"رشيد صبيبيح","Said":"سعيد صبيبيح","Yahya":"يحيى","Zirari":"عبدالرحمان الزيراري","Souhail":"سوهيل","Mellouk":"التاهلاوي مالوك"};
   var ville=villes[btn.dataset.ville.trim()]||btn.dataset.ville;
   var chauffeur=chauffeurs[btn.dataset.chauffeur.trim()]||btn.dataset.chauffeur;
   var texte=chauffeur+"، غادي تمشي ل"+ville;
-
   if(currentAudio){currentAudio.pause();currentAudio=null;}
   if(window.speechSynthesis)speechSynthesis.cancel();
-
-  var url="https://translate.google.com/translate_tts?ie=UTF-8&tl=ar&client=tw-ob&q="+encodeURIComponent(texte);
+  var url="https://api.streamelements.com/kappa/v2/speech?voice=Zeina&text="+encodeURIComponent(texte);
   currentAudio=new Audio(url);
   currentAudio.play().catch(function(){
-    var voix=new SpeechSynthesisUtterance(texte);
-    voix.lang="ar-MA";
-    voix.rate=0.85;
-    var voixDispo=speechSynthesis.getVoices();
-    for(var i=0;i<voixDispo.length;i++){
-      if(voixDispo[i].lang.indexOf("ar")===0){voix.voice=voixDispo[i];break;}
-    }
-    speechSynthesis.speak(voix);
+    var u=new SpeechSynthesisUtterance(texte);u.lang="ar-MA";u.rate=0.85;speechSynthesis.speak(u);
   });
 }
-
 function load(){
   document.getElementById("date").innerHTML="AFFECTATIONS - "+new Date().toLocaleDateString("fr-FR");
   var x=new XMLHttpRequest();
@@ -91,10 +54,8 @@ function load(){
       for(var i=0;i<lines.length;i++){
         var c=lines[i].split('","');
         for(var j=0;j<c.length;j++)c[j]=c[j].replace(/"/g,"");
-        var ville=((c[5]||"").toLowerCase().indexOf("oui")>-1) ? "-" : (c[6]||"-").trim();
-        var bouton=(ville && ville!=="-")
-          ? " <button class='btn-son' data-chauffeur='"+c[0]+"' data-ville='"+ville+"' onclick='parler(this)'>🔊</button>"
-          : "";
+        var ville=((c[5]||"").toLowerCase().indexOf("oui")>-1)?"-":(c[6]||"-").trim();
+        var bouton=(ville&&ville!=="-")?" <button class='btn-son' data-chauffeur='"+c[0]+"' data-ville='"+ville+"' onclick='parler(this)'>🔊</button>":"";
         if(ville=="-")ticker+=c[0]+" &nbsp;&nbsp;•&nbsp;&nbsp; ";
         html+="<tr><td>"+c[0]+"</td><td class='dest'>"+ville+bouton+"</td><td class='pts'>"+(c[7]||0)+" pts</td><td>"+(c[5]||"Non")+"</td></tr>";
       }
@@ -105,8 +66,7 @@ function load(){
   };
   x.send();
 }
-load();
-setInterval(load,30000);
+load();setInterval(load,30000);
 </script>
 </body>
 </html>
