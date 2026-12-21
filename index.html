@@ -19,6 +19,8 @@ td{padding:.5vh 10px;background:#1e293b;border-bottom:6px solid #0f172a;font-wei
 .btn-son:active{transform:translateY(-50%) scale(.92)}
 #player{display:none}
 #tickerbar{flex:none;margin:.8vh -1.2vw 0;background:#e67e22;color:#fff;font-size:clamp(19px,3.8vmin,34px);font-weight:bold;padding:1.2vh 0}
+.absent-name{background:#dc2626;color:#fff;padding:2px 14px;border-radius:8px;animation:wahaj .7s infinite alternate}
+@keyframes wahaj{from{background:#dc2626;box-shadow:0 0 4px #ef4444}to{background:#991b1b;box-shadow:0 0 22px #ff0000;color:#fecaca}}
 @media(max-width:600px){body{padding:10px 6px 0}#banner{border-radius:10px}th,td{padding:5px 4px}.dest{padding-right:54px}#tickerbar{margin:6px -6px 0}}
 </style>
 </head>
@@ -54,7 +56,7 @@ function load(){
         for(var j=0;j<c.length;j++)c[j]=c[j].replace(/"/g,"");
         var ville=((c[5]||"").toLowerCase().indexOf("oui")>-1)?"-":(c[6]||"-").trim();
         var bouton=(ville&&ville!=="-")?" <button class='btn-son' data-chauffeur='"+c[0]+"' data-ville='"+ville+"' onclick='parler(this)'>"+ICON+"</button>":"";
-        if(ville=="-")ticker+=c[0]+" &nbsp;&nbsp;•&nbsp;&nbsp; ";
+        if(ville=="-")ticker+="<span class='absent-name'>"+c[0]+"</span> &nbsp;&nbsp;•&nbsp;&nbsp; ";
         html+="<tr><td>"+c[0]+"</td><td class='dest'>"+ville+bouton+"</td><td class='pts'>"+(c[7]||0)+" pts</td><td>"+(c[5]||"Non")+"</td></tr>";
       }
       document.getElementById("rows").innerHTML=html;
