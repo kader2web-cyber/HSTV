@@ -45,17 +45,18 @@ td{padding:.5vh 10px;background:#1e293b;border-bottom:6px solid #0f172a;font-wei
 var ID="1j_QsditWIAcLzdoICpJ2JeJnIxeZ8Ex89lQILyVl23w";
 var ICON="<svg viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#0b2a4a'/><path d='M24 64 V50 a26 26 0 0 1 52 0 V64' fill='none' stroke='#ff8c00' stroke-width='8' stroke-linecap='round'/><rect x='13' y='55' width='20' height='30' rx='9' fill='#00c8ff'/><rect x='67' y='55' width='20' height='30' rx='9' fill='#00c8ff'/><rect x='19' y='62' width='8' height='16' rx='4' fill='#fff'/><rect x='73' y='62' width='8' height='16' rx='4' fill='#fff'/><circle cx='41' cy='72' r='3.5' fill='#ffbe00'/><circle cx='50' cy='72' r='5' fill='#ffbe00'/><circle cx='59' cy='72' r='3.5' fill='#ffbe00'/></svg>";
 function parler(btn){
+  var ghayeb=(btn.dataset.ville.trim()=="Ghayeb");
+  if(ghayeb){
+    speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(btn.dataset.chauffeur.trim()+" Ghayeb");
+    u.lang="ar-MA";u.rate=0.9;
+    speechSynthesis.speak(u);
+    return;
+  }
   var p=document.getElementById("player");
   var f1="audio/chauffeur_"+encodeURIComponent(btn.dataset.chauffeur.trim())+".mp3";
-  var ghayeb=(btn.dataset.ville.trim()=="Ghayeb");
-  var f2=ghayeb?"audio/ghayeb.mp3":"audio/ville_"+encodeURIComponent(btn.dataset.ville.trim())+".mp3";
-  p.onerror=function(){
-    if(ghayeb&&window.speechSynthesis){
-      var u=new SpeechSynthesisUtterance("Ghayeb");
-      u.lang="ar-MA";speechSynthesis.speak(u);
-    }
-  };
-  p.onended=function(){p.onended=null;p.src=f2;p.play().catch(function(){p.onerror();});};
+  var f2="audio/ville_"+encodeURIComponent(btn.dataset.ville.trim())+".mp3";
+  p.onended=function(){p.onended=null;p.src=f2;p.play();};
   p.src=f1;
   p.play().catch(function(e){alert("Erreur: "+e.name);});
 }
