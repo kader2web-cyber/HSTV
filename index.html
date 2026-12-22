@@ -8,12 +8,14 @@
 *{box-sizing:border-box}
 html,body{height:100%}
 body{background:#0f172a;color:#fff;font-family:Arial;margin:0;padding:1.2vh 1.2vw 0;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-#banner{width:100%;height:auto;max-height:19vh;object-fit:contain;background:#043d2e;border-radius:14px;flex:none;display:block}
+#banner{width:100%;height:19vh;object-fit:cover;object-position:center;background:#043d2e;border-radius:14px;flex:none;display:block}
 #date{color:#E6C87A;font-size:clamp(18px,3.4vmin,32px);margin:.8vh 0 1vh;flex:none;font-weight:bold;letter-spacing:2px}
 table{width:100%;flex:1;min-height:0;border-collapse:collapse;font-size:clamp(19px,4.7vmin,48px)}
 th{color:#94a3b8;text-align:left;padding:.5vh 10px;font-size:.68em}
 td{padding:.5vh 10px;background:#1e293b;border-bottom:6px solid #0f172a;font-weight:bold;vertical-align:middle}
 .dest{color:#facc15;position:relative;padding-right:78px}.pts{color:#4ade80;white-space:nowrap}
+.absent-cell,.oui-cell{color:#ff5252;animation:wahaj-khfif .8s infinite alternate}
+@keyframes wahaj-khfif{from{color:#ff5252;text-shadow:0 0 4px #ff0000}to{color:#ff1744;text-shadow:0 0 16px #ff0000}}
 .btn-son{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;border-radius:22%;width:clamp(42px,6.2vmin,66px);height:clamp(42px,6.2vmin,66px);cursor:pointer;padding:0;overflow:hidden}
 .btn-son svg{width:100%;height:100%;display:block}
 .btn-son:active{transform:translateY(-50%) scale(.92)}
@@ -27,7 +29,7 @@ td{padding:.5vh 10px;background:#1e293b;border-bottom:6px solid #0f172a;font-wei
 75%{background:#d400ff;color:#fff;box-shadow:0 0 25px #d400ff,0 0 45px #d400ff;transform:scale(1) rotate(2deg)}
 100%{background:#ff0000;color:#fff;box-shadow:0 0 25px #ff0000,0 0 45px #ff0000;transform:scale(1.12) rotate(-2deg)}
 }
-@media(max-width:600px){body{padding:10px 6px 0}#banner{border-radius:10px}th,td{padding:5px 4px}.dest{padding-right:54px}#tickerbar{margin:6px -6px 0}}
+@media(max-width:600px){body{padding:10px 6px 0}#banner{border-radius:10px;height:15vh}th,td{padding:5px 4px}.dest{padding-right:54px}#tickerbar{margin:6px -6px 0}}
 </style>
 </head>
 <body>
@@ -38,7 +40,7 @@ td{padding:.5vh 10px;background:#1e293b;border-bottom:6px solid #0f172a;font-wei
 <tbody id="rows"></tbody>
 </table>
 <audio id="player"></audio>
-<div id="tickerbar"><marquee id="ticker" scrollamount="10">HABITAT ET SERVICES</marquee></div>
+<div id="tickerbar"><marquee id="ticker" scrollamount="14">HABITAT ET SERVICES</marquee></div>
 <script>
 var ID="1j_QsditWIAcLzdoICpJ2JeJnIxeZ8Ex89lQILyVl23w";
 var ICON="<svg viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#0b2a4a'/><path d='M24 64 V50 a26 26 0 0 1 52 0 V64' fill='none' stroke='#ff8c00' stroke-width='8' stroke-linecap='round'/><rect x='13' y='55' width='20' height='30' rx='9' fill='#00c8ff'/><rect x='67' y='55' width='20' height='30' rx='9' fill='#00c8ff'/><rect x='19' y='62' width='8' height='16' rx='4' fill='#fff'/><rect x='73' y='62' width='8' height='16' rx='4' fill='#fff'/><circle cx='41' cy='72' r='3.5' fill='#ffbe00'/><circle cx='50' cy='72' r='5' fill='#ffbe00'/><circle cx='59' cy='72' r='3.5' fill='#ffbe00'/></svg>";
@@ -60,10 +62,11 @@ function load(){
       for(var i=0;i<lines.length;i++){
         var c=lines[i].split('","');
         for(var j=0;j<c.length;j++)c[j]=c[j].replace(/"/g,"");
-        var ville=((c[5]||"").toLowerCase().indexOf("oui")>-1)?"-":(c[6]||"-").trim();
+        var ghayeb=((c[5]||"").toLowerCase().indexOf("oui")>-1);
+        var ville=ghayeb?"-":(c[6]||"-").trim();
         var bouton=(ville&&ville!=="-")?" <button class='btn-son' data-chauffeur='"+c[0]+"' data-ville='"+ville+"' onclick='parler(this)'>"+ICON+"</button>":"";
         if(ville=="-")ticker+="<span class='absent-name'>"+c[0]+"</span> &nbsp;&nbsp;•&nbsp;&nbsp; ";
-        html+="<tr><td>"+c[0]+"</td><td class='dest'>"+ville+bouton+"</td><td class='pts'>"+(c[7]||0)+" pts</td><td>"+(c[5]||"Non")+"</td></tr>";
+        html+="<tr><td"+(ghayeb?" class='absent-cell'":"")+">"+c[0]+"</td><td class='dest'>"+ville+bouton+"</td><td class='pts'>"+(c[7]||0)+" pts</td><td"+(ghayeb?" class='oui-cell'":"")+">"+(c[5]||"Non")+"</td></tr>";
       }
       document.getElementById("rows").innerHTML=html;
       var texte=(ticker?"⚠️ Absents Aujourd'hui : "+ticker:"")+"HABITAT ET SERVICES &nbsp;&nbsp;•&nbsp;&nbsp; Merci de respecter les horaires &nbsp;&nbsp;•&nbsp;&nbsp; Bonne journée à tous &nbsp;&nbsp;•&nbsp;&nbsp; ";
