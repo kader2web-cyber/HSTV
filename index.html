@@ -29,7 +29,7 @@ td{padding:.5vh 10px;background:#1e293b;border-bottom:6px solid #0f172a;font-wei
 75%{background:#d400ff;color:#fff;box-shadow:0 0 25px #d400ff,0 0 45px #d400ff;transform:scale(1) rotate(2deg)}
 100%{background:#ff0000;color:#fff;box-shadow:0 0 25px #ff0000,0 0 45px #ff0000;transform:scale(1.12) rotate(-2deg)}
 }
-@media(max-width:600px){body{padding:10px 6px 0}#banner{border-radius:10px;height:15vh}th,td{padding:5px 4px}.dest{padding-right:54px}#tickerbar{margin:6px -6px 0}}
+@media(max-width:600px){body{padding:10px 6px 0}#banner{border-radius:10px;height:auto;object-fit:contain}th,td{padding:5px 4px}.dest{padding-right:54px}#tickerbar{margin:6px -6px 0}}
 </style>
 </head>
 <body>
@@ -49,7 +49,7 @@ function parler(btn){
   var ghayeb=(btn.dataset.ville.trim()=="Ghayeb");
   if(ghayeb){
     p.onended=null;
-    p.src="https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q="+encodeURIComponent(btn.dataset.chauffeur.trim()+" غائب");
+    p.src="audio/ghayeb_"+encodeURIComponent(btn.dataset.chauffeur.trim())+".mp3";
     p.play().catch(function(e){alert("Erreur Ghayeb: "+e.name);});
     return;
   }
