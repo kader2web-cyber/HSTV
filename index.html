@@ -47,8 +47,15 @@ var ICON="<svg viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill
 function parler(btn){
   var p=document.getElementById("player");
   var f1="audio/chauffeur_"+encodeURIComponent(btn.dataset.chauffeur.trim())+".mp3";
-  var f2="audio/ville_"+encodeURIComponent(btn.dataset.ville.trim())+".mp3";
-  p.onended=function(){p.onended=null;p.src=f2;p.play();};
+  var ghayeb=(btn.dataset.ville.trim()=="Ghayeb");
+  var f2=ghayeb?"audio/ghayeb.mp3":"audio/ville_"+encodeURIComponent(btn.dataset.ville.trim())+".mp3";
+  p.onerror=function(){
+    if(ghayeb&&window.speechSynthesis){
+      var u=new SpeechSynthesisUtterance("Ghayeb");
+      u.lang="ar-MA";speechSynthesis.speak(u);
+    }
+  };
+  p.onended=function(){p.onended=null;p.src=f2;p.play().catch(function(){p.onerror();});};
   p.src=f1;
   p.play().catch(function(e){alert("Erreur: "+e.name);});
 }
@@ -64,7 +71,7 @@ function load(){
         for(var j=0;j<c.length;j++)c[j]=c[j].replace(/"/g,"");
         var ghayeb=((c[5]||"").toLowerCase().indexOf("oui")>-1);
         var ville=ghayeb?"-":(c[6]||"-").trim();
-        var bouton=(ville&&ville!=="-")?" <button class='btn-son' data-chauffeur='"+c[0]+"' data-ville='"+ville+"' onclick='parler(this)'>"+ICON+"</button>":"";
+        var bouton=" <button class='btn-son' data-chauffeur='"+c[0]+"' data-ville='"+(ghayeb?"Ghayeb":ville)+"' onclick='parler(this)'>"+ICON+"</button>";
         if(ville=="-")ticker+="<span class='absent-name'>"+c[0]+"</span> &nbsp;&nbsp;•&nbsp;&nbsp; ";
         html+="<tr><td"+(ghayeb?" class='absent-cell'":"")+">"+c[0]+"</td><td class='dest'>"+ville+bouton+"</td><td class='pts'>"+(c[7]||0)+" pts</td><td"+(ghayeb?" class='oui-cell'":"")+">"+(c[5]||"Non")+"</td></tr>";
       }
