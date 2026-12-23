@@ -60,6 +60,7 @@ function parler(btn){
   }
   var f1="audio/chauffeur_"+encodeURIComponent(btn.dataset.chauffeur.trim())+".mp3";
   var f2="audio/ville_"+encodeURIComponent(ville)+".mp3";
+  var pre=new Audio(f2);pre.load();
   p.onended=function(){p.onended=null;p.src=f2;p.play();};
   p.src=f1;
   p.play().catch(function(e){alert("Erreur: "+e.name);});
