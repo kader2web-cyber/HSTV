@@ -8,8 +8,6 @@
 *{box-sizing:border-box}
 html,body{height:100%}
 body{background:#0f172a;color:#fff;font-family:Arial;margin:0;padding:1vh 1.2vw 0;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-body.jour{background:#1a2742}
-body.jour td{background:#2a3a5c}
 #bannerwrap{position:relative;width:100%;height:clamp(60px,14vh,200px);background:#03231a;border-radius:14px;flex:none;overflow:hidden}
 #bannerwrap picture{display:block;width:100%;height:100%}
 #banner{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
@@ -20,7 +18,6 @@ body.jour td{background:#2a3a5c}
 table{width:100%;flex:1;min-height:0;border-collapse:collapse;font-size:clamp(23px,5.6vmin,56px)}
 th{color:#94a3b8;text-align:left;padding:.3vh 4px .3vh 14px;font-size:.78em;white-space:nowrap}
 td{padding:.3vh 4px .3vh 14px;background:#1e293b;border-bottom:5px solid #0f172a;font-weight:bold;vertical-align:middle;white-space:nowrap;line-height:1.15}
-body.jour td{border-bottom-color:#1a2742}
 .dest{color:#ffffff}.pts{color:#4ade80;white-space:nowrap}
 .icon-cell{text-align:right;padding-left:4px;padding-right:10px;width:1%;line-height:0}
 .absent-cell,.oui-cell{color:#ff5252}
@@ -57,26 +54,31 @@ body.jour td{border-bottom-color:#1a2742}
 var ID="1j_QsditWIAcLzdoICpJ2JeJnIxeZ8Ex89lQILyVl23w";
 var ICON="<svg viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#0b2a4a'/><path d='M24 64 V50 a26 26 0 0 1 52 0 V64' fill='none' stroke='#ff8c00' stroke-width='8' stroke-linecap='round'/><rect x='13' y='55' width='20' height='30' rx='9' fill='#00c8ff'/><rect x='67' y='55' width='20' height='30' rx='9' fill='#00c8ff'/><rect x='19' y='62' width='8' height='16' rx='4' fill='#fff'/><rect x='73' y='62' width='8' height='16' rx='4' fill='#fff'/><circle cx='41' cy='72' r='3.5' fill='#ffbe00'/><circle cx='50' cy='72' r='5' fill='#ffbe00'/><circle cx='59' cy='72' r='3.5' fill='#ffbe00'/></svg>";
 function horloge(){
-  var d=new Date();
-  document.getElementById("clock").innerHTML=d.toLocaleTimeString("fr-FR");
-  document.body.className=(d.getHours()>=7&&d.getHours()<19)?"jour":"";
+  document.getElementById("clock").innerHTML=new Date().toLocaleTimeString("fr-FR");
 }
 horloge();setInterval(horloge,1000);
-function parler(btn){
-  var p=document.getElementById("player");
-  var ville=btn.dataset.ville.trim();
+var prev=null,queue=[],playing=false;
+function playNext(){
+  if(playing||!queue.length)return;
+  playing=true;
+  var item=queue.shift(),p=document.getElementById("player");
+  var chauffeur=item[0].trim(),ville=item[1].trim();
+  function done(){playing=false;playNext();}
   if(ville=="Ghayeb"||ville=="Attente"){
-    p.onended=null;
-    p.src="audio/"+(ville=="Ghayeb"?"ghayeb_":"attente_")+encodeURIComponent(btn.dataset.chauffeur.trim())+".mp3";
-    p.play().catch(function(e){alert("Erreur "+ville+": "+e.name);});
+    p.onended=done;
+    p.src="audio/"+(ville=="Ghayeb"?"ghayeb_":"attente_")+encodeURIComponent(chauffeur)+".mp3";
+    p.play().catch(done);
     return;
   }
-  var f1="audio/chauffeur_"+encodeURIComponent(btn.dataset.chauffeur.trim())+".mp3";
   var f2="audio/ville_"+encodeURIComponent(ville)+".mp3";
   var pre=new Audio(f2);pre.load();
-  p.onended=function(){p.onended=null;p.src=f2;p.play();};
-  p.src=f1;
-  p.play().catch(function(e){alert("Erreur: "+e.name);});
+  p.onended=function(){p.onended=done;p.src=f2;p.play().catch(done);};
+  p.src="audio/chauffeur_"+encodeURIComponent(chauffeur)+".mp3";
+  p.play().catch(done);
+}
+function parler(btn){
+  queue.push([btn.dataset.chauffeur,btn.dataset.ville]);
+  playNext();
 }
 function load(){
   document.getElementById("datetxt").innerHTML="AFFECTATIONS - "+new Date().toLocaleDateString("fr-FR");
@@ -84,7 +86,7 @@ function load(){
   x.open("GET","https://docs.google.com/spreadsheets/d/"+ID+"/gviz/tq?tqx=out:csv&sheet=Affectation%20Auto&range=A5:H11&t="+new Date().getTime(),true);
   x.onreadystatechange=function(){
     if(x.readyState==4&&x.status==200){
-      var lines=x.responseText.trim().split("\n"),html="",ticker="",data=[];
+      var lines=x.responseText.trim().split("\n"),html="",ticker="",data=[],now={};
       for(var i=0;i<lines.length;i++){
         var c=lines[i].split('","');
         for(var j=0;j<c.length;j++)c[j]=c[j].replace(/"/g,"");
@@ -97,12 +99,17 @@ function load(){
         var ghayeb=(statut.toLowerCase().indexOf("oui")>-1);
         var attente=(statut.toLowerCase().indexOf("attente")>-1);
         var ville=ghayeb?"Absent":attente?"En attente":(c[6]||"Absent").trim();
-        var bouton="<button class='btn-son' data-chauffeur='"+c[0]+"' data-ville='"+(ghayeb?"Ghayeb":attente?"Attente":ville)+"' onclick='parler(this)'>"+ICON+"</button>";
+        var code=ghayeb?"Ghayeb":attente?"Attente":ville;
+        now[c[0]]=code;
+        if(prev&&prev[c[0]]!==undefined&&prev[c[0]]!=code)queue.push([c[0],code]);
+        var bouton="<button class='btn-son' data-chauffeur='"+c[0]+"' data-ville='"+code+"' onclick='parler(this)'>"+ICON+"</button>";
         if(ghayeb)ticker+="<span class='absent-name'>"+c[0]+"</span> &nbsp;&nbsp;•&nbsp;&nbsp; ";
         var coupe=(i==0&&(parseFloat(c[7])||0)>0)?" 🏆":"";
         html+="<tr><td"+(ghayeb?" class='absent-cell'":attente?" class='attente-cell'":"")+">"+c[0]+coupe+"</td><td class='dest"+(ghayeb?" absent-cell":attente?" attente-cell":"")+"'>"+ville+"</td><td class='pts'>"+(c[7]||0)+" pts</td><td class='icon-cell'>"+bouton+"</td></tr>";
       }
+      prev=now;
       document.getElementById("rows").innerHTML=html;
+      playNext();
       var texte=(ticker?"⚠️ Absents Aujourd'hui : "+ticker:"")+"HABITAT ET SERVICES &nbsp;&nbsp;•&nbsp;&nbsp; Merci de respecter les horaires &nbsp;&nbsp;•&nbsp;&nbsp; Bonne journée à tous &nbsp;&nbsp;•&nbsp;&nbsp; ";
       var t=document.getElementById("ticker");if(t.dataset.txt!=texte){t.dataset.txt=texte;t.innerHTML=texte+texte;}
     }
