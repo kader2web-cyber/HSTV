@@ -75,9 +75,9 @@ function load(){
         var c=lines[i].split('","');
         for(var j=0;j<c.length;j++)c[j]=c[j].replace(/"/g,"");
         var ghayeb=((c[5]||"").toLowerCase().indexOf("oui")>-1);
-        var ville=ghayeb?"-":(c[6]||"-").trim();
+       var ville=ghayeb?"Absent":(c[6]||"Absent").trim();
         var bouton=" <button class='btn-son' data-chauffeur='"+c[0]+"' data-ville='"+(ghayeb?"Ghayeb":ville)+"' onclick='parler(this)'>"+ICON+"</button>";
-        if(ville=="-")ticker+="<span class='absent-name'>"+c[0]+"</span> &nbsp;&nbsp;•&nbsp;&nbsp; ";
+        if(ghayeb)ticker+="<span class='absent-name'>"+c[0]+"</span> &nbsp;&nbsp;•&nbsp;&nbsp; ";
         html+="<tr><td"+(ghayeb?" class='absent-cell'":"")+">"+c[0]+"</td><td class='dest'>"+ville+bouton+"</td><td class='pts'>"+(c[7]||0)+" pts</td><td"+(ghayeb?" class='oui-cell'":"")+">"+((c[5]||"Non").replace("▼","").trim())+"</td></tr>";
       }
       document.getElementById("rows").innerHTML=html;
