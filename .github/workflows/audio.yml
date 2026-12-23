@@ -15,12 +15,15 @@ jobs:
           voix="ar-MA-JamalNeural"
           chauffeurs={"Jedda":"جَدَّة رَشِيد،  عندك ","Rachid":"رَشِيد صْبِيبِيح،  عندك ","Said":"سَعِيد صْبِيبِيح،  عندك ","Yahya":"يَحْيَى،  عندك ","Zirari":"عَبْد الرَّحْمَان الزِّيرَارِي،  عندك ","Souhail":"سُهَيْل،  عندك ","Mellouk":"التَّاهْلَاوِي مَلُّوك،  عندك "}
           ghaybin={"Jedda":"جَدَّة رَشِيد، غائب","Rachid":"رَشِيد صْبِيبِيح، غائب","Said":"سَعِيد صْبِيبِيح، غائب","Yahya":"يَحْيَى، غائب","Zirari":"عَبْد الرَّحْمَان الزِّيرَارِي، غائب","Souhail":"سُهَيْل، غائب","Mellouk":"التَّاهْلَاوِي مَلُّوك، غائب"}
+          attente={nom:texte.replace("غائب","بَاقِي فِي الاِنْتِظَار") for nom,texte in ghaybin.items()}
           villes={"Agadir":"أَكَادِير","Al Aaroui":"الْعَرْوِي","Arfoud":"أَرْفُود","Azrou":"أَزْرُو","Barrechid":"بَرَّشِيد","Béni Mellal":"بَنِي مَلَّال","Berkane":"بَرْكَان","Bouaarfa":"بُوعَرْفَة","Bouknadel":"بُوقْنَادِل","Casablanca":"الدَّار الْبَيْضَاء","El Hajeb":"الْحَاجِب","El Jadida":"الْجَدِيدَة","Errachidia":"الرَّشِيدِيَّة","Fes":"فَاس","Fnidq":"الْفْنِيدَق","Hoceima":"الْحُسَيْمَة","Guercif":"جَرْسِيف","Imzouren":"إِمْزُورَنْ","Jerada":"جَرَادَة","Kenitra":"الْقُنَيْطِرَة","Khénifra":"خْنِيفْرَة","Khmissat":"الْخْمِيسَات","Khouribga":"خْرِيبْكَة","Ksar lakbir":"الْقَصْر الْكَبِير","Laâyoune Charq":"الْعُيُون الشَّرْقِيَّة","Lafkih Ben Saleh":"الْفَقِيه بْن صَالِح","Larache":"الْعَرَائِش","Lisasfa":"لِيسَاسْفَة","Marrakech":"مُرَاكُش","Mehdya":"الْمَهْدِيَّة","Meknès":"مِكْنَاس","Midelt":"مِيدَلْت","Missour":"مِيسُور","Mohammedia":"الْمُحَمَّدِيَّة","Moulay Bousselham":"مَوْلَاي بُوسَلْهَام","Nador":"النَّاظُور","Oujda-Angad":"وُجْدَة أَنْجَاد","Rabat":"الرِّبَاط","Safi":"آسْفِي","Salé":"سَلَا","Sefrou":"صَفْرُو","Settat":"سَطَّات","Sidi Kasem":"سِيدِي قَاسِم","Sidi Slimane":"سِيدِي سْلِيمَان","Skhirate":"الصُّخَيْرَات","Tahla":"تَاهْلَة","Tanger":"طَنْجَة","Taourirt":"تَاوْرِيرْت","Taza":"تازا","Temara":"تَمَارَة","Tétouan":"تِطْوَان","Tiflet":"تِيفْلِت","Tit Mellil":"تِيطْ مَلِّيل","Youssoufia":"الْيُوسُفِيَّة","Zaio":"زَايُو"}
           async def main():
               for nom,texte in chauffeurs.items():
                   await edge_tts.Communicate(texte,voix).save(f"audio/chauffeur_{nom}.mp3")
               for nom,texte in ghaybin.items():
                   await edge_tts.Communicate(texte,voix).save(f"audio/ghayeb_{nom}.mp3")
+              for nom,texte in attente.items():
+                  await edge_tts.Communicate(texte,voix).save(f"audio/attente_{nom}.mp3")
               for nom,texte in villes.items():
                   await edge_tts.Communicate(texte,voix).save(f"audio/ville_{nom}.mp3")
           asyncio.run(main())
