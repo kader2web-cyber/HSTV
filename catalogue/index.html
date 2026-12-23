@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NADOR WEST WOOD - Catalogue</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Georgia,serif;background:#0d0a06;color:#e8c87a}
+header{text-align:center;padding:38px 15px 25px;background:linear-gradient(#2a1e0d,#0d0a06);border-bottom:1px solid #8a6a2f}
+h1{font-size:34px;letter-spacing:4px;color:#f0d08a}
+header p{letter-spacing:6px;font-size:13px;margin-top:8px;color:#c9a85c}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:14px;max-width:1200px;margin:auto}
+.card{position:relative;cursor:pointer;border:1px solid #6e5626;border-radius:14px;overflow:hidden;background:#000;aspect-ratio:4/5}
+.card::before{content:"";position:absolute;inset:0;background-image:var(--bg);background-size:cover;background-position:center;filter:blur(22px) brightness(.75);transform:scale(1.25)}
+.card img{position:relative;width:100%;height:100%;object-fit:contain;display:block}
+footer{text-align:center;padding:25px;letter-spacing:3px;font-size:12px}
+#box{display:none;position:fixed;inset:0;background:#000;z-index:9}
+#box img{width:100%;height:100%;object-fit:contain}
+#box button{position:absolute;top:45%;font-size:42px;background:none;border:0;color:#f0d08a;padding:15px;z-index:2}
+#prev{left:0}#next{right:0}
+#close{top:5px!important;right:5px}
+@media(max-width:700px){
+.grid{grid-template-columns:1fr 1fr}
+h1{font-size:28px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>NADOR<br>WEST WOOD</h1>
+<p>CATALOGUE</p>
+</header>
+
+<main class="grid" id="grid"></main>
+
+<footer>NADOR WEST WOOD</footer>
+
+<div id="box">
+<button id="close" onclick="box.style.display='none'">×</button>
+<button id="prev" onclick="move(-1)">‹</button>
+<img id="big">
+<button id="next" onclick="move(1)">›</button>
+</div>
+
+<script>
+let i=0;
+for(let k=1;k<=24;k++){
+  grid.innerHTML+=`<div class="card" style="--bg:url(images/${k}.jpg)" onclick="openBox(${k})">
+  <img loading="lazy" src="images/${k}.jpg"></div>`;
+}
+function openBox(k){i=k;show();box.style.display='block'}
+function move(d){i=(i+d-1+24)%24+1;show()}
+function show(){big.src=`images/${i}.jpg`}
+</script>
+
+</body>
+</html>
