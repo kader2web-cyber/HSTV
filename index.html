@@ -51,15 +51,15 @@ var ID="1j_QsditWIAcLzdoICpJ2JeJnIxeZ8Ex89lQILyVl23w";
 var ICON="<svg viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#0b2a4a'/><path d='M24 64 V50 a26 26 0 0 1 52 0 V64' fill='none' stroke='#ff8c00' stroke-width='8' stroke-linecap='round'/><rect x='13' y='55' width='20' height='30' rx='9' fill='#00c8ff'/><rect x='67' y='55' width='20' height='30' rx='9' fill='#00c8ff'/><rect x='19' y='62' width='8' height='16' rx='4' fill='#fff'/><rect x='73' y='62' width='8' height='16' rx='4' fill='#fff'/><circle cx='41' cy='72' r='3.5' fill='#ffbe00'/><circle cx='50' cy='72' r='5' fill='#ffbe00'/><circle cx='59' cy='72' r='3.5' fill='#ffbe00'/></svg>";
 function parler(btn){
   var p=document.getElementById("player");
-  var ghayeb=(btn.dataset.ville.trim()=="Ghayeb");
-  if(ghayeb){
+  var ville=btn.dataset.ville.trim();
+  if(ville=="Ghayeb"||ville=="Attente"){
     p.onended=null;
-    p.src="audio/ghayeb_"+encodeURIComponent(btn.dataset.chauffeur.trim())+".mp3";
-    p.play().catch(function(e){alert("Erreur Ghayeb: "+e.name);});
+    p.src="audio/"+(ville=="Ghayeb"?"ghayeb_":"attente_")+encodeURIComponent(btn.dataset.chauffeur.trim())+".mp3";
+    p.play().catch(function(e){alert("Erreur "+ville+": "+e.name);});
     return;
   }
   var f1="audio/chauffeur_"+encodeURIComponent(btn.dataset.chauffeur.trim())+".mp3";
-  var f2="audio/ville_"+encodeURIComponent(btn.dataset.ville.trim())+".mp3";
+  var f2="audio/ville_"+encodeURIComponent(ville)+".mp3";
   p.onended=function(){p.onended=null;p.src=f2;p.play();};
   p.src=f1;
   p.play().catch(function(e){alert("Erreur: "+e.name);});
@@ -78,7 +78,7 @@ function load(){
         var ghayeb=(statut.toLowerCase().indexOf("oui")>-1);
         var attente=(statut.toLowerCase().indexOf("attente")>-1);
         var ville=ghayeb?"Absent":attente?"En attente":(c[6]||"Absent").trim();
-        var bouton=" <button class='btn-son' data-chauffeur='"+c[0]+"' data-ville='"+(ghayeb?"Ghayeb":ville)+"' onclick='parler(this)'>"+ICON+"</button>";
+        var bouton=" <button class='btn-son' data-chauffeur='"+c[0]+"' data-ville='"+(ghayeb?"Ghayeb":attente?"Attente":ville)+"' onclick='parler(this)'>"+ICON+"</button>";
         if(ghayeb)ticker+="<span class='absent-name'>"+c[0]+"</span> &nbsp;&nbsp;•&nbsp;&nbsp; ";
         html+="<tr><td"+(ghayeb?" class='absent-cell'":attente?" class='attente-cell'":"")+">"+c[0]+"</td><td class='dest"+(ghayeb?" absent-cell":attente?" attente-cell":"")+"'>"+ville+bouton+"</td><td class='pts'>"+(c[7]||0)+" pts</td><td"+(ghayeb?" class='oui-cell'":attente?" class='attente-cell'":"")+">"+statut+"</td></tr>";
       }
