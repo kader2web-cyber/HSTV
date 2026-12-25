@@ -6,7 +6,7 @@
 background:linear-gradient(160deg,#fbf0dc,#f3dfbd 55%,#ecd3ac)}
 main{max-width:620px;margin:auto;padding:16px}
 .top{display:flex;align-items:center;justify-content:space-between}
-.top img{height:58px;max-width:68%;object-fit:contain;mix-blend-mode:multiply}
+.top img{width:270px;height:92px;object-fit:cover;object-position:center 58%;mix-blend-mode:multiply}
 .rond{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 3px 10px #0002}
 h1{font-family:Georgia,serif;font-style:italic;font-size:52px;margin:14px 0 2px;color:#6b3a16}
 .sous{color:#8a5a33;margin-bottom:16px}
@@ -80,7 +80,7 @@ function chercher(){
    mots.every(m=>norm(p[0]).includes(m)) &&
    (!categorie||categorie.split(" ").some(c=>norm(p[0]).includes(c))));
  res.innerHTML=liste.length?liste.map(([p,i])=>
- `<div class="card"><div class="thumb">🪵</div><div class="info">
+ `<div class="card"><div class="thumb">🌲</div><div class="info">
  <div class="nom">${p[0]}</div><div class="prix">${p[1]}</div></div>
  <div class="actions"><button class="icone" onclick="modifier(${i})">✏️</button>
  <button class="icone" onclick="supprimer(${i})">🗑️</button></div></div>`).join("")
