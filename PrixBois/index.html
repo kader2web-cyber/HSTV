@@ -2,8 +2,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prix Bois</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial;margin:0;color:#4a2c14;padding-bottom:92px;
-background:linear-gradient(160deg,#fbf0dc,#f3dfbd 55%,#ecd3ac)}
+*{box-sizing:border-box}body{font-family:Arial;margin:0;color:#4a2c14;padding-bottom:92px;background:linear-gradient(160deg,#fbf0dc,#f3dfbd 55%,#ecd3ac)}
 main{max-width:620px;margin:auto;padding:16px}
 .top{display:flex;align-items:center;justify-content:space-between}
 .top img{width:270px;height:92px;object-fit:cover;object-position:center 58%;mix-blend-mode:multiply}
@@ -18,20 +17,21 @@ h1{font-family:Georgia,serif;font-style:italic;font-size:52px;margin:14px 0 2px;
 .ligne b{font-size:21px}.ligne span{color:#d96c00;font-weight:bold}
 .card{display:flex;gap:13px;align-items:center;background:#fffdf8;border-radius:22px;padding:13px;margin:11px 0;box-shadow:0 5px 16px #7a4a211f}
 .thumb{width:92px;height:92px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-size:46px;background:linear-gradient(145deg,#d99a55,#a8642c);flex:none}
-.info{flex:1}.nom{font-size:20px;font-weight:bold;color:#4a2c14}
+.info{flex:1}.nom{font-size:20px;font-weight:bold}
+.catNom{color:#8a5a33;font-size:14px;margin:3px 0}
 .prix{font-size:31px;font-weight:bold;color:#e06f00;line-height:1.05}
 .actions{display:flex;flex-direction:column;gap:7px}
 .icone{border:0;background:#f7ead2;width:40px;height:40px;border-radius:50%;font-size:18px}
 .form{background:#fffdf8;border-radius:22px;padding:16px;margin:18px 0;box-shadow:0 5px 16px #7a4a211f}
-.form input{width:100%;padding:15px;font-size:17px;border:1.5px solid #e3cda8;border-radius:14px;margin:6px 0}
+.form input,.form select{width:100%;padding:15px;font-size:17px;border:1.5px solid #e3cda8;border-radius:14px;margin:6px 0;background:#fff}
 .vert{width:100%;padding:16px;font-size:18px;font-weight:bold;border:0;border-radius:15px;background:#9a5a24;color:#fff}
 .gris{width:100%;padding:13px;border:0;border-radius:15px;background:#eee;margin-top:8px;display:none}
-#mic{position:fixed;right:18px;bottom:92px;width:76px;height:76px;border-radius:50%;border:0;
-background:radial-gradient(circle at 35% 30%,#ff9a2e,#e85d00);color:#fff;font-size:36px;box-shadow:0 9px 22px #e85d0066;z-index:5}
+.catLigne{display:flex;align-items:center;gap:8px;background:#fff8ec;border-radius:14px;padding:10px 12px;margin:8px 0}
+.catLigne b{flex:1}
+#mic{position:fixed;right:18px;bottom:92px;width:76px;height:76px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff9a2e,#e85d00);color:#fff;font-size:36px;box-shadow:0 9px 22px #e85d0066;z-index:5}
 #mic.ecoute{background:radial-gradient(circle at 35% 30%,#ff6b6b,#c40000)}
 #dit{position:fixed;right:18px;bottom:176px;background:#fff;padding:8px 12px;border-radius:12px;box-shadow:0 3px 12px #0003;max-width:70vw;display:none;z-index:5}
-nav{position:fixed;left:0;right:0;bottom:0;background:#fffdf8;display:flex;justify-content:space-around;
-padding:10px 4px 13px;border-top:1px solid #ecd9b8;z-index:4}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fffdf8;display:flex;justify-content:space-around;padding:10px 4px 13px;border-top:1px solid #ecd9b8;z-index:4}
 nav div{text-align:center;font-size:13px;color:#8a5a33}nav b{display:block;font-size:23px}
 nav .actif{color:#d96c00}
 </style></head><body><main>
@@ -39,63 +39,115 @@ nav .actif{color:#d96c00}
 <h1>Prix Bois</h1>
 <div class="sous">Consultez les prix du bois en temps réel 🌿</div>
 <input id="q" placeholder="🔎  Rechercher un bois, une essence...">
-<div class="chips">
-<button class="chip actif" onclick="cat(this,'')">🌲 Tous</button>
-<button class="chip" onclick="cat(this,'rouge blanc')">🌲 Résineux</button>
-<button class="chip" onclick="cat(this,'hetre chene')">🍃 Feuillus</button>
-<button class="chip" onclick="cat(this,'mdf contreplaque')">▦ Panneaux</button>
-</div>
-<div class="ligne"><b>Liste des prix</b><span onclick="q.value='';categorie='';chercher()">Voir tout ›</span></div>
+<div class="chips" id="chips"></div>
+<div class="ligne"><b>Liste des prix</b><span onclick="voirTout()">Voir tout ›</span></div>
 <div id="res"></div>
+
 <div class="form" id="form"><h3 id="titreForm">Ajouter un produit</h3>
 <input id="nom" placeholder="Nom du produit">
 <input id="prix" placeholder="Prix, ex: 21,50 DH/mL">
+<select id="selCat"></select>
 <button class="vert" id="btnSave" onclick="sauverProduit()">+ Ajouter un produit</button>
 <button class="gris" id="btnCancel" onclick="annuler()">Annuler</button></div>
+
+<div class="form" id="formCat"><h3 id="titreCat">Catégories</h3>
+<div id="listeCats"></div>
+<input id="nomCat" placeholder="Nouvelle catégorie, ex: Panneaux">
+<button class="vert" id="btnCat" onclick="sauverCat()">+ Ajouter une catégorie</button>
+<button class="gris" id="btnCancelCat" onclick="annulerCat()">Annuler</button></div>
 </main>
 <div id="dit"></div><button id="mic">🎤</button>
 <nav>
 <div class="actif" onclick="window.scrollTo({top:0,behavior:'smooth'})"><b>🏠</b>Accueil</div>
 <div onclick="q.focus()"><b>🏷️</b>Prix</div>
 <div onclick="form.scrollIntoView({behavior:'smooth'})"><b>➕</b>Ajouter</div>
-<div onclick="mic.click()"><b>🎤</b>Vocal</div>
+<div onclick="formCat.scrollIntoView({behavior:'smooth'})"><b>🗂️</b>Catégories</div>
 </nav>
 <script>
 let defaut=[
-["Bois rouge 150x25 US","21,50 DH/mL"],["Bois rouge 125x38 V","18 DH/mL"],
-["Bois rouge 200x50 VI","40 DH/mL"],["Bois blanc 40","30 DH/mL"],
-["Bois blanc 50","45 DH/mL"],["Hêtre 27 SUP","12 500 DH/m³"],
-["Hêtre 50","14 600 DH/m³"],["Chêne 80","14 600 DH/m³"],
-["MDF brut 18","80 DH/mètre linéaire"],["Contreplaqué Zebrano 3,6","110 DH/pièce"]];
+["Bois rouge 150x25 US","21,50 DH/mL","Résineux"],["Bois rouge 125x38 V","18 DH/mL","Résineux"],
+["Bois rouge 200x50 VI","40 DH/mL","Résineux"],["Bois blanc 40","30 DH/mL","Résineux"],
+["Bois blanc 50","45 DH/mL","Résineux"],["Hêtre 27 SUP","12 500 DH/m³","Feuillus"],
+["Hêtre 50","14 600 DH/m³","Feuillus"],["Chêne 80","14 600 DH/m³","Feuillus"],
+["MDF brut 18","80 DH/mètre linéaire","Panneaux"],["Contreplaqué Zebrano 3,6","110 DH/pièce","Panneaux"]];
+let categories=JSON.parse(localStorage.getItem("prixbois_cats")||"null")||["Résineux","Feuillus","Panneaux"];
 let produits=JSON.parse(localStorage.getItem("prixbois2")||"null")||defaut;
-let edition=-1,categorie="";
-function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/,/g,".").replace(/[^a-z0-9. ]/g," ")}
+produits=produits.map(p=>{
+ if(p[2])return p;
+ let n=p[0].toLowerCase();
+ let c=(n.includes("mdf")||n.includes("contrepla"))?"Panneaux":
+       (n.includes("hêtre")||n.includes("hetre")||n.includes("chêne")||n.includes("chene"))?"Feuillus":"Résineux";
+ return [p[0],p[1],c];
+});
+let edition=-1,editionCat=-1,categorie="";
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/,/g,".").replace(/[^a-z0-9. ]/g," ")}
 let remplace={"bisous":"bois","bisou":"bois","cent cinquante":"150","cent vingt cinq":"125","deux cents":"200","deux cent":"200","vingt cinq":"25","trente huit":"38","cinquante":"50","quarante":"40","vingt sept":"27","quatre vingts":"80","quatre vingt":"80","dix huit":"18","trois virgule six":"3.6","le prix de":" ","prix de":" ","combien":" "};
-function cat(btn,c){document.querySelectorAll(".chip").forEach(x=>x.classList.remove("actif"));btn.classList.add("actif");categorie=c;chercher()}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function afficherCats(){
+ chips.innerHTML=`<button class="chip ${categorie===""?"actif":""}" onclick="choisirCat(-1)">🌲 Tous</button>`+
+  categories.map((c,i)=>`<button class="chip ${categorie===c?"actif":""}" onclick="choisirCat(${i})">${esc(c)}</button>`).join("");
+ let avant=selCat.value;
+ selCat.innerHTML=categories.map(c=>`<option>${esc(c)}</option>`).join("");
+ if(categories.includes(avant))selCat.value=avant;
+ listeCats.innerHTML=categories.map((c,i)=>
+  `<div class="catLigne"><b>${esc(c)}</b>
+   <button class="icone" onclick="modifierCat(${i})">✏️</button>
+   <button class="icone" onclick="supprimerCat(${i})">🗑️</button></div>`).join("");
+}
+function choisirCat(i){categorie=i<0?"":categories[i];afficherCats();chercher()}
+function voirTout(){q.value="";categorie="";afficherCats();chercher()}
 function chercher(){
  let t=" "+norm(q.value)+" ";
  for(let m in remplace)t=t.replaceAll(" "+m+" "," "+remplace[m]+" ");
  let mots=t.trim().split(/\s+/).filter(x=>x&&x!="x"&&x!="le"&&x!="la"&&x!="de");
  let liste=produits.map((p,i)=>[p,i]).filter(([p])=>
-   mots.every(m=>norm(p[0]).includes(m)) &&
-   (!categorie||categorie.split(" ").some(c=>norm(p[0]).includes(c))));
+   mots.every(m=>norm(p[0]+" "+p[2]).includes(m)) &&
+   (!categorie||p[2]===categorie));
  res.innerHTML=liste.length?liste.map(([p,i])=>
  `<div class="card"><div class="thumb">🌲</div><div class="info">
- <div class="nom">${p[0]}</div><div class="prix">${p[1]}</div></div>
+ <div class="nom">${esc(p[0])}</div><div class="catNom">🗂️ ${esc(p[2]||"Sans catégorie")}</div>
+ <div class="prix">${esc(p[1])}</div></div>
  <div class="actions"><button class="icone" onclick="modifier(${i})">✏️</button>
  <button class="icone" onclick="supprimer(${i})">🗑️</button></div></div>`).join("")
  :'<div class="card"><div class="info">Produit introuvable</div></div>';
 }
-function stocker(){localStorage.setItem("prixbois2",JSON.stringify(produits));chercher()}
+function stocker(){
+ localStorage.setItem("prixbois2",JSON.stringify(produits));
+ localStorage.setItem("prixbois_cats",JSON.stringify(categories));
+ afficherCats();chercher();
+}
 function modifier(i){edition=i;nom.value=produits[i][0];prix.value=produits[i][1];
+ if(categories.includes(produits[i][2]))selCat.value=produits[i][2];
  titreForm.textContent="Modifier le produit";btnSave.textContent="💾 Enregistrer";
  btnCancel.style.display="block";form.scrollIntoView({behavior:"smooth"})}
 function annuler(){edition=-1;nom.value=prix.value="";titreForm.textContent="Ajouter un produit";
  btnSave.textContent="+ Ajouter un produit";btnCancel.style.display="none"}
-function sauverProduit(){let n=nom.value.trim(),p=prix.value.trim();if(!n||!p)return alert("Remplir nom et prix");
- if(edition>=0)produits[edition]=[n,p];else produits.push([n,p]);annuler();stocker();window.scrollTo({top:0,behavior:"smooth"})}
+function sauverProduit(){let n=nom.value.trim(),p=prix.value.trim(),c=selCat.value;
+ if(!n||!p)return alert("Remplir nom et prix");
+ if(!c)return alert("Ajouter d'abord une catégorie");
+ if(edition>=0)produits[edition]=[n,p,c];else produits.push([n,p,c]);
+ annuler();stocker();window.scrollTo({top:0,behavior:"smooth"})}
 function supprimer(i){if(confirm("Supprimer "+produits[i][0]+" ?")){produits.splice(i,1);stocker()}}
-q.oninput=chercher;chercher();
+function modifierCat(i){editionCat=i;nomCat.value=categories[i];
+ titreCat.textContent="Modifier la catégorie";btnCat.textContent="💾 Enregistrer";
+ btnCancelCat.style.display="block";formCat.scrollIntoView({behavior:"smooth"})}
+function annulerCat(){editionCat=-1;nomCat.value="";titreCat.textContent="Catégories";
+ btnCat.textContent="+ Ajouter une catégorie";btnCancelCat.style.display="none"}
+function sauverCat(){let n=nomCat.value.trim();if(!n)return alert("Écrire le nom de la catégorie");
+ if(categories.some((c,i)=>norm(c)===norm(n)&&i!==editionCat))return alert("Cette catégorie existe déjà");
+ if(editionCat>=0){let ancien=categories[editionCat];categories[editionCat]=n;
+  produits.forEach(p=>{if(p[2]===ancien)p[2]=n});
+  if(categorie===ancien)categorie=n;
+ }else categories.push(n);
+ annulerCat();stocker()}
+function supprimerCat(i){let c=categories[i];
+ let nb=produits.filter(p=>p[2]===c).length;
+ if(!confirm("Supprimer la catégorie "+c+" ?"+(nb?"\n"+nb+" produit(s) resteront sans catégorie.":"")))return;
+ categories.splice(i,1);
+ produits.forEach(p=>{if(p[2]===c)p[2]=""});
+ if(categorie===c)categorie="";
+ annulerCat();stocker()}
+q.oninput=chercher;stocker();
 mic.onclick=()=>{
  let R=window.SpeechRecognition||window.webkitSpeechRecognition;
  dit.style.display="block";
