@@ -2,37 +2,64 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Prix Bois</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#f3ead9;color:#2b1a0d}
-header{background:#fff;text-align:center;padding:6px 10px 2px;border-bottom:4px solid #7a4a21}
-header img{width:min(92vw,430px);max-height:155px;object-fit:contain}
-h1{margin:0 0 8px;color:#6b3f1d;font-size:34px}
-main{padding:14px;max-width:620px;margin:auto}
-#q{width:100%;padding:17px 18px;font-size:19px;border:2px solid #8a5a2b;border-radius:18px;background:#fff}
-#mic{display:flex;align-items:center;justify-content:center;margin:16px auto 6px;width:118px;height:118px;border-radius:50%;border:6px solid #d9b98a;background:radial-gradient(circle at 35% 30%,#a06a35,#5d3413);color:#fff;font-size:52px;box-shadow:0 8px 20px #0004}
-#mic.ecoute{background:radial-gradient(circle at 35% 30%,#e05252,#8f1414)}
-.centre{text-align:center;font-weight:bold}#dit{font-weight:normal;color:#555;margin-top:4px;min-height:22px}
-.card{display:flex;align-items:center;gap:8px;background:#fff;border-radius:18px;padding:15px;margin:10px 0;box-shadow:0 3px 10px #0002;border-left:7px solid #7a4a21}
-.info{flex:1}.nom{font-size:19px;font-weight:bold}.prix{font-size:31px;font-weight:bold;color:#137333}
-.icone{border:0;background:#f3ead9;width:46px;height:46px;border-radius:50%;font-size:21px}
-.form{background:#fff;border-radius:18px;padding:16px;margin:18px 0;box-shadow:0 3px 10px #0002}
-.form input{width:100%;padding:15px;font-size:17px;border:1.5px solid #bbb;border-radius:13px;margin:6px 0}
-.vert{width:100%;padding:16px;font-size:18px;font-weight:bold;border:0;border-radius:14px;background:#137333;color:#fff}
-.gris{width:100%;padding:13px;font-size:16px;border:0;border-radius:14px;background:#ddd;margin-top:8px;display:none}
-</style></head><body>
-<header><img src="logo.jpg" alt="Habitat et Service"><h1>Prix Bois</h1></header>
-<main>
-<input id="q" placeholder="🔎 Rechercher un produit...">
-<button id="mic">🎤</button>
-<div class="centre">Appuyer et parler<div id="dit"></div></div>
+*{box-sizing:border-box}body{font-family:Arial;margin:0;color:#4a2c14;padding-bottom:92px;
+background:linear-gradient(160deg,#fbf0dc,#f3dfbd 55%,#ecd3ac)}
+main{max-width:620px;margin:auto;padding:16px}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top img{height:58px;max-width:68%;object-fit:contain;mix-blend-mode:multiply}
+.rond{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 3px 10px #0002}
+h1{font-family:Georgia,serif;font-style:italic;font-size:52px;margin:14px 0 2px;color:#6b3a16}
+.sous{color:#8a5a33;margin-bottom:16px}
+#q{width:100%;padding:17px 18px;font-size:17px;border:0;border-radius:18px;background:#fff;box-shadow:0 4px 14px #0002;outline:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px}
+.chip{border:0;white-space:nowrap;padding:10px 15px;border-radius:999px;background:#fff8ec;color:#6b3a16;font-weight:bold;box-shadow:0 2px 8px #0001}
+.chip.actif{background:#9a5a24;color:#fff}
+.ligne{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 4px}
+.ligne b{font-size:21px}.ligne span{color:#d96c00;font-weight:bold}
+.card{display:flex;gap:13px;align-items:center;background:#fffdf8;border-radius:22px;padding:13px;margin:11px 0;box-shadow:0 5px 16px #7a4a211f}
+.thumb{width:92px;height:92px;border-radius:17px;display:flex;align-items:center;justify-content:center;font-size:46px;background:linear-gradient(145deg,#d99a55,#a8642c);flex:none}
+.info{flex:1}.nom{font-size:20px;font-weight:bold;color:#4a2c14}
+.prix{font-size:31px;font-weight:bold;color:#e06f00;line-height:1.05}
+.actions{display:flex;flex-direction:column;gap:7px}
+.icone{border:0;background:#f7ead2;width:40px;height:40px;border-radius:50%;font-size:18px}
+.form{background:#fffdf8;border-radius:22px;padding:16px;margin:18px 0;box-shadow:0 5px 16px #7a4a211f}
+.form input{width:100%;padding:15px;font-size:17px;border:1.5px solid #e3cda8;border-radius:14px;margin:6px 0}
+.vert{width:100%;padding:16px;font-size:18px;font-weight:bold;border:0;border-radius:15px;background:#9a5a24;color:#fff}
+.gris{width:100%;padding:13px;border:0;border-radius:15px;background:#eee;margin-top:8px;display:none}
+#mic{position:fixed;right:18px;bottom:92px;width:76px;height:76px;border-radius:50%;border:0;
+background:radial-gradient(circle at 35% 30%,#ff9a2e,#e85d00);color:#fff;font-size:36px;box-shadow:0 9px 22px #e85d0066;z-index:5}
+#mic.ecoute{background:radial-gradient(circle at 35% 30%,#ff6b6b,#c40000)}
+#dit{position:fixed;right:18px;bottom:176px;background:#fff;padding:8px 12px;border-radius:12px;box-shadow:0 3px 12px #0003;max-width:70vw;display:none;z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fffdf8;display:flex;justify-content:space-around;
+padding:10px 4px 13px;border-top:1px solid #ecd9b8;z-index:4}
+nav div{text-align:center;font-size:13px;color:#8a5a33}nav b{display:block;font-size:23px}
+nav .actif{color:#d96c00}
+</style></head><body><main>
+<div class="top"><img src="logo.jpg" alt="Habitat et Service"><div class="rond">🔔</div></div>
+<h1>Prix Bois</h1>
+<div class="sous">Consultez les prix du bois en temps réel 🌿</div>
+<input id="q" placeholder="🔎  Rechercher un bois, une essence...">
+<div class="chips">
+<button class="chip actif" onclick="cat(this,'')">🌲 Tous</button>
+<button class="chip" onclick="cat(this,'rouge blanc')">🌲 Résineux</button>
+<button class="chip" onclick="cat(this,'hetre chene')">🍃 Feuillus</button>
+<button class="chip" onclick="cat(this,'mdf contreplaque')">▦ Panneaux</button>
+</div>
+<div class="ligne"><b>Liste des prix</b><span onclick="q.value='';categorie='';chercher()">Voir tout ›</span></div>
 <div id="res"></div>
-<div class="form" id="form">
-<h3 id="titreForm">Ajouter un produit</h3>
+<div class="form" id="form"><h3 id="titreForm">Ajouter un produit</h3>
 <input id="nom" placeholder="Nom du produit">
 <input id="prix" placeholder="Prix, ex: 21,50 DH/mL">
 <button class="vert" id="btnSave" onclick="sauverProduit()">+ Ajouter un produit</button>
-<button class="gris" id="btnCancel" onclick="annuler()">Annuler</button>
-</div>
+<button class="gris" id="btnCancel" onclick="annuler()">Annuler</button></div>
 </main>
+<div id="dit"></div><button id="mic">🎤</button>
+<nav>
+<div class="actif" onclick="window.scrollTo({top:0,behavior:'smooth'})"><b>🏠</b>Accueil</div>
+<div onclick="q.focus()"><b>🏷️</b>Prix</div>
+<div onclick="form.scrollIntoView({behavior:'smooth'})"><b>➕</b>Ajouter</div>
+<div onclick="mic.click()"><b>🎤</b>Vocal</div>
+</nav>
 <script>
 let defaut=[
 ["Bois rouge 150x25 US","21,50 DH/mL"],["Bois rouge 125x38 V","18 DH/mL"],
@@ -41,18 +68,22 @@ let defaut=[
 ["Hêtre 50","14 600 DH/m³"],["Chêne 80","14 600 DH/m³"],
 ["MDF brut 18","80 DH/mètre linéaire"],["Contreplaqué Zebrano 3,6","110 DH/pièce"]];
 let produits=JSON.parse(localStorage.getItem("prixbois2")||"null")||defaut;
-let edition=-1;
+let edition=-1,categorie="";
 function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/,/g,".").replace(/[^a-z0-9. ]/g," ")}
-let remplace={"bisous":"bois","bisou":"bois","boit":"bois","cent cinquante":"150","cent vingt cinq":"125","deux cents":"200","deux cent":"200","vingt cinq":"25","trente huit":"38","cinquante":"50","quarante":"40","vingt sept":"27","quatre vingts":"80","quatre vingt":"80","dix huit":"18","trois virgule six":"3.6","trois point six":"3.6","le prix de":" ","prix de":" ","combien":" "};
+let remplace={"bisous":"bois","bisou":"bois","cent cinquante":"150","cent vingt cinq":"125","deux cents":"200","deux cent":"200","vingt cinq":"25","trente huit":"38","cinquante":"50","quarante":"40","vingt sept":"27","quatre vingts":"80","quatre vingt":"80","dix huit":"18","trois virgule six":"3.6","le prix de":" ","prix de":" ","combien":" "};
+function cat(btn,c){document.querySelectorAll(".chip").forEach(x=>x.classList.remove("actif"));btn.classList.add("actif");categorie=c;chercher()}
 function chercher(){
  let t=" "+norm(q.value)+" ";
  for(let m in remplace)t=t.replaceAll(" "+m+" "," "+remplace[m]+" ");
  let mots=t.trim().split(/\s+/).filter(x=>x&&x!="x"&&x!="le"&&x!="la"&&x!="de");
- let liste=produits.map((p,i)=>[p,i]).filter(([p])=>mots.every(m=>norm(p[0]).includes(m)));
+ let liste=produits.map((p,i)=>[p,i]).filter(([p])=>
+   mots.every(m=>norm(p[0]).includes(m)) &&
+   (!categorie||categorie.split(" ").some(c=>norm(p[0]).includes(c))));
  res.innerHTML=liste.length?liste.map(([p,i])=>
- `<div class="card"><div class="info"><div class="nom">${p[0]}</div><div class="prix">${p[1]}</div></div>
- <button class="icone" onclick="modifier(${i})">✏️</button>
- <button class="icone" onclick="supprimer(${i})">🗑️</button></div>`).join("")
+ `<div class="card"><div class="thumb">🪵</div><div class="info">
+ <div class="nom">${p[0]}</div><div class="prix">${p[1]}</div></div>
+ <div class="actions"><button class="icone" onclick="modifier(${i})">✏️</button>
+ <button class="icone" onclick="supprimer(${i})">🗑️</button></div></div>`).join("")
  :'<div class="card"><div class="info">Produit introuvable</div></div>';
 }
 function stocker(){localStorage.setItem("prixbois2",JSON.stringify(produits));chercher()}
@@ -67,9 +98,10 @@ function supprimer(i){if(confirm("Supprimer "+produits[i][0]+" ?")){produits.spl
 q.oninput=chercher;chercher();
 mic.onclick=()=>{
  let R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ dit.style.display="block";
  if(!R){dit.textContent="Micro non disponible ici";return}
- let r=new R();r.lang="fr-FR";r.interimResults=false;
- mic.classList.add("ecoute");dit.textContent="🔴 Je vous écoute, parlez...";r.start();
+ let r=new R();r.lang="fr-FR";mic.classList.add("ecoute");
+ dit.textContent="🔴 Je vous écoute...";r.start();
  r.onresult=e=>{let t=e.results[0][0].transcript;q.value=t;dit.textContent="Vous avez dit : "+t;chercher()};
  r.onerror=e=>dit.textContent="Erreur micro : "+e.error;
  r.onend=()=>mic.classList.remove("ecoute");
