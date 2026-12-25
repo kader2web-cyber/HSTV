@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prix Bois</title>
+<style>
+body{font-family:Arial;margin:0;background:#f7f2ea;color:#222}
+header{background:#fff;text-align:center;padding:10px}
+header img{max-width:85%;max-height:150px}
+h1{color:#6b3f1d;margin:5px}
+main{padding:15px;max-width:600px;margin:auto}
+input{width:100%;padding:16px;font-size:19px;border:2px solid #8a5a2b;border-radius:14px;box-sizing:border-box}
+#mic{display:block;margin:18px auto;width:110px;height:110px;border-radius:50%;border:0;background:#6b3f1d;color:#fff;font-size:48px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:10px 0;box-shadow:0 2px 8px #0002}
+.prix{font-size:34px;font-weight:bold;color:#137333}
+button.add{width:100%;padding:16px;font-size:18px;border:0;border-radius:14px;background:#137333;color:#fff}
+small{color:#666}
+</style></head><body>
+<header><img src="logo.jpg" alt="Habitat et Service"><h1>Prix Bois</h1></header>
+<main>
+<input id="q" placeholder="Rechercher un produit...">
+<button id="mic">🎤</button>
+<div style="text-align:center"><b>Appuyer et parler</b><div id="dit"></div></div>
+<div id="res"></div>
+<h3>Ajouter un produit</h3>
+<input id="nom" placeholder="Nom du produit"><br><br>
+<input id="prix" placeholder="Prix, ex: 21,50 DH/mL"><br><br>
+<button class="add" onclick="ajouter()">+ Ajouter un produit</button>
+<p><small>Cliquer sur un prix pour le modifier.</small></p>
+</main>
+<script>
+let defaut=[
+["Bois rouge 150x25 US","21,50 DH/mL"],["Bois rouge 125x38 V","18 DH/mL"],
+["Bois rouge 200x50 VI","40 DH/mL"],["Bois blanc 40","30 DH/mL"],
+["Bois blanc 50","45 DH/mL"],["Hêtre 27 SUP","12 500 DH/m³"],
+["Hêtre 50","14 600 DH/m³"],["Chêne 80","14 600 DH/m³"],
+["MDF brut 18","80 DH/mètre linéaire"],["Contreplaqué Zebrano 3,6","110 DH/pièce"]];
+let produits=JSON.parse(localStorage.getItem("prixbois")||"null")||defaut;
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/,/g,".").replace(/[^a-z0-9. ]/g," ")}
+let mots={"cent cinquante":"150","cent vingt cinq":"125","deux cents":"200","deux cent":"200","vingt cinq":"25","trente huit":"38","cinquante":"50","quarante":"40","vingt sept":"27","quatre vingts":"80","quatre vingt":"80","dix huit":"18","trois virgule six":"3.6","trois point six":"3.6"};
+function chercher(){
+ let t=" "+norm(document.getElementById("q").value)+" ";
+ for(let m in mots)t=t.replaceAll(" "+m+" "," "+mots[m]+" ");
+ let motsQ=t.trim().split(/\s+/).filter(x=>x&&x!="x");
+ let liste=produits.filter(p=>motsQ.every(m=>norm(p[0]).includes(m)));
+ document.getElementById("res").innerHTML=liste.length?liste.map(p=>{
+  let i=produits.indexOf(p);
+  return `<div class="card"><div>${p[0]}</div><div class="prix" onclick="modifier(${i})">${p[1]}</div></div>`}).join("")
+  :'<div class="card">Produit introuvable</div>';
+}
+function sauver(){localStorage.setItem("prixbois",JSON.stringify(produits));chercher()}
+function ajouter(){let n=nom.value.trim(),p=prix.value.trim();if(n&&p){produits.push([n,p]);nom.value=prix.value="";sauver()}}
+function modifier(i){let p=prompt("Nouveau prix pour "+produits[i][0],produits[i][1]);if(p){produits[i][1]=p;sauver()}}
+document.getElementById("q").oninput=chercher;chercher();
+document.getElementById("mic").onclick=()=>{
+ let R=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!R){alert("Micro non disponible ici, essayer dans Chrome");return}
+ let r=new R();r.lang="fr-FR";r.start();
+ document.getElementById("dit").textContent="Je vous écoute...";
+ r.onresult=e=>{let t=e.results[0][0].transcript;document.getElementById("q").value=t;
+ document.getElementById("dit").textContent="Vous avez dit : "+t;chercher()};
+ r.onerror=()=>document.getElementById("dit").textContent="Micro refusé ou erreur";
+};
+</script></body></html>
