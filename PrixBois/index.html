@@ -9,7 +9,12 @@ main{max-width:620px;margin:auto;padding:16px}
 .rond{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:21px;box-shadow:0 3px 10px #0002}
 h1{font-family:Georgia,serif;font-style:italic;font-size:52px;margin:14px 0 2px;color:#6b3a16}
 .sous{color:#8a5a33;margin-bottom:16px}
-#q{width:100%;padding:17px 18px;font-size:17px;border:0;border-radius:18px;background:#fff;box-shadow:0 4px 14px #0002;outline:none}
+#searchRow{display:flex;gap:10px;align-items:center}
+#q{flex:1;min-width:0;padding:17px 18px;font-size:17px;border:0;border-radius:18px;background:#fff;box-shadow:0 4px 14px #0002;outline:none}
+#mic{width:64px;height:64px;flex:none;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px #0003;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#mic svg{width:36px;height:36px}
+#mic.ecoute{box-shadow:0 0 0 7px #ea433533,0 4px 14px #0003;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px}
 .chip{border:0;white-space:nowrap;padding:10px 15px;border-radius:999px;background:#fff8ec;color:#6b3a16;font-weight:bold;box-shadow:0 2px 8px #0001}
 .chip.actif{background:#9a5a24;color:#fff}
@@ -28,9 +33,7 @@ h1{font-family:Georgia,serif;font-style:italic;font-size:52px;margin:14px 0 2px;
 .gris{width:100%;padding:13px;border:0;border-radius:15px;background:#eee;margin-top:8px;display:none}
 .catLigne{display:flex;align-items:center;gap:8px;background:#fff8ec;border-radius:14px;padding:10px 12px;margin:8px 0}
 .catLigne b{flex:1}
-#mic{position:fixed;right:18px;bottom:92px;width:76px;height:76px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff9a2e,#e85d00);color:#fff;font-size:36px;box-shadow:0 9px 22px #e85d0066;z-index:5}
-#mic.ecoute{background:radial-gradient(circle at 35% 30%,#ff6b6b,#c40000)}
-#dit{position:fixed;right:18px;bottom:176px;background:#fff;padding:8px 12px;border-radius:12px;box-shadow:0 3px 12px #0003;max-width:70vw;display:none;z-index:5}
+#dit{position:fixed;left:50%;transform:translateX(-50%);top:18px;background:#fff;padding:10px 14px;border-radius:12px;box-shadow:0 3px 12px #0003;max-width:88vw;display:none;z-index:9;text-align:center}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fffdf8;display:flex;justify-content:space-around;padding:10px 4px 13px;border-top:1px solid #ecd9b8;z-index:4}
 nav div{text-align:center;font-size:13px;color:#8a5a33}nav b{display:block;font-size:23px}
 nav .actif{color:#d96c00}
@@ -38,25 +41,28 @@ nav .actif{color:#d96c00}
 <div class="top"><img src="logo.jpg" alt="Habitat et Service"><div class="rond">🔔</div></div>
 <h1>Prix Bois</h1>
 <div class="sous">Consultez les prix du bois en temps réel 🌿</div>
-<input id="q" placeholder="🔎  Rechercher un bois, une essence...">
+<div id="searchRow">
+<input id="q" placeholder="🔎  Rechercher un bois...">
+<button id="mic" title="Recherche vocale">
+<svg viewBox="0 0 24 24"><path fill="#4285F4" d="M12 15c1.66 0 3-1.34 3-3V6c0-1.66-1.34-3-3-3S9 4.34 9 6v6c0 1.66 1.34 3 3 3z"/><path fill="#34A853" d="M11 18.92V21h2v-2.92c2.72-.45 4.8-2.8 4.98-5.58h-2.02c-.2 2.02-1.9 3.5-3.96 3.5s-3.76-1.48-3.96-3.5H6.02C6.2 15.12 8.28 18.47 11 18.92z"/><path fill="#FBBC05" d="M7.05 16.5C6.4 15.45 6 14.24 6 13H4c0 1.85.65 3.55 1.74 4.88l1.31-1.38z"/><path fill="#EA4335" d="M18.26 17.88C19.35 16.55 20 14.85 20 13h-2c0 1.24-.4 2.45-1.05 3.5l1.31 1.38z"/></svg>
+</button>
+</div>
 <div class="chips" id="chips"></div>
 <div class="ligne"><b>Liste des prix</b><span onclick="voirTout()">Voir tout ›</span></div>
 <div id="res"></div>
-
 <div class="form" id="form"><h3 id="titreForm">Ajouter un produit</h3>
 <input id="nom" placeholder="Nom du produit">
 <input id="prix" placeholder="Prix, ex: 21,50 DH/mL">
 <select id="selCat"></select>
 <button class="vert" id="btnSave" onclick="sauverProduit()">+ Ajouter un produit</button>
 <button class="gris" id="btnCancel" onclick="annuler()">Annuler</button></div>
-
 <div class="form" id="formCat"><h3 id="titreCat">Catégories</h3>
 <div id="listeCats"></div>
 <input id="nomCat" placeholder="Nouvelle catégorie, ex: Panneaux">
 <button class="vert" id="btnCat" onclick="sauverCat()">+ Ajouter une catégorie</button>
 <button class="gris" id="btnCancelCat" onclick="annulerCat()">Annuler</button></div>
 </main>
-<div id="dit"></div><button id="mic">🎤</button>
+<div id="dit"></div>
 <nav>
 <div class="actif" onclick="window.scrollTo({top:0,behavior:'smooth'})"><b>🏠</b>Accueil</div>
 <div onclick="q.focus()"><b>🏷️</b>Prix</div>
@@ -76,7 +82,7 @@ produits=produits.map(p=>{
  if(p[2])return p;
  let n=p[0].toLowerCase();
  let c=(n.includes("mdf")||n.includes("contrepla"))?"Panneaux":
-       (n.includes("hêtre")||n.includes("hetre")||n.includes("chêne")||n.includes("chene"))?"Feuillus":"Résineux";
+ (n.includes("hêtre")||n.includes("hetre")||n.includes("chêne")||n.includes("chene"))?"Feuillus":"Résineux";
  return [p[0],p[1],c];
 });
 let edition=-1,editionCat=-1,categorie="";
@@ -85,14 +91,14 @@ let remplace={"bisous":"bois","bisou":"bois","cent cinquante":"150","cent vingt 
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
 function afficherCats(){
  chips.innerHTML=`<button class="chip ${categorie===""?"actif":""}" onclick="choisirCat(-1)">🌲 Tous</button>`+
-  categories.map((c,i)=>`<button class="chip ${categorie===c?"actif":""}" onclick="choisirCat(${i})">${esc(c)}</button>`).join("");
+ categories.map((c,i)=>`<button class="chip ${categorie===c?"actif":""}" onclick="choisirCat(${i})">${esc(c)}</button>`).join("");
  let avant=selCat.value;
  selCat.innerHTML=categories.map(c=>`<option>${esc(c)}</option>`).join("");
  if(categories.includes(avant))selCat.value=avant;
  listeCats.innerHTML=categories.map((c,i)=>
-  `<div class="catLigne"><b>${esc(c)}</b>
-   <button class="icone" onclick="modifierCat(${i})">✏️</button>
-   <button class="icone" onclick="supprimerCat(${i})">🗑️</button></div>`).join("");
+ `<div class="catLigne"><b>${esc(c)}</b>
+ <button class="icone" onclick="modifierCat(${i})">✏️</button>
+ <button class="icone" onclick="supprimerCat(${i})">🗑️</button></div>`).join("");
 }
 function choisirCat(i){categorie=i<0?"":categories[i];afficherCats();chercher()}
 function voirTout(){q.value="";categorie="";afficherCats();chercher()}
@@ -101,8 +107,7 @@ function chercher(){
  for(let m in remplace)t=t.replaceAll(" "+m+" "," "+remplace[m]+" ");
  let mots=t.trim().split(/\s+/).filter(x=>x&&x!="x"&&x!="le"&&x!="la"&&x!="de");
  let liste=produits.map((p,i)=>[p,i]).filter(([p])=>
-   mots.every(m=>norm(p[0]+" "+p[2]).includes(m)) &&
-   (!categorie||p[2]===categorie));
+ mots.every(m=>norm(p[0]+" "+p[2]).includes(m))&&(!categorie||p[2]===categorie));
  res.innerHTML=liste.length?liste.map(([p,i])=>
  `<div class="card"><div class="thumb">🌲</div><div class="info">
  <div class="nom">${esc(p[0])}</div><div class="catNom">🗂️ ${esc(p[2]||"Sans catégorie")}</div>
@@ -136,8 +141,8 @@ function annulerCat(){editionCat=-1;nomCat.value="";titreCat.textContent="Catég
 function sauverCat(){let n=nomCat.value.trim();if(!n)return alert("Écrire le nom de la catégorie");
  if(categories.some((c,i)=>norm(c)===norm(n)&&i!==editionCat))return alert("Cette catégorie existe déjà");
  if(editionCat>=0){let ancien=categories[editionCat];categories[editionCat]=n;
-  produits.forEach(p=>{if(p[2]===ancien)p[2]=n});
-  if(categorie===ancien)categorie=n;
+ produits.forEach(p=>{if(p[2]===ancien)p[2]=n});
+ if(categorie===ancien)categorie=n;
  }else categories.push(n);
  annulerCat();stocker()}
 function supprimerCat(i){let c=categories[i];
@@ -151,11 +156,12 @@ q.oninput=chercher;stocker();
 mic.onclick=()=>{
  let R=window.SpeechRecognition||window.webkitSpeechRecognition;
  dit.style.display="block";
- if(!R){dit.textContent="Micro non disponible ici";return}
+ if(!R){dit.textContent="Micro non disponible ici";setTimeout(()=>dit.style.display="none",3000);return}
  let r=new R();r.lang="fr-FR";mic.classList.add("ecoute");
  dit.textContent="🔴 Je vous écoute...";r.start();
- r.onresult=e=>{let t=e.results[0][0].transcript;q.value=t;dit.textContent="Vous avez dit : "+t;chercher()};
- r.onerror=e=>dit.textContent="Erreur micro : "+e.error;
+ r.onresult=e=>{let t=e.results[0][0].transcript;q.value=t;dit.textContent="Vous avez dit : "+t;chercher();
+ setTimeout(()=>dit.style.display="none",3000)};
+ r.onerror=e=>{dit.textContent="Erreur micro : "+e.error;setTimeout(()=>dit.style.display="none",3000)};
  r.onend=()=>mic.classList.remove("ecoute");
 };
 </script></body></html>
