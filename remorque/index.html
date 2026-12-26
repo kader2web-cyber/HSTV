@@ -66,14 +66,14 @@ function playNext(){
   function done(){playing=false;playNext();}
   if(ville=="Ghayeb"||ville=="Attente"){
     p.onended=done;
-    p.src="audio/"+(ville=="Ghayeb"?"ghayeb_":"attente_")+encodeURIComponent(chauffeur)+".mp3";
+    p.src="../audio/"+(ville=="Ghayeb"?"ghayeb_":"attente_")+encodeURIComponent(chauffeur)+".mp3";
     p.play().catch(done);
     return;
   }
-  var f2="audio/ville_"+encodeURIComponent(ville)+".mp3";
+  var f2="../audio/ville_"+encodeURIComponent(ville)+".mp3";
   var pre=new Audio(f2);pre.load();
   p.onended=function(){p.onended=done;p.src=f2;p.play().catch(done);};
-  p.src="audio/chauffeur_"+encodeURIComponent(chauffeur)+".mp3";
+  p.src="../audio/chauffeur_"+encodeURIComponent(chauffeur)+".mp3";
   p.play().catch(done);
 }
 function parler(btn){
