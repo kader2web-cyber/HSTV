@@ -35,8 +35,8 @@ td{padding:.3vh 4px .3vh 14px;background:#ffffff;border-bottom:5px solid #f1f5f9
 75%{background:#d400ff;color:#fff;box-shadow:0 0 25px #d400ff,0 0 45px #d400ff;transform:scale(1) rotate(2deg)}
 100%{background:#ff0000;color:#fff;box-shadow:0 0 25px #ff0000,0 0 45px #ff0000;transform:scale(1.12) rotate(-2deg)}
 }
-@media(max-width:600px){body{padding:10px 6px 0}#bannerwrap{border-radius:10px;height:auto;aspect-ratio:4}#date{padding-left:10px;padding-right:10px}th,td{padding:5px 2px 5px 10px}.icon-cell{padding-right:8px}#tickerbar{margin:6px -6px 0}}
-@media(min-width:1600px){#bannerwrap{height:16vh;border-radius:18px}}
+@media(max-width:600px){body{padding:10px 6px 0}#bannerwrap{border-radius:10px;height:auto;aspect-ratio:4}#date{padding-left:10px;padding-right:10px;font-size:15px;letter-spacing:0;white-space:nowrap}th,td{padding:5px 2px 5px 10px}.icon-cell{padding-right:8px}#tickerbar{margin:6px -6px 0}}
+  @media(min-width:1600px){#bannerwrap{height:16vh;border-radius:18px}}
 @media(orientation:portrait) and (min-width:601px){#bannerwrap{height:auto;aspect-ratio:4}}
 @media(min-aspect-ratio:4/3){#banner{object-fit:contain;object-position:center}}
 </style>
@@ -52,8 +52,8 @@ td{padding:.3vh 4px .3vh 14px;background:#ffffff;border-bottom:5px solid #f1f5f9
 <div id="tickerbar"><marquee id="ticker" scrollamount="14">HABITAT ET SERVICES</marquee></div>
 <script>
 var ID="1HI4ELwitQnhAGR7QQxi8rmdZnPoUahU_Yter7lurhLo";
-var ICON="<svg viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#0b2a4a'/><path d='M24 64 V50 a26 26 0 0 1 52 0 V64' fill='none' stroke='#ff8c00' stroke-width='8' stroke-linecap='round'/><rect x='13' y='55' width='20' height='30' rx='9' fill='#00c8ff'/><rect x='67' y='55' width='20' height='30' rx='9' fill='#00c8ff'/><rect x='19' y='62' width='8' height='16' rx='4' fill='#fff'/><rect x='73' y='62' width='8' height='16' rx='4' fill='#fff'/><circle cx='41' cy='72' r='3.5' fill='#ffbe00'/><circle cx='50' cy='72' r='5' fill='#ffbe00'/><circle cx='59' cy='72' r='3.5' fill='#ffbe00'/></svg>";
-function horloge(){
+var ICON="<svg viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#dcfce7'/><path d='M24 64 V50 a26 26 0 0 1 52 0 V64' fill='none' stroke='#166534' stroke-width='8' stroke-linecap='round'/><rect x='13' y='55' width='20' height='30' rx='9' fill='#e67e22'/><rect x='67' y='55' width='20' height='30' rx='9' fill='#e67e22'/><rect x='19' y='62' width='8' height='16' rx='4' fill='#fff'/><rect x='73' y='62' width='8' height='16' rx='4' fill='#fff'/><circle cx='41' cy='72' r='3.5' fill='#c9a227'/><circle cx='50' cy='72' r='5' fill='#c9a227'/><circle cx='59' cy='72' r='3.5' fill='#c9a227'/></svg>";
+  function horloge(){
   document.getElementById("clock").innerHTML=new Date().toLocaleTimeString("fr-FR");
 }
 horloge();setInterval(horloge,1000);
