@@ -15,8 +15,7 @@ body{background:#f1f5f9;color:#0f172a;font-family:Arial;margin:0;padding:1vh 1.2
 .dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:#22c55e;vertical-align:middle;margin-right:.35em;animation:ramach 1.2s infinite}
 @keyframes ramach{0%,100%{opacity:1;box-shadow:0 0 18px #22c55e}50%{opacity:.25;box-shadow:none}}
 #clock{color:#0f172a}
-#mute{background:#dcfce7;border:none;border-radius:50%;width:clamp(38px,5vmin,54px);height:clamp(38px,5vmin,54px);font-size:clamp(20px,2.8vmin,30px);cursor:pointer;vertical-align:middle;line-height:1}
-  table{width:100%;flex:1;min-height:0;border-collapse:collapse;font-size:clamp(23px,5.6vmin,56px)}
+table{width:100%;flex:1;min-height:0;border-collapse:collapse;font-size:clamp(23px,5.6vmin,56px)}
 th{color:#64748b;text-align:left;padding:.3vh 4px .3vh 14px;font-size:.78em;white-space:nowrap}
 td{padding:.3vh 4px .3vh 14px;background:#ffffff;border-bottom:5px solid #f1f5f9;font-weight:bold;vertical-align:middle;white-space:nowrap;line-height:1.15}
 .dest{color:#0f172a}.pts{color:#16a34a;white-space:nowrap}
@@ -44,7 +43,7 @@ td{padding:.3vh 4px .3vh 14px;background:#ffffff;border-bottom:5px solid #f1f5f9
 </head>
 <body>
 <div id="bannerwrap"><picture><source media="(min-aspect-ratio:4/3)" srcset="banner-wide.png"><img id="banner" src="banner.png" alt="Habitat et Service"></picture></div>
-<div id="date"><span><span class="dot"></span><span id="datetxt">AFFECTATIONS</span></span><span><span id="clock">--:--:--</span> <button id="mute" onclick="toggleSon()">🔊</button></span></div>
+<div id="date"><span><span class="dot"></span><span id="datetxt">AFFECTATIONS</span></span><span id="clock">--:--:--</span></div>
 <table>
 <thead><tr><th>Chauffeur</th><th>Destination</th><th>P-mois</th><th style="text-align:right;padding-right:10px">Écoute</th></tr></thead>
 <tbody id="rows"></tbody>
@@ -58,14 +57,9 @@ function horloge(){
   document.getElementById("clock").innerHTML=new Date().toLocaleTimeString("fr-FR");
 }
 horloge();setInterval(horloge,1000);
-var prev=null,queue=[],playing=false,muted=false;
-function toggleSon(){
-  muted=!muted;
-  document.getElementById("mute").innerHTML=muted?"🔇":"🔊";
-  if(muted){queue=[];document.getElementById("player").pause();playing=false;}
-}
+var prev=null,queue=[],playing=false;
 function playNext(){
-  if(muted||playing||!queue.length)return;
+  if(playing||!queue.length)return;
   playing=true;
   var item=queue.shift(),p=document.getElementById("player");
   var chauffeur=item[0].trim(),ville=item[1].trim();
@@ -83,7 +77,6 @@ function playNext(){
   p.play().catch(done);
 }
 function parler(btn){
-  if(muted)return;
   queue.push([btn.dataset.chauffeur,btn.dataset.ville]);
   playNext();
 }
