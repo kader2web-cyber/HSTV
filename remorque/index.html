@@ -15,6 +15,7 @@ body{background:#f1f5f9;color:#0f172a;font-family:Arial;margin:0;padding:1vh 1.2
 .dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:#22c55e;vertical-align:middle;margin-right:.35em;animation:ramach 1.2s infinite}
 @keyframes ramach{0%,100%{opacity:1;box-shadow:0 0 18px #22c55e}50%{opacity:.25;box-shadow:none}}
 #clock{color:#0f172a}
+#mute{background:#dcfce7;border:none;border-radius:50%;width:1.6em;height:1.6em;font-size:.8em;cursor:pointer;vertical-align:middle}
 table{width:100%;flex:1;min-height:0;border-collapse:collapse;font-size:clamp(23px,5.6vmin,56px)}
 th{color:#64748b;text-align:left;padding:.3vh 4px .3vh 14px;font-size:.78em;white-space:nowrap}
 td{padding:.3vh 4px .3vh 14px;background:#ffffff;border-bottom:5px solid #f1f5f9;font-weight:bold;vertical-align:middle;white-space:nowrap;line-height:1.15}
@@ -27,7 +28,7 @@ td{padding:.3vh 4px .3vh 14px;background:#ffffff;border-bottom:5px solid #f1f5f9
 .btn-son:active{transform:scale(.92)}
 #player{display:none}
 #tickerbar{flex:none;margin:.6vh -1.2vw 0;background:#14532d;color:#E6C87A;font-size:clamp(21px,4.2vmin,38px);font-weight:bold;padding:.9vh 0}
-  .absent-name{display:inline-block;background:#dc2626;color:#fff;padding:2px 16px;border:3px solid #fff;border-radius:10px;animation:wahaj .6s infinite}
+.absent-name{display:inline-block;background:#dc2626;color:#fff;padding:2px 16px;border:3px solid #fff;border-radius:10px;animation:wahaj .6s infinite}
 @keyframes wahaj{
 0%{background:#ff0000;color:#fff;box-shadow:0 0 25px #ff0000,0 0 45px #ff0000;transform:scale(1.12) rotate(-2deg)}
 25%{background:#ff7b00;color:#fff;box-shadow:0 0 25px #ff7b00,0 0 45px #ff7b00;transform:scale(1) rotate(2deg)}
@@ -36,14 +37,14 @@ td{padding:.3vh 4px .3vh 14px;background:#ffffff;border-bottom:5px solid #f1f5f9
 100%{background:#ff0000;color:#fff;box-shadow:0 0 25px #ff0000,0 0 45px #ff0000;transform:scale(1.12) rotate(-2deg)}
 }
 @media(max-width:600px){body{padding:10px 6px 0}#bannerwrap{border-radius:10px;height:auto;aspect-ratio:4}#date{padding-left:10px;padding-right:10px;font-size:15px;letter-spacing:0;white-space:nowrap}th,td{padding:5px 2px 5px 10px}.icon-cell{padding-right:8px}#tickerbar{margin:6px -6px 0}}
-  @media(min-width:1600px){#bannerwrap{height:16vh;border-radius:18px}}
+@media(min-width:1600px){#bannerwrap{height:16vh;border-radius:18px}}
 @media(orientation:portrait) and (min-width:601px){#bannerwrap{height:auto;aspect-ratio:4}}
 @media(min-aspect-ratio:4/3){#banner{object-fit:contain;object-position:center}}
 </style>
 </head>
 <body>
 <div id="bannerwrap"><picture><source media="(min-aspect-ratio:4/3)" srcset="banner-wide.png"><img id="banner" src="banner.png" alt="Habitat et Service"></picture></div>
-<div id="date"><span><span class="dot"></span><span id="datetxt">AFFECTATIONS</span></span><span id="clock">--:--:--</span></div>
+<div id="date"><span><span class="dot"></span><span id="datetxt">AFFECTATIONS</span></span><span><span id="clock">--:--:--</span> <button id="mute" onclick="toggleSon()">🔊</button></span></div>
 <table>
 <thead><tr><th>Chauffeur</th><th>Destination</th><th>P-mois</th><th style="text-align:right;padding-right:10px">Écoute</th></tr></thead>
 <tbody id="rows"></tbody>
@@ -53,13 +54,18 @@ td{padding:.3vh 4px .3vh 14px;background:#ffffff;border-bottom:5px solid #f1f5f9
 <script>
 var ID="1HI4ELwitQnhAGR7QQxi8rmdZnPoUahU_Yter7lurhLo";
 var ICON="<svg viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#dcfce7'/><path d='M24 64 V50 a26 26 0 0 1 52 0 V64' fill='none' stroke='#166534' stroke-width='8' stroke-linecap='round'/><rect x='13' y='55' width='20' height='30' rx='9' fill='#e67e22'/><rect x='67' y='55' width='20' height='30' rx='9' fill='#e67e22'/><rect x='19' y='62' width='8' height='16' rx='4' fill='#fff'/><rect x='73' y='62' width='8' height='16' rx='4' fill='#fff'/><circle cx='41' cy='72' r='3.5' fill='#c9a227'/><circle cx='50' cy='72' r='5' fill='#c9a227'/><circle cx='59' cy='72' r='3.5' fill='#c9a227'/></svg>";
-  function horloge(){
+function horloge(){
   document.getElementById("clock").innerHTML=new Date().toLocaleTimeString("fr-FR");
 }
 horloge();setInterval(horloge,1000);
-var prev=null,queue=[],playing=false;
+var prev=null,queue=[],playing=false,muted=false;
+function toggleSon(){
+  muted=!muted;
+  document.getElementById("mute").innerHTML=muted?"🔇":"🔊";
+  if(muted){queue=[];document.getElementById("player").pause();playing=false;}
+}
 function playNext(){
-  if(playing||!queue.length)return;
+  if(muted||playing||!queue.length)return;
   playing=true;
   var item=queue.shift(),p=document.getElementById("player");
   var chauffeur=item[0].trim(),ville=item[1].trim();
@@ -77,6 +83,7 @@ function playNext(){
   p.play().catch(done);
 }
 function parler(btn){
+  if(muted)return;
   queue.push([btn.dataset.chauffeur,btn.dataset.ville]);
   playNext();
 }
