@@ -63,6 +63,7 @@ function playNext(){
   playing=true;
   var item=queue.shift(),p=document.getElementById("player");
   var chauffeur=item[0].trim(),ville=item[1].trim();
+  if(chauffeur=="Ghziyel")chauffeur="Ghziyel Mohamed";
   function done(){playing=false;playNext();}
   if(ville=="Ghayeb"||ville=="Attente"){
     p.onended=done;
@@ -77,7 +78,6 @@ function playNext(){
   p.play().catch(done);
 }
 function parler(btn){
-  alert(JSON.stringify(btn.dataset.chauffeur));
   queue.push([btn.dataset.chauffeur,btn.dataset.ville]);
   playNext();
 }
