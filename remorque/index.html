@@ -63,7 +63,8 @@ function playNext(){
   playing=true;
   var item=queue.shift(),p=document.getElementById("player");
   var chauffeur=item[0].trim(),ville=item[1].trim();
-  if(chauffeur=="Ghziyel")chauffeur="Ghziyel Mohamed";
+    var noms={"ghziyel":"Ghziyel Mohamed","qara":"Qara Mohamed","samir":"Samir Sbibih","kabir":"Kabir Ghziyel"};
+  chauffeur=noms[chauffeur.toLowerCase()]||chauffeur;
   function done(){playing=false;playNext();}
   if(ville=="Ghayeb"||ville=="Attente"){
     p.onended=done;
