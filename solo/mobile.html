@@ -24,6 +24,12 @@ body::after{
   content:"🚛";position:fixed;right:2vw;bottom:-4vh;
   font-size:34vh;opacity:.055;pointer-events:none;filter:grayscale(1)
 }
+.banner{
+  width:100%;height:13vh;object-fit:cover;object-position:center;
+  border-radius:1.6vh;margin-bottom:1.2vh;position:relative;z-index:1;
+  border:1px solid rgba(230,200,122,.45);
+  box-shadow:0 10px 30px rgba(0,0,0,.45)
+}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5vh;position:relative;z-index:1}
 .logo{font-size:5.2vh;font-weight:bold;font-style:italic;letter-spacing:.2vw;line-height:.9}
 .logo span{color:#38bdf8}
@@ -92,7 +98,7 @@ body::after{
   border-radius:1.2vh 1.2vh 0 0;padding-top:1.2vh;padding-bottom:1.2vh
 }
 .ligne{
-  height:7.6vh;
+  height:6.4vh;
   background:linear-gradient(90deg,rgba(15,35,60,.88),rgba(7,17,32,.82));
   border:1px solid rgba(255,255,255,.08);border-top:none;
   font-size:2.9vh
@@ -154,6 +160,7 @@ body::after{
 @media (max-width:700px){
   body{height:auto;min-height:100dvh;overflow-y:auto;padding:14px 12px 20px}
   body::after{display:none}
+  .banner{height:auto;aspect-ratio:4;border-radius:14px;margin-bottom:12px}
 
   .top{flex-direction:column;align-items:stretch;gap:12px;margin-bottom:14px}
   .logo{font-size:38px}
@@ -214,6 +221,8 @@ body::after{
 </style>
 </head>
 <body>
+<img class="banner" src="banner.png" alt="Habitat et Service">
+
 <div class="top">
   <div class="gauche">
     <div class="logo">HS<span>TV</span><small>SOLO TV DASHBOARD</small></div>
