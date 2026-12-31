@@ -11,67 +11,138 @@ body{
     radial-gradient(circle at 15% 0%,rgba(59,130,246,.35),transparent 45%),
     radial-gradient(circle at 90% 100%,rgba(34,197,94,.18),transparent 40%),
     linear-gradient(135deg,#10233f 0%,#0b1220 55%,#050a14 100%);
-  color:#fff;padding:20px 26px;height:100vh;overflow:hidden
+  color:#fff;padding:18px 26px;height:100vh;overflow:hidden
 }
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-h1{font-size:38px;letter-spacing:3px;text-shadow:0 0 22px rgba(59,130,246,.6)}
-.maj{color:#9fb3c8;font-size:15px;text-align:right;letter-spacing:1px}
-.maj b{color:#fff;font-size:24px}
-.compteurs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:18px;margin-bottom:18px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.logo{font-size:40px;font-weight:bold;font-style:italic;letter-spacing:2px}
+.logo span{color:#3b82f6}
+.titre{margin-left:22px;padding-left:22px;border-left:1px solid #334155}
+.titre h1{font-size:30px}
+.titre p{color:#9fb3c8;font-size:15px;margin-top:2px}
+.gauche{display:flex;align-items:center}
+.droite{display:flex;align-items:center;gap:14px;text-align:right}
+.heure{font-size:38px;font-weight:bold;line-height:1}
+.heure small{display:block;font-size:12px;color:#9fb3c8;letter-spacing:2px;margin-top:3px}
+.direct{
+  color:#4ade80;border:1px solid rgba(34,197,94,.6);border-radius:10px;
+  padding:9px 16px;font-weight:bold;letter-spacing:1px;background:rgba(34,197,94,.12)
+}
+.direct i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#22c55e;margin-right:8px;box-shadow:0 0 10px #22c55e}
+.compteurs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.25fr;gap:16px;margin-bottom:14px}
 .c{
-  border-radius:18px;padding:14px;text-align:center;
-  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
-  backdrop-filter:blur(6px)
+  border-radius:16px;padding:13px 16px;display:flex;align-items:center;gap:14px;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02))
 }
-.c .icon{font-size:30px;line-height:1;margin-bottom:4px}
-.c .n{font-size:42px;font-weight:bold;line-height:1}
-.c .t{font-size:15px;letter-spacing:3px;margin-top:5px}
-.vert{border:2px solid #22c55e;color:#4ade80;box-shadow:0 0 24px rgba(34,197,94,.35),inset 0 0 24px rgba(34,197,94,.12)}
-.orange{border:2px solid #f59e0b;color:#fbbf24;box-shadow:0 0 24px rgba(245,158,11,.35),inset 0 0 24px rgba(245,158,11,.12)}
-.rouge{border:2px solid #ef4444;color:#f87171;box-shadow:0 0 24px rgba(239,68,68,.35),inset 0 0 24px rgba(239,68,68,.12)}
-.bleu{border:2px solid #3b82f6;color:#60a5fa;box-shadow:0 0 24px rgba(59,130,246,.35),inset 0 0 24px rgba(59,130,246,.12)}
+.c .rond{
+  width:54px;height:54px;border-radius:50%;flex:none;
+  display:flex;align-items:center;justify-content:center;font-size:26px
+}
+.c .n{font-size:40px;font-weight:bold;line-height:1}
+.c .t{font-size:13px;letter-spacing:2px;margin-top:4px;font-weight:bold}
+.barre{height:5px;border-radius:99px;background:rgba(255,255,255,.14);margin-top:7px;overflow:hidden}
+.barre i{display:block;height:100%;border-radius:99px}
+.vert{border:2px solid #22c55e;color:#4ade80;box-shadow:0 0 22px rgba(34,197,94,.30)}
+.vert .rond{background:rgba(34,197,94,.20);border:1px solid rgba(34,197,94,.6)}
+.vert .barre i{background:#22c55e}
+.orange{border:2px solid #f59e0b;color:#fbbf24;box-shadow:0 0 22px rgba(245,158,11,.30)}
+.orange .rond{background:rgba(245,158,11,.20);border:1px solid rgba(245,158,11,.6)}
+.orange .barre i{background:#f59e0b}
+.rouge{border:2px solid #ef4444;color:#f87171;box-shadow:0 0 22px rgba(239,68,68,.30)}
+.rouge .rond{background:rgba(239,68,68,.20);border:1px solid rgba(239,68,68,.6)}
+.rouge .barre i{background:#ef4444}
+.bleu{border:2px solid #3b82f6;color:#60a5fa;box-shadow:0 0 22px rgba(59,130,246,.30)}
+.bleu .rond{background:rgba(59,130,246,.20);border:1px solid rgba(59,130,246,.6)}
+.bleu .barre i{background:#3b82f6}
+.maj{
+  border:1px solid #334155;border-radius:16px;padding:11px 16px;
+  background:rgba(17,28,48,.8);color:#9fb3c8;font-size:14px
+}
+.maj b{display:block;color:#fff;font-size:30px;margin:2px 0}
+.tri{color:#7dd3fc;font-size:15px;margin-bottom:10px}
 .entete,.ligne{
-  display:grid;grid-template-columns:1.2fr 1.4fr .7fr 1fr;
-  align-items:center;gap:16px;padding:0 22px
+  display:grid;grid-template-columns:1.25fr 1.35fr .85fr .95fr;
+  align-items:center;gap:16px;padding:0 20px
 }
-.entete{color:#8fa6bf;font-size:15px;letter-spacing:3px;margin-bottom:10px}
+.entete{
+  color:#8fa6bf;font-size:14px;letter-spacing:2px;font-weight:bold;
+  background:rgba(27,42,69,.75);border:1px solid rgba(255,255,255,.09);
+  border-radius:12px 12px 0 0;padding-top:11px;padding-bottom:11px
+}
 .ligne{
-  height:58px;margin-bottom:9px;border-radius:16px;
-  background:linear-gradient(90deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
-  border:1px solid rgba(255,255,255,.10);
-  box-shadow:0 10px 24px rgba(0,0,0,.35);
-  font-size:25px
+  height:57px;border-radius:0;
+  background:linear-gradient(90deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.08);border-top:none;
+  font-size:24px
 }
-.ligne-vert{border-left:9px solid #22c55e}
-.ligne-orange{border-left:9px solid #f59e0b}
-.ligne-rouge{border-left:9px solid #ef4444}
-.nom{font-weight:bold;letter-spacing:.5px}
-.date{color:#9fb3c8;font-size:21px}
-.pin{margin-right:9px;filter:drop-shadow(0 0 6px rgba(239,68,68,.8))}
+.ligne:last-child{border-radius:0 0 14px 14px}
+.ligne-vert{border-left:8px solid #22c55e}
+.ligne-orange{border-left:8px solid #f59e0b;background:linear-gradient(90deg,rgba(245,158,11,.16),rgba(255,255,255,.02))}
+.ligne-rouge{border-left:8px solid #ef4444;background:linear-gradient(90deg,rgba(239,68,68,.16),rgba(255,255,255,.02))}
+.chauffeur{display:flex;align-items:center;gap:14px}
+.avatar{
+  width:44px;height:44px;border-radius:50%;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-size:21px;font-weight:bold;color:#fff;
+  box-shadow:0 6px 16px rgba(0,0,0,.4)
+}
+.a-vert{background:linear-gradient(135deg,#22c55e,#0ea5a4)}
+.a-orange{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.a-rouge{background:linear-gradient(135deg,#ef4444,#991b1b)}
+.nom{font-weight:bold}
+.date{color:#cbd5e1;font-size:20px}
+.pin{color:#38bdf8;margin-right:9px}
 .badge{
-  display:inline-block;padding:7px 20px;border-radius:999px;
-  font-size:19px;font-weight:bold;text-align:center;min-width:150px
+  display:inline-block;padding:7px 18px;border-radius:9px;
+  font-size:17px;font-weight:bold;text-align:center;min-width:165px;letter-spacing:1px
 }
-.b-vert{background:rgba(34,197,94,.18);color:#4ade80;border:1px solid rgba(34,197,94,.55)}
-.b-orange{background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid rgba(245,158,11,.55)}
-.b-rouge{background:rgba(239,68,68,.18);color:#f87171;border:1px solid rgba(239,68,68,.55)}
+.b-vert{background:rgba(34,197,94,.18);color:#4ade80;border:1px solid rgba(34,197,94,.6)}
+.b-orange{background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid rgba(245,158,11,.6)}
+.b-rouge{background:rgba(239,68,68,.18);color:#f87171;border:1px solid rgba(239,68,68,.6)}
 </style>
 </head>
 <body>
 <div class="top">
-  <h1>🚛 HSTV</h1>
-  <div class="maj">DERNIÈRE MISE À JOUR<br><b id="heure">--:--:--</b></div>
+  <div class="gauche">
+    <div class="logo">HS<span>TV</span></div>
+    <div class="titre">
+      <h1>État des chauffeurs</h1>
+      <p>Disponibilités en temps réel 📡</p>
+    </div>
+  </div>
+  <div class="droite">
+    <div class="heure"><span id="heureTop">--:--</span><small>SALLE DES OPÉRATIONS</small></div>
+    <div class="direct"><i></i>EN DIRECT</div>
+  </div>
 </div>
 
 <div class="compteurs">
-  <div class="c vert"><div class="icon">✅</div><div class="n" id="nDispo">0</div><div class="t">DISPONIBLE</div></div>
-  <div class="c orange"><div class="icon">⏳</div><div class="n" id="nAttente">0</div><div class="t">EN ATTENTE</div></div>
-  <div class="c rouge"><div class="icon">❌</div><div class="n" id="nAbsent">0</div><div class="t">ABSENT</div></div>
-  <div class="c bleu"><div class="icon">👥</div><div class="n" id="nTotal">0</div><div class="t">TOTAL CHAUFFEUR</div></div>
+  <div class="c vert">
+    <div class="rond">🚛</div>
+    <div style="flex:1"><div class="n" id="nDispo">0</div><div class="t">● DISPONIBLE</div>
+    <div class="barre"><i id="barDispo"></i></div></div>
+  </div>
+  <div class="c orange">
+    <div class="rond">🕐</div>
+    <div style="flex:1"><div class="n" id="nAttente">0</div><div class="t">EN ATTENTE</div>
+    <div class="barre"><i id="barAttente"></i></div></div>
+  </div>
+  <div class="c rouge">
+    <div class="rond">🚫</div>
+    <div style="flex:1"><div class="n" id="nAbsent">0</div><div class="t">ABSENT</div>
+    <div class="barre"><i id="barAbsent"></i></div></div>
+  </div>
+  <div class="c bleu">
+    <div class="rond">👥</div>
+    <div style="flex:1"><div class="n" id="nTotal">0</div><div class="t">TOTAL CHAUFFEURS</div>
+    <div class="barre"><i style="width:100%"></i></div></div>
+  </div>
+  <div class="maj">📅 Heure de la dernière mise à jour<b id="heure">--:--:--</b><span id="jour"></span> 🔄</div>
 </div>
 
+<div class="tri">⇅&nbsp; Tri automatique : Disponibles en premier, Absents en bas</div>
+
 <div class="entete">
-  <div>CHAUFFEUR</div><div>DERNIER VOYAGE</div><div>DATE</div><div>STATUT</div>
+  <div>👤 CHAUFFEUR</div><div>📍 DESTINATION</div><div>📅 DATE DU DERNIER VOYAGE</div><div>STATUT</div>
 </div>
 <div id="lignes"></div>
 
@@ -88,21 +159,39 @@ const DATA = [
 const ordre  = {"Disponible":0,"En attente":1,"Absent":2};
 const classe = {"Disponible":"b-vert","En attente":"b-orange","Absent":"b-rouge"};
 const ligne  = {"Disponible":"ligne-vert","En attente":"ligne-orange","Absent":"ligne-rouge"};
+const avatar = {"Disponible":"a-vert","En attente":"a-orange","Absent":"a-rouge"};
+const icone  = {"Disponible":"✓","En attente":"🕐","Absent":"✕"};
 
 function afficher(){
   const tri = [...DATA].sort((a,b)=>ordre[a.statut]-ordre[b.statut]);
   document.getElementById("lignes").innerHTML = tri.map(x=>`
     <div class="ligne ${ligne[x.statut]}">
-      <div class="nom">${x.nom}</div>
+      <div class="chauffeur">
+        <div class="avatar ${avatar[x.statut]}">${x.nom.charAt(0)}</div>
+        <div class="nom">${x.nom}</div>
+      </div>
       <div><span class="pin">📍</span>${x.dest}</div>
-      <div class="date">${x.date}</div>
-      <div><span class="badge ${classe[x.statut]}">${x.statut}</span></div>
+      <div class="date">📅 ${x.date}</div>
+      <div><span class="badge ${classe[x.statut]}">${icone[x.statut]} ${x.statut.toUpperCase()}</span></div>
     </div>`).join("");
-  document.getElementById("nDispo").textContent   = DATA.filter(x=>x.statut==="Disponible").length;
-  document.getElementById("nAttente").textContent = DATA.filter(x=>x.statut==="En attente").length;
-  document.getElementById("nAbsent").textContent  = DATA.filter(x=>x.statut==="Absent").length;
-  document.getElementById("nTotal").textContent   = DATA.length;
-  document.getElementById("heure").textContent = new Date().toLocaleTimeString("fr-FR");
+
+  const d = DATA.filter(x=>x.statut==="Disponible").length;
+  const a = DATA.filter(x=>x.statut==="En attente").length;
+  const ab = DATA.filter(x=>x.statut==="Absent").length;
+  document.getElementById("nDispo").textContent = d;
+  document.getElementById("nAttente").textContent = a;
+  document.getElementById("nAbsent").textContent = ab;
+  document.getElementById("nTotal").textContent = DATA.length;
+  document.getElementById("barDispo").style.width = (d/DATA.length*100)+"%";
+  document.getElementById("barAttente").style.width = (a/DATA.length*100)+"%";
+  document.getElementById("barAbsent").style.width = (ab/DATA.length*100)+"%";
+
+  const now = new Date();
+  document.getElementById("heure").textContent = now.toLocaleTimeString("fr-FR");
+  document.getElementById("heureTop").textContent =
+    now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+  document.getElementById("jour").textContent =
+    "Aujourd'hui — " + now.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
 }
 afficher();
 setInterval(afficher, 30000);
