@@ -212,7 +212,7 @@ body::after{
   <div class="maj">🔄 <span>Maj</span><b id="heure">--:--:--</b></div>
 </div>
 
-<div class="tri">⇅&nbsp; Tri automatique : Disponibles en premier, Absents en bas</div>
+<div class="tri">⇅&nbsp; Tri automatique : par points, du plus grand au plus petit ⭐</div>
 
 <div class="entete">
   <div>👤 CHAUFFEUR</div><div>ÉCOUTE</div><div>📍 DESTINATION</div><div>📅 DATE DU DERNIER VOYAGE</div><div>⭐ POINTS 1 MOIS</div><div>STATUT</div>
@@ -229,7 +229,6 @@ body::after{
 const SHEET_ID = "1TqbWFmKpUzk_OcSUbqPbCdmxLY1yyQDFSlTimC9DmPY";
 let DATA = [];
 
-const ordre  = {"Disponible":0,"En attente":1,"Absent":2};
 const classe = {"Disponible":"b-vert","En attente":"b-orange","Absent":"b-rouge"};
 const ligne  = {"Disponible":"ligne-vert","En attente":"ligne-orange","Absent":"ligne-rouge"};
 const avatar = {"Disponible":"a-vert","En attente":"a-orange","Absent":"a-rouge"};
@@ -364,7 +363,7 @@ async function charger(){
 }
 
 function afficher(){
-  const tri = [...DATA].sort((a,b)=>ordre[a.statut]-ordre[b.statut]);
+  const tri = [...DATA].sort((a,b)=>(parseFloat(b.points)||0)-(parseFloat(a.points)||0));
   document.getElementById("lignes").innerHTML = tri.map(x=>`
     <div class="ligne ${ligne[x.statut]}">
       <div class="chauffeur">
