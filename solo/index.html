@@ -61,10 +61,10 @@ body::after{
 .maj{
   border:1px solid #334155;border-radius:1.6vh;padding:1.2vh .8vw;
   background:rgba(10,22,40,.82);color:#cbd5e1;font-size:2vh;
-  display:flex;align-items:center;justify-content:center;gap:.6vw;
+  display:flex;align-items:center;justify-content:center;gap:1.4vw;
   white-space:nowrap
 }
-.maj b{color:#fff;font-size:3.4vh}
+.maj b{color:#fff;font-size:3.4vh;margin-left:.6vw}
 .tri{color:#7dd3fc;font-size:1.85vh;margin-bottom:1vh;position:relative;z-index:1}
 .entete,.ligne{
   display:grid;grid-template-columns:1.2fr .4fr 1.25fr .95fr .65fr .9fr;
@@ -146,8 +146,8 @@ body::after{
   .c .rond svg{width:24px;height:24px}
   .c .n{font-size:32px}
   .c .t{font-size:10px}
-  .maj{grid-column:1 / -1;padding:12px;font-size:15px;border-radius:14px}
-  .maj b{font-size:22px}
+  .maj{grid-column:1 / -1;padding:12px;font-size:15px;border-radius:14px;gap:14px}
+  .maj b{font-size:22px;margin-left:6px}
 
   .tri{font-size:13px;margin-bottom:10px}
   .entete{display:none}
@@ -210,7 +210,7 @@ body::after{
     <div style="flex:1"><div class="n" id="nTotal">0</div><div class="t">TOTAL CHAUFFEURS</div>
     <div class="barre"><i style="width:100%"></i></div></div>
   </div>
-  <div class="maj">📅 <span>Heure de la dernière mise à jour </span></span></span><b id="heure">--:--:--</b></div>
+  <div class="maj">📅 <span>Heure de la dernière mise à jour</span><b id="heure">--:--:--</b></div>
 </div>
 
 <div class="tri">⇅&nbsp; Tri automatique : par points, du plus grand au plus petit ⭐</div>
