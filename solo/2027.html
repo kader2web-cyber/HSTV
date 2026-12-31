@@ -83,7 +83,7 @@ body::after{
 }
 .tri{color:#7dd3fc;font-size:1.85vh;margin-bottom:1vh;position:relative;z-index:1}
 .entete,.ligne{
-  display:grid;grid-template-columns:1.2fr 1.25fr .95fr .65fr .9fr;
+  display:grid;grid-template-columns:1.2fr 1.25fr .95fr .65fr .9fr .45fr;
   align-items:center;gap:1vw;padding:0 1.2vw;position:relative;z-index:1
 }
 .entete{
@@ -137,6 +137,14 @@ body::after{
 .b-vert{background:rgba(34,197,94,.18);color:#4ade80;border:1px solid rgba(34,197,94,.65)}
 .b-orange{background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid rgba(245,158,11,.65)}
 .b-rouge{background:rgba(239,68,68,.18);color:#f87171;border:1px solid rgba(239,68,68,.65)}
+.btn-son{
+  background:none;border:none;border-radius:22%;
+  width:5.6vh;height:5.6vh;cursor:pointer;padding:0;overflow:hidden;
+  display:block;margin-left:auto
+}
+.btn-son svg{width:100%;height:100%;display:block}
+.btn-son:active{transform:scale(.92)}
+#player{display:none}
 .pied{
   display:flex;justify-content:space-between;color:#93c5fd;
   font-size:1.7vh;margin-top:1.2vh;position:relative;z-index:1
@@ -185,9 +193,10 @@ body::after{
 <div class="tri">⇅&nbsp; Tri automatique : Disponibles en premier, Absents en bas</div>
 
 <div class="entete">
-  <div>👤 CHAUFFEUR</div><div>📍 DESTINATION</div><div>📅 DATE DU DERNIER VOYAGE</div><div>⭐ POINTS 1 MOIS</div><div>STATUT</div>
+  <div>👤 CHAUFFEUR</div><div>📍 DESTINATION</div><div>📅 DATE DU DERNIER VOYAGE</div><div>⭐ POINTS 1 MOIS</div><div>STATUT</div><div style="text-align:right">ÉCOUTE</div>
 </div>
 <div id="lignes"></div>
+<audio id="player"></audio>
 
 <div class="pied">
   <div>📊 HSTV • Système de gestion des chauffeurs</div>
@@ -216,6 +225,35 @@ const ICON_DEST = {
 };
 
 const ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1" fill="#cbd5e1"/><circle cx="12" cy="14" r="1" fill="#cbd5e1"/><circle cx="16" cy="14" r="1" fill="#cbd5e1"/><circle cx="8" cy="17.5" r="1" fill="#cbd5e1"/><circle cx="12" cy="17.5" r="1" fill="#cbd5e1"/></svg>';
+
+const ICON_SON = "<svg viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#0b2a4a'/><path d='M24 64 V50 a26 26 0 0 1 52 0 V64' fill='none' stroke='#ff8c00' stroke-width='8' stroke-linecap='round'/><rect x='13' y='55' width='20' height='30' rx='9' fill='#00c8ff'/><rect x='67' y='55' width='20' height='30' rx='9' fill='#00c8ff'/><rect x='19' y='62' width='8' height='16' rx='4' fill='#fff'/><rect x='73' y='62' width='8' height='16' rx='4' fill='#fff'/><circle cx='41' cy='72' r='3.5' fill='#ffbe00'/><circle cx='50' cy='72' r='5' fill='#ffbe00'/><circle cx='59' cy='72' r='3.5' fill='#ffbe00'/></svg>";
+
+let prev = null, queue = [], playing = false;
+
+function playNext(){
+  if(playing || !queue.length) return;
+  playing = true;
+  const item = queue.shift(), p = document.getElementById("player");
+  const chauffeur = item[0].trim(), ville = item[1].trim();
+  function done(){ playing = false; playNext(); }
+
+  if(ville === "Ghayeb" || ville === "Attente"){
+    p.onended = done;
+    p.src = "../audio/" + (ville === "Ghayeb" ? "ghayeb_" : "attente_") + encodeURIComponent(chauffeur) + ".mp3";
+    p.play().catch(done);
+    return;
+  }
+  const f2 = "../audio/ville_" + encodeURIComponent(ville) + ".mp3";
+  const pre = new Audio(f2); pre.load();
+  p.onended = function(){ p.onended = done; p.src = f2; p.play().catch(done); };
+  p.src = "../audio/chauffeur_" + encodeURIComponent(chauffeur) + ".mp3";
+  p.play().catch(done);
+}
+
+function parler(btn){
+  queue.push([btn.dataset.chauffeur, btn.dataset.ville]);
+  playNext();
+}
 
 function dateHTML(x){
   if(x.statut === "En attente")
@@ -279,17 +317,27 @@ async function charger(){
           nom: nom,
           dest: resultat,
           points: l[7] || 0,
+          code: statut === "Absent" ? "Ghayeb" : statut === "En attente" ? "Attente" : resultat,
           date: dernier[nom] ? dernier[nom].date : "-",
           statut: statut
         };
       });
 
+    const now = {};
+    DATA.forEach(x => {
+      now[x.nom] = x.code;
+      if(prev && prev[x.nom] !== undefined && prev[x.nom] != x.code)
+        queue.push([x.nom, x.code]);
+    });
+    prev = now;
+
     afficher();
+    playNext();
   }catch(e){
     document.getElementById("lignes").innerHTML =
       '<div class="ligne ligne-rouge"><div class="nom">Erreur Sheets</div>' +
       '<div>Vérifie le partage du lien</div><div class="date">-</div><div>-</div>' +
-      '<div><span class="badge b-rouge">✕ ERREUR</span></div></div>';
+      '<div><span class="badge b-rouge">✕ ERREUR</span></div><div></div></div>';
   }
 }
 
@@ -305,6 +353,7 @@ function afficher(){
       <div>${dateHTML(x)}</div>
       <div><span class="points">⭐ ${x.points} <small>pts</small></span></div>
       <div><span class="badge ${classe[x.statut]}">${icone[x.statut]} ${x.statut.toUpperCase()}</span></div>
+      <div><button class="btn-son" data-chauffeur="${x.nom}" data-ville="${x.code}" onclick="parler(this)">${ICON_SON}</button></div>
     </div>`).join("");
 
   const d = DATA.filter(x=>x.statut==="Disponible").length;
