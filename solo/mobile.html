@@ -30,7 +30,7 @@ body::after{
   border:1px solid rgba(230,200,122,.45);
   box-shadow:0 10px 30px rgba(0,0,0,.45)
 }
-.compteurs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.3fr;gap:1vw;margin-bottom:1.2vh;position:relative;z-index:1}
+.compteurs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.7fr;gap:1vw;margin-bottom:1.2vh;position:relative;z-index:1}
 .c{
   border-radius:1.6vh;padding:1.4vh 1vw;display:flex;align-items:center;gap:.9vw;
   background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.015))
@@ -58,12 +58,12 @@ body::after{
 .bleu .rond{background:rgba(59,130,246,.20);border:1px solid rgba(59,130,246,.65)}
 .bleu .barre i{background:#3b82f6}
 .maj{
-  border:1px solid #334155;border-radius:1.6vh;padding:1.2vh 1vw;
-  background:rgba(10,22,40,.82);color:#cbd5e1;font-size:1.9vh;
-  display:flex;align-items:center;justify-content:center;gap:.7vw;
+  border:1px solid #334155;border-radius:1.6vh;padding:1.2vh .8vw;
+  background:rgba(10,22,40,.82);color:#cbd5e1;font-size:1.6vh;
+  display:flex;align-items:center;justify-content:center;gap:.6vw;
   white-space:nowrap
 }
-.maj b{color:#fff;font-size:3.4vh}
+.maj b{color:#fff;font-size:2.9vh}
 .tri{color:#7dd3fc;font-size:1.85vh;margin-bottom:1vh;position:relative;z-index:1}
 .entete,.ligne{
   display:grid;grid-template-columns:1.2fr .4fr 1.25fr .95fr .65fr .9fr;
@@ -145,8 +145,8 @@ body::after{
   .c .rond svg{width:24px;height:24px}
   .c .n{font-size:32px}
   .c .t{font-size:10px}
-  .maj{grid-column:1 / -1;padding:12px;font-size:15px;border-radius:14px}
-  .maj b{font-size:24px}
+  .maj{grid-column:1 / -1;padding:12px;font-size:13px;border-radius:14px}
+  .maj b{font-size:20px}
 
   .tri{font-size:13px;margin-bottom:10px}
   .entete{display:none}
@@ -209,7 +209,7 @@ body::after{
     <div style="flex:1"><div class="n" id="nTotal">0</div><div class="t">TOTAL CHAUFFEURS</div>
     <div class="barre"><i style="width:100%"></i></div></div>
   </div>
-  <div class="maj">🔄 <span>Maj</span><b id="heure">--:--:--</b></div>
+  <div class="maj">📅 <span>Heure de la dernière mise à jour</span><b id="heure">--:--:--</b></div>
 </div>
 
 <div class="tri">⇅&nbsp; Tri automatique : par points, du plus grand au plus petit ⭐</div>
