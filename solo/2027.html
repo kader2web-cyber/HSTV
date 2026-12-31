@@ -83,7 +83,7 @@ body::after{
 }
 .tri{color:#7dd3fc;font-size:1.85vh;margin-bottom:1vh;position:relative;z-index:1}
 .entete,.ligne{
-  display:grid;grid-template-columns:1.25fr 1.35fr .95fr .95fr;
+  display:grid;grid-template-columns:1.2fr 1.25fr .95fr .65fr .9fr;
   align-items:center;gap:1vw;padding:0 1.2vw;position:relative;z-index:1
 }
 .entete{
@@ -125,6 +125,11 @@ body::after{
 .datebox .cal svg{width:2.7vh;height:2.7vh}
 .datebox .d1{font-size:2.25vh;font-weight:bold;line-height:1.1}
 .datebox .d2{font-size:1.65vh;color:#94a3b8;line-height:1.1}
+.points{
+  display:inline-flex;align-items:center;gap:.45vw;
+  font-size:2.6vh;font-weight:bold;color:#fbbf24
+}
+.points small{font-size:1.5vh;color:#94a3b8;font-weight:normal}
 .badge{
   display:inline-block;padding:1vh 1vw;border-radius:1vh;width:100%;
   font-size:1.95vh;font-weight:bold;text-align:center;letter-spacing:.12vw
@@ -180,7 +185,7 @@ body::after{
 <div class="tri">⇅&nbsp; Tri automatique : Disponibles en premier, Absents en bas</div>
 
 <div class="entete">
-  <div>👤 CHAUFFEUR</div><div>📍 DESTINATION</div><div>📅 DATE DU DERNIER VOYAGE</div><div>STATUT</div>
+  <div>👤 CHAUFFEUR</div><div>📍 DESTINATION</div><div>📅 DATE DU DERNIER VOYAGE</div><div>⭐ POINTS 1 MOIS</div><div>STATUT</div>
 </div>
 <div id="lignes"></div>
 
@@ -273,6 +278,7 @@ async function charger(){
         return {
           nom: nom,
           dest: resultat,
+          points: l[7] || 0,
           date: dernier[nom] ? dernier[nom].date : "-",
           statut: statut
         };
@@ -282,7 +288,7 @@ async function charger(){
   }catch(e){
     document.getElementById("lignes").innerHTML =
       '<div class="ligne ligne-rouge"><div class="nom">Erreur Sheets</div>' +
-      '<div>Vérifie le partage du lien</div><div class="date">-</div>' +
+      '<div>Vérifie le partage du lien</div><div class="date">-</div><div>-</div>' +
       '<div><span class="badge b-rouge">✕ ERREUR</span></div></div>';
   }
 }
@@ -297,6 +303,7 @@ function afficher(){
       </div>
       <div class="dest">${ICON_DEST[x.statut]}<span>${x.dest}</span></div>
       <div>${dateHTML(x)}</div>
+      <div><span class="points">⭐ ${x.points} <small>pts</small></span></div>
       <div><span class="badge ${classe[x.statut]}">${icone[x.statut]} ${x.statut.toUpperCase()}</span></div>
     </div>`).join("");
 
