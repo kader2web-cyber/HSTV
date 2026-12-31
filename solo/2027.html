@@ -212,7 +212,7 @@ async function charger(){
     });
 
     DATA = affectation
-      .filter(l => l[0] && l[6] && l[0] !== "CHAUFFEUR")
+      .filter(l => l[0] && l[6] &&   !["Chauffeur","Affectation Auto Solo"].includes(String(l[0]).trim()) &&   !["Destination","Destination Tv"].includes(String(l[6]).trim()))
       .map(l => {
         const nom = String(l[0]).trim();
         const resultat = String(l[6]).trim();
