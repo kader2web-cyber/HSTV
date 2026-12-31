@@ -7,40 +7,58 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{
-  background:radial-gradient(circle at top left,#1e3a5f 0%,#0b1220 55%,#060b16 100%);
-  color:#fff;padding:18px 24px;height:100vh;overflow:hidden
+  background:
+    radial-gradient(circle at 15% 0%,rgba(59,130,246,.35),transparent 45%),
+    radial-gradient(circle at 90% 100%,rgba(34,197,94,.18),transparent 40%),
+    linear-gradient(135deg,#10233f 0%,#0b1220 55%,#050a14 100%);
+  color:#fff;padding:20px 26px;height:100vh;overflow:hidden
 }
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-h1{font-size:36px;letter-spacing:2px}
-.maj{color:#9fb3c8;font-size:16px;text-align:right}
-.maj b{color:#fff;font-size:22px}
-.compteurs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
-.c{border-radius:16px;padding:12px;text-align:center;background:rgba(17,28,48,.75)}
-.c .n{font-size:42px;font-weight:bold;line-height:1}
-.c .t{font-size:17px;letter-spacing:2px;margin-top:4px}
-.vert{border:2px solid #22c55e;color:#4ade80;box-shadow:0 0 18px rgba(34,197,94,.25)}
-.orange{border:2px solid #f59e0b;color:#fbbf24;box-shadow:0 0 18px rgba(245,158,11,.25)}
-.rouge{border:2px solid #ef4444;color:#f87171;box-shadow:0 0 18px rgba(239,68,68,.25)}
-table{width:100%;border-collapse:collapse;background:rgba(17,28,48,.85);border-radius:16px;overflow:hidden}
-th{background:rgba(27,42,69,.9);color:#9fb3c8;text-align:left;padding:12px 20px;font-size:16px;letter-spacing:2px}
-td{padding:12px 20px;font-size:25px;border-top:1px solid #22314f}
-tr td:first-child{border-left:8px solid transparent}
-tr.ligne-vert td:first-child{border-left-color:#22c55e}
-tr.ligne-orange td:first-child{border-left-color:#f59e0b}
-tr.ligne-rouge td:first-child{border-left-color:#ef4444}
-.nom{font-weight:bold}
-.date{color:#9fb3c8;font-size:21px}
-.pin{margin-right:8px}
-.badge{display:inline-block;padding:6px 18px;border-radius:999px;font-size:20px;font-weight:bold}
-.b-vert{background:#14532d;color:#4ade80}
-.b-orange{background:#713f12;color:#fbbf24}
-.b-rouge{background:#7f1d1d;color:#f87171}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+h1{font-size:38px;letter-spacing:3px;text-shadow:0 0 22px rgba(59,130,246,.6)}
+.maj{color:#9fb3c8;font-size:15px;text-align:right;letter-spacing:1px}
+.maj b{color:#fff;font-size:24px}
+.compteurs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:18px}
+.c{
+  border-radius:18px;padding:14px;text-align:center;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));
+  backdrop-filter:blur(6px)
+}
+.c .n{font-size:44px;font-weight:bold;line-height:1}
+.c .t{font-size:16px;letter-spacing:3px;margin-top:5px}
+.vert{border:2px solid #22c55e;color:#4ade80;box-shadow:0 0 24px rgba(34,197,94,.35),inset 0 0 24px rgba(34,197,94,.12)}
+.orange{border:2px solid #f59e0b;color:#fbbf24;box-shadow:0 0 24px rgba(245,158,11,.35),inset 0 0 24px rgba(245,158,11,.12)}
+.rouge{border:2px solid #ef4444;color:#f87171;box-shadow:0 0 24px rgba(239,68,68,.35),inset 0 0 24px rgba(239,68,68,.12)}
+.entete,.ligne{
+  display:grid;grid-template-columns:1.2fr 1.4fr .7fr 1fr;
+  align-items:center;gap:16px;padding:0 22px
+}
+.entete{color:#8fa6bf;font-size:15px;letter-spacing:3px;margin-bottom:10px}
+.ligne{
+  height:62px;margin-bottom:10px;border-radius:16px;
+  background:linear-gradient(90deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 10px 24px rgba(0,0,0,.35);
+  font-size:26px
+}
+.ligne-vert{border-left:9px solid #22c55e}
+.ligne-orange{border-left:9px solid #f59e0b}
+.ligne-rouge{border-left:9px solid #ef4444}
+.nom{font-weight:bold;letter-spacing:.5px}
+.date{color:#9fb3c8;font-size:22px}
+.pin{margin-right:9px;filter:drop-shadow(0 0 6px rgba(239,68,68,.8))}
+.badge{
+  display:inline-block;padding:7px 20px;border-radius:999px;
+  font-size:20px;font-weight:bold;text-align:center;min-width:150px
+}
+.b-vert{background:rgba(34,197,94,.18);color:#4ade80;border:1px solid rgba(34,197,94,.55)}
+.b-orange{background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid rgba(245,158,11,.55)}
+.b-rouge{background:rgba(239,68,68,.18);color:#f87171;border:1px solid rgba(239,68,68,.55)}
 </style>
 </head>
 <body>
 <div class="top">
   <h1>🚛 HSTV</h1>
-  <div class="maj">Dernière mise à jour<br><b id="heure">--:--:--</b></div>
+  <div class="maj">DERNIÈRE MISE À JOUR<br><b id="heure">--:--:--</b></div>
 </div>
 
 <div class="compteurs">
@@ -49,10 +67,10 @@ tr.ligne-rouge td:first-child{border-left-color:#ef4444}
   <div class="c rouge"><div class="n" id="nAbsent">0</div><div class="t">ABSENT</div></div>
 </div>
 
-<table>
-<thead><tr><th>CHAUFFEUR</th><th>DERNIER VOYAGE</th><th>DATE</th><th>STATUT</th></tr></thead>
-<tbody id="lignes"></tbody>
-</table>
+<div class="entete">
+  <div>CHAUFFEUR</div><div>DERNIER VOYAGE</div><div>DATE</div><div>STATUT</div>
+</div>
+<div id="lignes"></div>
 
 <script>
 const DATA = [
@@ -64,7 +82,6 @@ const DATA = [
   {nom:"Rachid",  dest:"Absent",     date:"-",     statut:"Absent"},
   {nom:"Yahya",   dest:"Absent",     date:"-",     statut:"Absent"}
 ];
-
 const ordre  = {"Disponible":0,"En attente":1,"Absent":2};
 const classe = {"Disponible":"b-vert","En attente":"b-orange","Absent":"b-rouge"};
 const ligne  = {"Disponible":"ligne-vert","En attente":"ligne-orange","Absent":"ligne-rouge"};
@@ -72,12 +89,12 @@ const ligne  = {"Disponible":"ligne-vert","En attente":"ligne-orange","Absent":"
 function afficher(){
   const tri = [...DATA].sort((a,b)=>ordre[a.statut]-ordre[b.statut]);
   document.getElementById("lignes").innerHTML = tri.map(x=>`
-    <tr class="${ligne[x.statut]}">
-      <td class="nom">${x.nom}</td>
-      <td><span class="pin">📍</span>${x.dest}</td>
-      <td class="date">${x.date}</td>
-      <td><span class="badge ${classe[x.statut]}">${x.statut}</span></td>
-    </tr>`).join("");
+    <div class="ligne ${ligne[x.statut]}">
+      <div class="nom">${x.nom}</div>
+      <div><span class="pin">📍</span>${x.dest}</div>
+      <div class="date">${x.date}</div>
+      <div><span class="badge ${classe[x.statut]}">${x.statut}</span></div>
+    </div>`).join("");
   document.getElementById("nDispo").textContent   = DATA.filter(x=>x.statut==="Disponible").length;
   document.getElementById("nAttente").textContent = DATA.filter(x=>x.statut==="En attente").length;
   document.getElementById("nAbsent").textContent  = DATA.filter(x=>x.statut==="Absent").length;
