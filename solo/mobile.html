@@ -30,27 +30,6 @@ body::after{
   border:1px solid rgba(230,200,122,.45);
   box-shadow:0 10px 30px rgba(0,0,0,.45)
 }
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5vh;position:relative;z-index:1}
-.logo{font-size:5.2vh;font-weight:bold;font-style:italic;letter-spacing:.2vw;line-height:.9}
-.logo span{color:#38bdf8}
-.logo small{display:block;font-size:1.35vh;font-style:normal;letter-spacing:.28vw;color:#cbd5e1;margin-top:.5vh}
-.titre{margin-left:1.6vw;padding-left:1.6vw;border-left:1px solid #334155}
-.titre h1{font-size:4vh}
-.titre p{color:#9fb3c8;font-size:1.9vh;margin-top:.3vh}
-.gauche{display:flex;align-items:center}
-.droite{display:flex;align-items:center;gap:1vw;text-align:right}
-.heure{
-  font-size:5vh;font-weight:bold;line-height:1;
-  border:1px solid #334155;border-radius:1.4vh;padding:1vh 1.4vw;
-  background:rgba(10,22,40,.75)
-}
-.heure small{display:block;font-size:1.25vh;color:#cbd5e1;letter-spacing:.18vw;margin-top:.4vh}
-.direct{
-  color:#4ade80;border:1px solid rgba(34,197,94,.65);border-radius:1.2vh;
-  padding:1.2vh 1.2vw;font-weight:bold;letter-spacing:.1vw;
-  background:rgba(34,197,94,.10);font-size:1.9vh
-}
-.direct i{display:inline-block;width:1.1vh;height:1.1vh;border-radius:50%;background:#22c55e;margin-right:.5vw;box-shadow:0 0 12px #22c55e}
 .compteurs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1.3fr;gap:1vw;margin-bottom:1.2vh;position:relative;z-index:1}
 .c{
   border-radius:1.6vh;padding:1.4vh 1vw;display:flex;align-items:center;gap:.9vw;
@@ -98,7 +77,7 @@ body::after{
   border-radius:1.2vh 1.2vh 0 0;padding-top:1.2vh;padding-bottom:1.2vh
 }
 .ligne{
-  height:6.4vh;
+  height:7.4vh;
   background:linear-gradient(90deg,rgba(15,35,60,.88),rgba(7,17,32,.82));
   border:1px solid rgba(255,255,255,.08);border-top:none;
   font-size:2.9vh
@@ -162,17 +141,6 @@ body::after{
   body::after{display:none}
   .banner{height:auto;aspect-ratio:4;border-radius:14px;margin-bottom:12px}
 
-  .top{flex-direction:column;align-items:stretch;gap:12px;margin-bottom:14px}
-  .logo{font-size:38px}
-  .logo small{font-size:10px}
-  .titre{margin-left:12px;padding-left:12px}
-  .titre h1{font-size:26px}
-  .titre p{font-size:14px}
-  .droite{justify-content:space-between}
-  .heure{font-size:30px;padding:8px 14px;border-radius:12px}
-  .heure small{font-size:9px}
-  .direct{font-size:14px;padding:10px 12px;border-radius:12px}
-
   .compteurs{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
   .c{padding:12px;border-radius:14px;gap:10px}
   .c .rond{width:44px;height:44px}
@@ -222,20 +190,6 @@ body::after{
 </head>
 <body>
 <img class="banner" src="banner.png" alt="Habitat et Service">
-
-<div class="top">
-  <div class="gauche">
-    <div class="logo">HS<span>TV</span><small>SOLO TV DASHBOARD</small></div>
-    <div class="titre">
-      <h1>État des chauffeurs</h1>
-      <p>Disponibilités en temps réel 📡</p>
-    </div>
-  </div>
-  <div class="droite">
-    <div class="heure"><span id="heureTop">--:--</span><small>SALLE DES OPÉRATIONS</small></div>
-    <div class="direct"><i></i>EN DIRECT</div>
-  </div>
-</div>
 
 <div class="compteurs">
   <div class="c vert">
@@ -440,8 +394,6 @@ function afficher(){
 
   const now = new Date();
   document.getElementById("heure").textContent = now.toLocaleTimeString("fr-FR");
-  document.getElementById("heureTop").textContent =
-    now.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
   document.getElementById("jour").textContent =
     "Aujourd'hui — " + now.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
 }
