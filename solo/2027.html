@@ -111,10 +111,20 @@ body::after{
 .a-vert{background:linear-gradient(135deg,#22c55e,#0ea5a4)}
 .a-orange{background:linear-gradient(135deg,#f59e0b,#ea580c)}
 .a-rouge{background:linear-gradient(135deg,#ef4444,#991b1b)}
+.a-bleu{background:linear-gradient(135deg,#38bdf8,#2563eb)}
 .nom{font-weight:bold;font-size:3.1vh}
 .date{color:#e2e8f0;font-size:2.35vh}
 .dest{display:flex;align-items:center;gap:.7vw}
 .dest svg{width:3vh;height:3vh;flex:none}
+.datebox{display:flex;align-items:center;gap:.7vw}
+.datebox .cal{
+  width:4.6vh;height:4.6vh;border-radius:1vh;flex:none;
+  border:1px solid #334155;background:rgba(30,41,59,.75);
+  display:flex;align-items:center;justify-content:center
+}
+.datebox .cal svg{width:2.7vh;height:2.7vh}
+.datebox .d1{font-size:2.25vh;font-weight:bold;line-height:1.1}
+.datebox .d2{font-size:1.65vh;color:#94a3b8;line-height:1.1}
 .badge{
   display:inline-block;padding:1vh 1vw;border-radius:1vh;width:100%;
   font-size:1.95vh;font-weight:bold;text-align:center;letter-spacing:.12vw
@@ -189,11 +199,42 @@ const ligne  = {"Disponible":"ligne-vert","En attente":"ligne-orange","Absent":"
 const avatar = {"Disponible":"a-vert","En attente":"a-orange","Absent":"a-rouge"};
 const icone  = {"Disponible":"✓","En attente":"🕐","Absent":"✕"};
 
+function avatarClass(x){
+  if(x.nom === "Souhail" || x.nom === "Mellouk") return "a-bleu";
+  return avatar[x.statut];
+}
+
 const ICON_DEST = {
   "Disponible": '<svg viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
   "En attente": '<svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   "Absent": '<svg viewBox="0 0 24 24" fill="#94a3b8"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.6-6.5 8-6.5 1.5 0 2.9.3 4.1.9L12.6 17H10c-3 0-5.4 1.6-6.2 4H2z"/><path d="M16 13l5 5M21 13l-5 5" stroke="#94a3b8" stroke-width="2.4" stroke-linecap="round"/></svg>'
 };
+
+const ICON_CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1" fill="#cbd5e1"/><circle cx="12" cy="14" r="1" fill="#cbd5e1"/><circle cx="16" cy="14" r="1" fill="#cbd5e1"/><circle cx="8" cy="17.5" r="1" fill="#cbd5e1"/><circle cx="12" cy="17.5" r="1" fill="#cbd5e1"/></svg>';
+
+function dateHTML(x){
+  if(x.statut === "En attente")
+    return '<div><div class="d1">—</div><div class="d2" style="color:#fbbf24;font-size:1.65vh">En attente de confirmation</div></div>';
+  if(x.statut === "Absent" || !x.date || x.date === "-")
+    return '<div><div class="d1">—</div><div class="d2">—</div></div>';
+
+  const p = String(x.date).split(/[\/\-]/);
+  let d = null;
+  if(p.length === 3){
+    d = p[2].length === 4
+      ? new Date(p[2], p[1]-1, p[0])
+      : new Date(2000 + Number(p[2]), p[1]-1, p[0]);
+  }
+  if(!d || isNaN(d))
+    return '<div class="datebox"><div class="cal">' + ICON_CAL + '</div><div><div class="d1">' + x.date + '</div></div></div>';
+
+  const texte = d.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"});
+  const jours = Math.floor((new Date().setHours(0,0,0,0) - d.setHours(0,0,0,0)) / 86400000);
+  const relatif = jours <= 0 ? "Aujourd'hui" : jours === 1 ? "Hier" : "Il y a " + jours + " jours";
+
+  return '<div class="datebox"><div class="cal">' + ICON_CAL + '</div>' +
+    '<div><div class="d1">' + texte + '</div><div class="d2">' + relatif + '</div></div></div>';
+}
 
 async function lireSheet(nom){
   const url = "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
@@ -251,11 +292,11 @@ function afficher(){
   document.getElementById("lignes").innerHTML = tri.map(x=>`
     <div class="ligne ${ligne[x.statut]}">
       <div class="chauffeur">
-        <div class="avatar ${avatar[x.statut]}">${x.nom.charAt(0)}</div>
+        <div class="avatar ${avatarClass(x)}">${x.nom.charAt(0)}</div>
         <div class="nom">${x.nom}</div>
       </div>
       <div class="dest">${ICON_DEST[x.statut]}<span>${x.dest}</span></div>
-      <div class="date">📅 ${x.date}</div>
+      <div>${dateHTML(x)}</div>
       <div><span class="badge ${classe[x.statut]}">${icone[x.statut]} ${x.statut.toUpperCase()}</span></div>
     </div>`).join("");
 
