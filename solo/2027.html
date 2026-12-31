@@ -16,8 +16,7 @@ body{
 }
 body::before{
   content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
-  background:
-    radial-gradient(circle,rgba(125,211,252,.55) 1px,transparent 1.6px);
+  background:radial-gradient(circle,rgba(125,211,252,.55) 1px,transparent 1.6px);
   background-size:46px 46px;
   mask-image:linear-gradient(90deg,transparent 55%,#000 100%)
 }
@@ -179,20 +178,63 @@ body::after{
 </div>
 
 <script>
-const DATA = [
-  {nom:"Jedda",   dest:"Hoceima",    date:"28/12", statut:"Disponible"},
-  {nom:"Zirari",  dest:"Bouaarfa",   date:"27/12", statut:"Disponible"},
-  {nom:"Souhail", dest:"Temara",     date:"24/12", statut:"Disponible"},
-  {nom:"Mellouk", dest:"Agadir",     date:"26/12", statut:"Disponible"},
-  {nom:"Said",    dest:"En attente", date:"-",     statut:"En attente"},
-  {nom:"Rachid",  dest:"Absent",     date:"-",     statut:"Absent"},
-  {nom:"Yahya",   dest:"Absent",     date:"-",     statut:"Absent"}
-];
+const SHEET_ID = "1TqbWFmKpUzk_OcSUbqPbCdmxLY1yyQDFSlTimC9DmPY";
+let DATA = [];
+
 const ordre  = {"Disponible":0,"En attente":1,"Absent":2};
 const classe = {"Disponible":"b-vert","En attente":"b-orange","Absent":"b-rouge"};
 const ligne  = {"Disponible":"ligne-vert","En attente":"ligne-orange","Absent":"ligne-rouge"};
 const avatar = {"Disponible":"a-vert","En attente":"a-orange","Absent":"a-rouge"};
 const icone  = {"Disponible":"✓","En attente":"🕐","Absent":"✕"};
+
+async function lireSheet(nom){
+  const url = "https://docs.google.com/spreadsheets/d/" + SHEET_ID +
+    "/gviz/tq?tqx=out:json&headers=0&sheet=" + encodeURIComponent(nom) +
+    "&t=" + Date.now();
+  const txt = await (await fetch(url)).text();
+  const json = JSON.parse(txt.substring(txt.indexOf("{"), txt.lastIndexOf("}") + 1));
+  return json.table.rows.map(r => (r.c || []).map(c => c ? (c.f || c.v || "") : ""));
+}
+
+async function charger(){
+  try{
+    const affectation = await lireSheet("Affectation Auto");
+    const suivi = await lireSheet("Suivi");
+
+    const dernier = {};
+    suivi.forEach(l => {
+      const date = l[0];
+      const chauffeur = l[2];
+      const destination = l[3];
+      if(chauffeur && destination){
+        dernier[String(chauffeur).trim()] = {date: date, dest: destination};
+      }
+    });
+
+    DATA = affectation
+      .filter(l => l[0] && l[6] && l[0] !== "CHAUFFEUR")
+      .map(l => {
+        const nom = String(l[0]).trim();
+        const resultat = String(l[6]).trim();
+        let statut = "Disponible";
+        if(resultat === "Absent") statut = "Absent";
+        if(resultat === "En attente") statut = "En attente";
+        return {
+          nom: nom,
+          dest: resultat,
+          date: dernier[nom] ? dernier[nom].date : "-",
+          statut: statut
+        };
+      });
+
+    afficher();
+  }catch(e){
+    document.getElementById("lignes").innerHTML =
+      '<div class="ligne ligne-rouge"><div class="nom">Erreur Sheets</div>' +
+      '<div>Vérifie le partage du lien</div><div class="date">-</div>' +
+      '<div><span class="badge b-rouge">✕ ERREUR</span></div></div>';
+  }
+}
 
 function afficher(){
   const tri = [...DATA].sort((a,b)=>ordre[a.statut]-ordre[b.statut]);
@@ -214,9 +256,9 @@ function afficher(){
   document.getElementById("nAttente").textContent = a;
   document.getElementById("nAbsent").textContent = ab;
   document.getElementById("nTotal").textContent = DATA.length;
-  document.getElementById("barDispo").style.width = (d/DATA.length*100)+"%";
-  document.getElementById("barAttente").style.width = (a/DATA.length*100)+"%";
-  document.getElementById("barAbsent").style.width = (ab/DATA.length*100)+"%";
+  document.getElementById("barDispo").style.width = DATA.length ? (d/DATA.length*100)+"%" : "0%";
+  document.getElementById("barAttente").style.width = DATA.length ? (a/DATA.length*100)+"%" : "0%";
+  document.getElementById("barAbsent").style.width = DATA.length ? (ab/DATA.length*100)+"%" : "0%";
 
   const now = new Date();
   document.getElementById("heure").textContent = now.toLocaleTimeString("fr-FR");
@@ -225,8 +267,9 @@ function afficher(){
   document.getElementById("jour").textContent =
     "Aujourd'hui — " + now.toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"});
 }
-afficher();
-setInterval(afficher, 60000);
+
+charger();
+setInterval(charger, 60000);
 </script>
 </body>
 </html>
