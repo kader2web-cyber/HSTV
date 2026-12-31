@@ -1,81 +1,24 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HSTV</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0b1220;color:#fff;padding:28px}
-.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-h1{font-size:44px;letter-spacing:2px}
-.maj{color:#9fb3c8;font-size:20px;text-align:right}
-.maj b{color:#fff;font-size:26px}
-.compteurs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;margin-bottom:22px}
-.c{border-radius:18px;padding:20px;text-align:center}
-.c .n{font-size:54px;font-weight:bold}
-.c .t{font-size:20px;letter-spacing:2px}
+body{background:#0b1220;color:#fff;padding:18px 24px;height:100vh;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+h1{font-size:36px;letter-spacing:2px}
+.maj{color:#9fb3c8;font-size:16px;text-align:right}
+.maj b{color:#fff;font-size:22px}
+.compteurs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-bottom:16px}
+.c{border-radius:16px;padding:12px;text-align:center}
+.c .n{font-size:42px;font-weight:bold;line-height:1}
+.c .t{font-size:17px;letter-spacing:2px;margin-top:4px}
 .vert{background:#123524;border:2px solid #22c55e;color:#4ade80}
 .orange{background:#3a2a10;border:2px solid #f59e0b;color:#fbbf24}
 .rouge{background:#3a1414;border:2px solid #ef4444;color:#f87171}
-table{width:100%;border-collapse:collapse;background:#111c30;border-radius:18px;overflow:hidden}
-th{background:#1b2a45;color:#9fb3c8;text-align:left;padding:16px 22px;font-size:18px;letter-spacing:2px}
-td{padding:18px 22px;font-size:30px;border-top:1px solid #22314f}
+table{width:100%;border-collapse:collapse;background:#111c30;border-radius:16px;overflow:hidden}
+th{background:#1b2a45;color:#9fb3c8;text-align:left;padding:12px 20px;font-size:16px;letter-spacing:2px}
+td{padding:12px 20px;font-size:25px;border-top:1px solid #22314f}
 .nom{font-weight:bold}
-.date{color:#9fb3c8;font-size:24px}
-.badge{display:inline-block;padding:8px 20px;border-radius:999px;font-size:24px;font-weight:bold}
+.date{color:#9fb3c8;font-size:21px}
+.badge{display:inline-block;padding:6px 18px;border-radius:999px;font-size:20px;font-weight:bold}
 .b-vert{background:#14532d;color:#4ade80}
 .b-orange{background:#713f12;color:#fbbf24}
 .b-rouge{background:#7f1d1d;color:#f87171}
 </style>
-</head>
-<body>
-<div class="top">
-  <h1>🚛 HSTV</h1>
-  <div class="maj">Dernière mise à jour<br><b id="heure">--:--:--</b></div>
-</div>
-
-<div class="compteurs">
-  <div class="c vert"><div class="n" id="nDispo">0</div><div class="t">DISPONIBLE</div></div>
-  <div class="c orange"><div class="n" id="nAttente">0</div><div class="t">EN ATTENTE</div></div>
-  <div class="c rouge"><div class="n" id="nAbsent">0</div><div class="t">ABSENT</div></div>
-</div>
-
-<table>
-<thead><tr><th>CHAUFFEUR</th><th>DERNIER VOYAGE</th><th>DATE</th><th>STATUT</th></tr></thead>
-<tbody id="lignes"></tbody>
-</table>
-
-<script>
-const DATA = [
-  {nom:"Jedda",   dest:"Hoceima",  date:"28/12", statut:"Disponible"},
-  {nom:"Zirari",  dest:"Bouaarfa", date:"27/12", statut:"Disponible"},
-  {nom:"Souhail", dest:"Temara",   date:"24/12", statut:"Disponible"},
-  {nom:"Mellouk", dest:"Agadir",   date:"26/12", statut:"Disponible"},
-  {nom:"Said",    dest:"En attente", date:"-",   statut:"En attente"},
-  {nom:"Rachid",  dest:"Absent",   date:"-",     statut:"Absent"},
-  {nom:"Yahya",   dest:"Absent",   date:"-",     statut:"Absent"}
-];
-
-const ordre = {"Disponible":0,"En attente":1,"Absent":2};
-const classe = {"Disponible":"b-vert","En attente":"b-orange","Absent":"b-rouge"};
-
-function afficher(){
-  const tri = [...DATA].sort((a,b)=>ordre[a.statut]-ordre[b.statut]);
-  document.getElementById("lignes").innerHTML = tri.map(x=>`
-    <tr>
-      <td class="nom">${x.nom}</td>
-      <td>${x.dest}</td>
-      <td class="date">${x.date}</td>
-      <td><span class="badge ${classe[x.statut]}">${x.statut}</span></td>
-    </tr>`).join("");
-  document.getElementById("nDispo").textContent   = DATA.filter(x=>x.statut==="Disponible").length;
-  document.getElementById("nAttente").textContent = DATA.filter(x=>x.statut==="En attente").length;
-  document.getElementById("nAbsent").textContent  = DATA.filter(x=>x.statut==="Absent").length;
-  document.getElementById("heure").textContent = new Date().toLocaleTimeString("fr-FR");
-}
-afficher();
-setInterval(afficher, 30000);
-</script>
-</body>
-</html>
