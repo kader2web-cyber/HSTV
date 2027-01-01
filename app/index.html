@@ -1,134 +1,40 @@
-<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>HSTV</title>
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solo+Remorque</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:radial-gradient(circle at 92% 8%,rgba(59,130,246,.28),transparent 32%),radial-gradient(circle at 8% 0,rgba(14,165,233,.2),transparent 36%),linear-gradient(180deg,#071426,#030812);color:#fff;padding:1.6vh 1.6vw;height:100vh;overflow:hidden}
-.banner{width:100%;height:21vh;object-fit:contain;background:#03231a;border-radius:1.6vh;margin-bottom:1.2vh;border:1px solid rgba(230,200,122,.45)}
-.compteurs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 2fr;gap:1vw;margin-bottom:1.2vh}
-.c{border-radius:1.6vh;padding:1.4vh 1vw;display:flex;align-items:center;gap:.9vw}
-.rond{width:6.4vh;height:6.4vh;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
-.rond svg{width:3.6vh;height:3.6vh}.n{font-size:5vh;font-weight:bold;line-height:1}
-.t{font-size:1.55vh;letter-spacing:.16vw;margin-top:.5vh;font-weight:bold}
-.barre{height:.55vh;border-radius:99px;background:rgba(255,255,255,.14);margin-top:.8vh;overflow:hidden}
-.barre i{display:block;height:100%}
-.vert{border:2px solid #22c55e;color:#4ade80;background:linear-gradient(135deg,rgba(34,197,94,.22),rgba(5,20,14,.65))}
-.vert .rond{background:rgba(34,197,94,.2);border:1px solid #22c55e}.vert .barre i{background:#22c55e}
-.orange{border:2px solid #f59e0b;color:#fbbf24;background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(30,18,4,.65))}
-.orange .rond{background:rgba(245,158,11,.2);border:1px solid #f59e0b}.orange .barre i{background:#f59e0b}
-.rouge{border:2px solid #ef4444;color:#f87171;background:linear-gradient(135deg,rgba(239,68,68,.2),rgba(35,7,10,.65))}
-.rouge .rond{background:rgba(239,68,68,.2);border:1px solid #ef4444}.rouge .barre i{background:#ef4444}
-.bleu{border:2px solid #3b82f6;background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(6,18,36,.7))}
-.bleu .t{color:#93c5fd}.bleu .rond{background:rgba(59,130,246,.2);border:1px solid #3b82f6}.bleu .barre i{background:#3b82f6}
-.maj{border:1px solid #334155;border-radius:1.6vh;background:rgba(10,22,40,.82);color:#cbd5e1;font-size:2vh;display:flex;align-items:center;justify-content:center;gap:1.4vw;white-space:nowrap}
-.maj b{color:#fff;font-size:3.4vh;margin-left:.6vw}
-.tri{color:#7dd3fc;font-size:1.85vh;margin-bottom:1vh}
-.entete,.ligne{display:grid;grid-template-columns:1.2fr .4fr 1.25fr .95fr .65fr .9fr;align-items:center;gap:1vw;padding:0 1.2vw}
-.entete{color:#a8bdd3;font-size:1.65vh;letter-spacing:.14vw;font-weight:bold;background:rgba(15,32,55,.88);border-radius:1.2vh 1.2vh 0 0;padding-top:1.2vh;padding-bottom:1.2vh}
-.ligne{height:6.1vh;background:linear-gradient(90deg,rgba(15,35,60,.88),rgba(7,17,32,.82));border:1px solid rgba(255,255,255,.08);border-top:none;font-size:2.9vh}
-.ligne-vert{border-left:.55vw solid #22c55e;background:linear-gradient(90deg,rgba(34,197,94,.2),rgba(7,17,32,.82) 42%)}
-.ligne-orange{border-left:.55vw solid #f59e0b;background:linear-gradient(90deg,rgba(245,158,11,.24),rgba(7,17,32,.82) 48%)}
-.ligne-rouge{border-left:.55vw solid #ef4444;background:linear-gradient(90deg,rgba(239,68,68,.24),rgba(7,17,32,.82) 48%)}
-.chauffeur{display:flex;align-items:center;gap:.9vw}
-.avatar{width:5.4vh;height:5.4vh;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:2.6vh;font-weight:bold}
-.a-vert{background:linear-gradient(135deg,#22c55e,#0ea5a4)}.a-orange{background:linear-gradient(135deg,#f59e0b,#ea580c)}
-.a-rouge{background:linear-gradient(135deg,#ef4444,#991b1b)}.a-bleu{background:linear-gradient(135deg,#38bdf8,#2563eb)}
-.nom{font-weight:bold;font-size:3.1vh}.dest{display:flex;align-items:center;gap:.7vw}.dest svg{width:3vh;height:3vh;flex:none}
-.datebox{display:flex;align-items:center;gap:.7vw}
-.cal{width:4.6vh;height:4.6vh;border-radius:1vh;border:1px solid #334155;background:rgba(30,41,59,.75);display:flex;align-items:center;justify-content:center}
-.cal svg{width:2.7vh;height:2.7vh}.d1{font-size:2.25vh;font-weight:bold}.d2{font-size:1.65vh;color:#94a3b8}
-.points{font-size:2.6vh;font-weight:bold;color:#fbbf24}.points small{font-size:1.5vh;color:#94a3b8}
-.badge{display:block;padding:1vh;border-radius:1vh;font-size:1.95vh;font-weight:bold;text-align:center}
-.b-vert{background:rgba(34,197,94,.18);color:#4ade80;border:1px solid #22c55e}
-.b-orange{background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid #f59e0b}
-.b-rouge{background:rgba(239,68,68,.18);color:#f87171;border:1px solid #ef4444}
-.btn-son{background:none;border:none;width:5.6vh;height:5.6vh;cursor:pointer;display:block;margin:auto}
-.btn-son svg{width:100%;height:100%}#player{display:none}
-.pied{display:flex;justify-content:space-between;color:#93c5fd;font-size:1.7vh;margin-top:1.2vh;white-space:nowrap}
-@media(max-width:700px){
-body{height:auto;min-height:100dvh;overflow-y:auto;padding:14px 12px 20px}
-.banner{height:auto;aspect-ratio:4;border-radius:14px;margin-bottom:12px}
-.compteurs{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.c{padding:12px;border-radius:14px;gap:10px}.rond{width:44px;height:44px}.rond svg{width:24px;height:24px}
-.n{font-size:32px}.t{font-size:10px}
-.maj{grid-column:1/-1;padding:12px;font-size:15px;border-radius:14px;gap:14px}.maj b{font-size:22px;margin-left:6px}
-.tri{font-size:13px;margin-bottom:10px}.entete{display:none}
-.ligne{height:auto;grid-template-columns:auto 1fr auto auto;gap:8px;padding:12px;margin-bottom:10px;border-radius:14px;font-size:18px}
-.ligne>*:nth-child(2){grid-column:4;grid-row:1}.ligne>*:nth-child(3){grid-column:2;grid-row:1}
-.ligne>*:nth-child(4),.ligne>*:nth-child(6){display:none}
-.ligne>*:nth-child(5){grid-column:3;grid-row:1;text-align:right}
-.avatar{width:38px;height:38px;font-size:18px}.nom{font-size:19px}.btn-son{width:40px;height:40px}
-.dest{font-size:17px;justify-content:center}.dest svg{width:20px;height:20px}
-.points{font-size:17px;white-space:nowrap}.pied{font-size:11px;gap:8px}
-}
+*{box-sizing:border-box}body{margin:0;font-family:sans-serif;height:100vh;display:flex;flex-direction:column;background:#0f172a}
+#tabs{display:flex;gap:6px;padding:8px;background:#0f172a}
+button{flex:1;border:none;border-radius:12px;padding:13px 0;font-size:17px;font-weight:bold;cursor:pointer;background:#334155;color:#cbd5e1}
+button.on{background:#2563eb;color:#fff}
+#rem.on{background:#16a34a}
+#mute{flex:none;width:52px;background:#dcfce7;font-size:20px}
+iframe{flex:1;width:100%;border:none;background:#fff}
 </style></head><body>
-<img class="banner" src="banner.png">
-<div class="compteurs" id="compteurs"></div>
-<div class="tri">⇅ Tri automatique : par points, du plus grand au plus petit ⭐</div>
-<div class="entete"><div>👤 CHAUFFEUR</div><div>ÉCOUTE</div><div>📍 DESTINATION</div><div>📅 DATE DU DERNIER VOYAGE</div><div>⭐ POINTS 1 MOIS</div><div>STATUT</div></div>
-<div id="lignes"></div><audio id="player"></audio>
-<div class="pied"><div>📊 HSTV • Système de gestion des chauffeurs</div><div>Mise à jour auto : 60s 🔄</div></div>
+<div id="tabs">
+<button id="solo" class="on" onclick="go('solo')">📺 SOLO</button>
+<button id="rem" onclick="go('remorque')">🚛 Remorque</button>
+<button id="mute" onclick="toggleMute()">🔊</button>
+</div>
+<iframe id="frame" src="../solo/" allow="autoplay"></iframe>
 <script>
-const ID="1TqbWFmKpUzk_OcSUbqPbCdmxLY1yyQDFSlTimC9DmPY";let DATA=[],prev=null,queue=[],playing=false;
-const TRUCK='<svg viewBox="0 0 24 24" fill="#fff"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9 1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>';
-const CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
-const ABS='<svg viewBox="0 0 24 24" fill="#f87171"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.6-6.5 8-6.5 1.5 0 2.9.3 4.1.9L12.6 17H10c-3 0-5.4 1.6-6.2 4H2z"/><path d="M16 13l5 5M21 13l-5 5" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/></svg>';
-const PIN='<svg viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
-const CAL='<svg viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1" fill="#cbd5e1"/><circle cx="12" cy="14" r="1" fill="#cbd5e1"/><circle cx="16" cy="14" r="1" fill="#cbd5e1"/></svg>';
-const SON="<svg viewBox='0 0 100 100'><path d='M24 64V50a26 26 0 0 1 52 0v14' fill='none' stroke='#ff8c00' stroke-width='8' stroke-linecap='round'/><rect x='13' y='55' width='20' height='30' rx='9' fill='#00c8ff'/><rect x='67' y='55' width='20' height='30' rx='9' fill='#00c8ff'/><rect x='19' y='62' width='8' height='16' rx='4' fill='#fff'/><rect x='73' y='62' width='8' height='16' rx='4' fill='#fff'/><circle cx='41' cy='72' r='3.5' fill='#ffbe00'/><circle cx='50' cy='72' r='5' fill='#ffbe00'/><circle cx='59' cy='72' r='3.5' fill='#ffbe00'/></svg>";
-compteurs.innerHTML=
-'<div class="c vert"><div class="rond">'+TRUCK+'</div><div style="flex:1"><div class="n" id="nDispo">0</div><div class="t">● DISPONIBLE</div><div class="barre"><i id="barDispo"></i></div></div></div>'+
-'<div class="c orange"><div class="rond">'+CLOCK+'</div><div style="flex:1"><div class="n" id="nAttente">0</div><div class="t">EN ATTENTE</div><div class="barre"><i id="barAttente"></i></div></div></div>'+
-'<div class="c rouge"><div class="rond">'+ABS+'</div><div style="flex:1"><div class="n" id="nAbsent">0</div><div class="t">ABSENT</div><div class="barre"><i id="barAbsent"></i></div></div></div>'+
-'<div class="c bleu"><div class="rond">'+TRUCK+'</div><div style="flex:1"><div class="n" id="nTotal">0</div><div class="t">TOTAL CHAUFFEURS</div><div class="barre"><i style="width:100%"></i></div></div></div>'+
-'<div class="maj">📅 <span>Heure de la dernière mise à jour</span><b id="heure">--:--:--</b></div>';
-const CL={"Disponible":"b-vert","En attente":"b-orange","Absent":"b-rouge"};
-const LG={"Disponible":"ligne-vert","En attente":"ligne-orange","Absent":"ligne-rouge"};
-const AV={"Disponible":"a-vert","En attente":"a-orange","Absent":"a-rouge"};
-const IC={"Disponible":"✓","En attente":"🕐","Absent":"✕"};
-const DEST={"Disponible":PIN,"En attente":CLOCK,"Absent":ABS};
-function av(x){return(x.nom=="Souhail"||x.nom=="Mellouk")?"a-bleu":AV[x.statut]}
-function playNext(){if(playing||!queue.length)return;playing=true;let[ch,vi]=queue.shift(),p=player;
-ch=ch.trim();vi=vi.trim();let done=()=>{playing=false;playNext()};
-if(vi=="Ghayeb"||vi=="Attente"){p.onended=done;p.src="../audio/"+(vi=="Ghayeb"?"ghayeb_":"attente_")+encodeURIComponent(ch)+".mp3";p.play().catch(done);return}
-let f2="../audio/ville_"+encodeURIComponent(vi)+".mp3";new Audio(f2).load();
-p.onended=()=>{p.onended=done;p.src=f2;p.play().catch(done)};
-p.src="../audio/chauffeur_"+encodeURIComponent(ch)+".mp3";p.play().catch(done)}
-function parler(b){queue.push([b.dataset.c,b.dataset.v]);playNext()}
-function dateHTML(x){
-if(x.statut=="En attente")return'<div><div class="d1">—</div><div class="d2" style="color:#fbbf24">En attente de confirmation</div></div>';
-if(x.statut=="Absent"||!x.date||x.date=="-")return'<div><div class="d1">—</div><div class="d2">—</div></div>';
-let p=String(x.date).split(/[\/\-]/),d=null;
-if(p.length==3)d=new Date(p[2].length==4?p[2]:2000+ +p[2],p[1]-1,p[0]);
-if(!d||isNaN(d))return'<div class="d1">'+x.date+'</div>';
-let j=Math.floor((new Date().setHours(0,0,0,0)-d.setHours(0,0,0,0))/864e5);
-let r=j<=0?"Aujourd'hui":j==1?"Hier":"Il y a "+j+" jours";
-return'<div class="datebox"><div class="cal">'+CAL+'</div><div><div class="d1">'+d.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"})+'</div><div class="d2">'+r+'</div></div></div>'}
-async function lire(n){let u="https://docs.google.com/spreadsheets/d/"+ID+"/gviz/tq?tqx=out:json&headers=0&sheet="+encodeURIComponent(n)+"&t="+Date.now();
-let t=await(await fetch(u)).text(),j=JSON.parse(t.substring(t.indexOf("{"),t.lastIndexOf("}")+1));
-return j.table.rows.map(r=>(r.c||[]).map(c=>c?(c.f||c.v||""):""))}
-async function charger(){try{
-let af=await lire("Affectation Auto"),su=await lire("Suivi"),der={};
-su.forEach(l=>{if(l[2]&&l[3])der[String(l[2]).trim()]={date:l[0]}});
-DATA=af.filter(l=>l[0]&&l[6]&&!["Chauffeur","Affectation Auto Solo"].includes(String(l[0]).trim())&&!["Destination","Destination Tv"].includes(String(l[6]).trim()))
-.map(l=>{let nom=String(l[0]).trim(),res=String(l[6]).trim();
-let st=res=="Absent"?"Absent":res=="En attente"?"En attente":"Disponible";
-return{nom,dest:res,points:l[7]||0,code:st=="Absent"?"Ghayeb":st=="En attente"?"Attente":res,date:der[nom]?der[nom].date:"-",statut:st}});
-let now={};DATA.forEach(x=>{now[x.nom]=x.code;if(prev&&prev[x.nom]!==undefined&&prev[x.nom]!=x.code)queue.push([x.nom,x.code])});
-prev=now;afficher();playNext()}catch(e){lignes.innerHTML='<div class="ligne ligne-rouge"><div class="nom">Erreur Sheets</div></div>'}}
-function afficher(){
-let tri=[...DATA].sort((a,b)=>(parseFloat(b.points)||0)-(parseFloat(a.points)||0));
-lignes.innerHTML=tri.map(x=>`<div class="ligne ${LG[x.statut]}">
-<div class="chauffeur"><div class="avatar ${av(x)}">${x.nom[0]}</div><div class="nom">${x.nom}</div></div>
-<div><button class="btn-son" data-c="${x.nom}" data-v="${x.code}" onclick="parler(this)">${SON}</button></div>
-<div class="dest">${DEST[x.statut]}<span>${x.dest}</span></div>
-<div>${dateHTML(x)}</div>
-<div><span class="points">⭐ ${x.points} <small>pts</small></span></div>
-<div><span class="badge ${CL[x.statut]}">${IC[x.statut]} ${x.statut.toUpperCase()}</span></div></div>`).join("");
-let d=DATA.filter(x=>x.statut=="Disponible").length,a=DATA.filter(x=>x.statut=="En attente").length,ab=DATA.filter(x=>x.statut=="Absent").length;
-nDispo.textContent=d;nAttente.textContent=a;nAbsent.textContent=ab;nTotal.textContent=DATA.length;
-barDispo.style.width=DATA.length?d/DATA.length*100+"%":"0%";
-barAttente.style.width=DATA.length?a/DATA.length*100+"%":"0%";
-barAbsent.style.width=DATA.length?ab/DATA.length*100+"%":"0%";
-heure.textContent=new Date().toLocaleTimeString("fr-FR")}
-charger();setInterval(charger,60000);
+var muted=false,frame=document.getElementById('frame');
+function go(p){
+  frame.src='../'+p+'/';
+  document.getElementById('solo').className=p==='solo'?'on':'';
+  document.getElementById('rem').className=p==='remorque'?'on':'';
+}
+function applyMute(){
+  try{frame.contentDocument.querySelectorAll('audio,video').forEach(function(a){a.muted=muted;if(muted)a.pause();});}catch(e){}
+}
+function toggleMute(){
+  muted=!muted;
+  var b=document.getElementById('mute');
+  b.textContent=muted?'🔇':'🔊';
+  b.style.background=muted?'#fee2e2':'#dcfce7';
+  applyMute();
+}
+setInterval(applyMute,1000);
+function wake(){if(navigator.wakeLock)navigator.wakeLock.request('screen').catch(function(){});}
+wake();setInterval(wake,60000);
 </script></body></html>
