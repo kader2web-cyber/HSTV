@@ -1,124 +1,139 @@
-<!DOCTYPE html>
-<html>
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HS Remorque TV</title>
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HSTV</title>
 <style>
-*{box-sizing:border-box}
-html,body{height:100%}
-body{background:#f1f5f9;color:#0f172a;font-family:Arial;margin:0;padding:1vh 1.2vw 0;display:flex;flex-direction:column;height:100dvh;overflow:hidden}
-#bannerwrap{position:relative;width:100%;height:clamp(60px,14vh,200px);background:#ffffff;border-radius:14px;flex:none;overflow:hidden}
-#bannerwrap picture{display:block;width:100%;height:100%}
-#banner{width:100%;height:100%;object-fit:contain;object-position:center;display:block}
-#date{color:#166534;font-size:clamp(22px,4.2vmin,40px);margin:.6vh 0 .6vh;padding-left:14px;padding-right:14px;flex:none;font-weight:bold;letter-spacing:2px;display:flex;align-items:center;justify-content:space-between}
-.dot{display:inline-block;width:.55em;height:.55em;border-radius:50%;background:#22c55e;vertical-align:middle;margin-right:.35em;animation:ramach 1.2s infinite}
-@keyframes ramach{0%,100%{opacity:1;box-shadow:0 0 18px #22c55e}50%{opacity:.25;box-shadow:none}}
-#clock{color:#0f172a}
-table{width:100%;flex:1;min-height:0;border-collapse:collapse;font-size:clamp(23px,5.6vmin,56px)}
-th{color:#64748b;text-align:left;padding:.3vh 4px .3vh 14px;font-size:.78em;white-space:nowrap}
-td{padding:.3vh 4px .3vh 14px;background:#ffffff;border-bottom:5px solid #f1f5f9;font-weight:bold;vertical-align:middle;white-space:nowrap;line-height:1.15}
-.dest{color:#0f172a}.pts{color:#16a34a;white-space:nowrap}
-.icon-cell{text-align:right;padding-left:4px;padding-right:10px;width:1%;line-height:0}
-.absent-cell,.oui-cell{color:#dc2626}
-.attente-cell{color:#ea580c}
-.btn-son{display:inline-block;vertical-align:middle;background:none;border:none;border-radius:22%;width:clamp(42px,6.2vmin,66px);height:clamp(42px,6.2vmin,66px);cursor:pointer;padding:0;overflow:hidden}
-.btn-son svg{width:100%;height:100%;display:block}
-.btn-son:active{transform:scale(.92)}
-#player{display:none}
-#tickerbar{flex:none;margin:.6vh -1.2vw 0;background:#14532d;color:#E6C87A;font-size:clamp(21px,4.2vmin,38px);font-weight:bold;padding:.9vh 0}
-.absent-name{display:inline-block;background:#dc2626;color:#fff;padding:2px 16px;border:3px solid #fff;border-radius:10px;animation:wahaj .6s infinite}
-@keyframes wahaj{
-0%{background:#ff0000;color:#fff;box-shadow:0 0 25px #ff0000,0 0 45px #ff0000;transform:scale(1.12) rotate(-2deg)}
-25%{background:#ff7b00;color:#fff;box-shadow:0 0 25px #ff7b00,0 0 45px #ff7b00;transform:scale(1) rotate(2deg)}
-50%{background:#ffe600;color:#000;box-shadow:0 0 25px #ffe600,0 0 45px #ffe600;transform:scale(1.12) rotate(-2deg)}
-75%{background:#d400ff;color:#fff;box-shadow:0 0 25px #d400ff,0 0 45px #d400ff;transform:scale(1) rotate(2deg)}
-100%{background:#ff0000;color:#fff;box-shadow:0 0 25px #ff0000,0 0 45px #ff0000;transform:scale(1.12) rotate(-2deg)}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:radial-gradient(circle at 92% 8%,rgba(59,130,246,.28),transparent 32%),radial-gradient(circle at 8% 0,rgba(14,165,233,.2),transparent 36%),linear-gradient(180deg,#071426,#030812);color:#fff;padding:0 1.6vw 1.6vh;height:100vh;overflow:hidden}
+.banner{display:block;width:100%;height:21vh;object-fit:contain;background:#03231a;border-radius:1.6vh;margin-bottom:1.2vh;border:1px solid rgba(230,200,122,.45)}
+.compteurs{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 2fr;gap:1vw;margin-bottom:1.2vh}
+.c{border-radius:1.6vh;padding:1.4vh 1vw;display:flex;align-items:center;gap:.9vw}
+.rond{width:6.4vh;height:6.4vh;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center}
+.rond svg{width:3.6vh;height:3.6vh}.n{font-size:5vh;font-weight:bold;line-height:1}
+.t{font-size:1.55vh;letter-spacing:.16vw;margin-top:.5vh;font-weight:bold}
+.barre{height:.55vh;border-radius:99px;background:rgba(255,255,255,.14);margin-top:.8vh;overflow:hidden}
+.barre i{display:block;height:100%}
+.vert{border:2px solid #22c55e;color:#4ade80;background:linear-gradient(135deg,rgba(34,197,94,.22),rgba(5,20,14,.65))}
+.vert .rond{background:rgba(34,197,94,.2);border:1px solid #22c55e}.vert .barre i{background:#22c55e}
+.orange{border:2px solid #f59e0b;color:#fbbf24;background:linear-gradient(135deg,rgba(245,158,11,.2),rgba(30,18,4,.65))}
+.orange .rond{background:rgba(245,158,11,.2);border:1px solid #f59e0b}.orange .barre i{background:#f59e0b}
+.rouge{border:2px solid #ef4444;color:#f87171;background:linear-gradient(135deg,rgba(239,68,68,.2),rgba(35,7,10,.65))}
+.rouge .rond{background:rgba(239,68,68,.2);border:1px solid #ef4444}.rouge .barre i{background:#ef4444}
+.bleu{border:2px solid #3b82f6;background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(6,18,36,.7))}
+.bleu .t{color:#93c5fd}.bleu .rond{background:rgba(59,130,246,.2);border:1px solid #3b82f6}.bleu .barre i{background:#3b82f6}
+.maj{border:1px solid #334155;border-radius:1.6vh;background:rgba(10,22,40,.82);color:#cbd5e1;font-size:2vh;display:flex;align-items:center;justify-content:center;gap:1.4vw;white-space:nowrap}
+.maj b{color:#fff;font-size:3.4vh;margin-left:.6vw}
+.tri{color:#7dd3fc;font-size:1.85vh;margin-bottom:1vh}
+.entete,.ligne{display:grid;grid-template-columns:1.2fr .4fr 1.25fr .95fr .65fr .9fr;align-items:center;gap:1vw;padding:0 1.2vw}
+.entete{color:#a8bdd3;font-size:1.65vh;letter-spacing:.14vw;font-weight:bold;background:rgba(15,32,55,.88);border-radius:1.2vh 1.2vh 0 0;padding-top:1.2vh;padding-bottom:1.2vh}
+.ligne{height:9vh;background:linear-gradient(90deg,rgba(15,35,60,.88),rgba(7,17,32,.82));border:1px solid rgba(255,255,255,.08);border-top:none;font-size:2.9vh}
+.ligne-vert{border-left:.55vw solid #22c55e;background:linear-gradient(90deg,rgba(34,197,94,.2),rgba(7,17,32,.82) 42%)}
+.ligne-orange{border-left:.55vw solid #f59e0b;background:linear-gradient(90deg,rgba(245,158,11,.24),rgba(7,17,32,.82) 48%)}
+.ligne-rouge{border-left:.55vw solid #ef4444;background:linear-gradient(90deg,rgba(239,68,68,.24),rgba(7,17,32,.82) 48%)}
+.chauffeur{display:flex;align-items:center;gap:.9vw}
+.avatar{width:5.4vh;height:5.4vh;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:2.6vh;font-weight:bold}
+.a-vert{background:linear-gradient(135deg,#22c55e,#0ea5a4)}.a-orange{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.a-rouge{background:linear-gradient(135deg,#ef4444,#991b1b)}.a-bleu{background:linear-gradient(135deg,#38bdf8,#2563eb)}
+.nom{font-weight:bold;font-size:3.1vh}.dest{display:flex;align-items:center;gap:.7vw}.dest svg{width:3vh;height:3vh;flex:none}
+.datebox{display:flex;align-items:center;gap:.7vw}
+.cal{width:4.6vh;height:4.6vh;border-radius:1vh;border:1px solid #334155;background:rgba(30,41,59,.75);display:flex;align-items:center;justify-content:center}
+.cal svg{width:2.7vh;height:2.7vh}.d1{font-size:2.25vh;font-weight:bold}.d2{font-size:1.65vh;color:#94a3b8}
+.points{font-size:2.6vh;font-weight:bold;color:#fbbf24}.points small{font-size:1.5vh;color:#94a3b8}
+.badge{display:block;padding:1vh;border-radius:1vh;font-size:1.95vh;font-weight:bold;text-align:center}
+.b-vert{background:rgba(34,197,94,.18);color:#4ade80;border:1px solid #22c55e}
+.b-orange{background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid #f59e0b}
+.b-rouge{background:rgba(239,68,68,.18);color:#f87171;border:1px solid #ef4444}
+.btn-son{background:none;border:none;width:5.6vh;height:5.6vh;cursor:pointer;display:block;margin:auto}
+.btn-son svg{width:100%;height:100%}#player{display:none}
+.pied{display:flex;justify-content:space-between;color:#93c5fd;font-size:1.7vh;margin-top:1.2vh;white-space:nowrap}
+@media(max-width:700px){
+body{height:auto;min-height:100dvh;overflow-y:auto;padding:0 12px 20px}
+.banner{height:auto;aspect-ratio:4;border-radius:14px;margin-bottom:12px}
+.compteurs{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.c{padding:12px;border-radius:14px;gap:10px}.rond{width:44px;height:44px}.rond svg{width:24px;height:24px}
+.n{font-size:32px}.t{font-size:10px}
+.maj{grid-column:1/-1;padding:12px;font-size:15px;border-radius:14px;gap:14px}.maj b{font-size:22px;margin-left:6px}
+.tri{font-size:13px;margin-bottom:10px}.entete{display:none}
+.ligne{height:auto;grid-template-columns:auto 1fr auto auto;gap:8px;padding:12px;margin-bottom:10px;border-radius:14px;font-size:18px}
+.ligne>*:nth-child(2){grid-column:4;grid-row:1}.ligne>*:nth-child(3){grid-column:2;grid-row:1}
+.ligne>*:nth-child(4),.ligne>*:nth-child(6){display:none}
+.ligne>*:nth-child(5){grid-column:3;grid-row:1;text-align:right}
+.avatar{width:38px;height:38px;font-size:18px}.nom{font-size:19px}.btn-son{width:40px;height:40px}
+.dest{font-size:17px;justify-content:center}.dest svg{width:20px;height:20px}
+.points{font-size:17px;white-space:nowrap}.pied{font-size:11px;gap:8px}
 }
-@media(max-width:600px){body{padding:10px 6px 0}#bannerwrap{border-radius:10px;height:auto;aspect-ratio:4}#date{padding-left:10px;padding-right:10px;font-size:15px;letter-spacing:0;white-space:nowrap}th,td{padding:5px 2px 5px 10px}.icon-cell{padding-right:8px}#tickerbar{margin:6px -6px 0}}
-@media(min-width:1600px){#bannerwrap{height:16vh;border-radius:18px}}
-@media(orientation:portrait) and (min-width:601px){#bannerwrap{height:auto;aspect-ratio:4}}
-@media(min-aspect-ratio:4/3){#banner{object-fit:contain;object-position:center}}
-</style>
-</head>
-<body>
-<div id="bannerwrap"><picture><source media="(min-aspect-ratio:4/3)" srcset="banner-wide.png"><img id="banner" src="banner.png" alt="Habitat et Service"></picture></div>
-<div id="date"><span><span class="dot"></span><span id="datetxt">AFFECTATIONS</span></span><span id="clock">--:--:--</span></div>
-<table>
-<thead><tr><th>Chauffeur</th><th>Destination</th><th>P-mois</th><th style="text-align:right;padding-right:10px">Écoute</th></tr></thead>
-<tbody id="rows"></tbody>
-</table>
-<audio id="player"></audio>
-<div id="tickerbar"><marquee id="ticker" scrollamount="14">HABITAT ET SERVICES</marquee></div>
+</style></head><body>
+<img class="banner" src="banner.png">
+<div class="compteurs" id="compteurs"></div>
+<div class="tri">⇅ Tri automatique : par points, du plus grand au plus petit ⭐</div>
+<div class="entete"><div>👤 CHAUFFEUR</div><div>ÉCOUTE</div><div>📍 DESTINATION</div><div>📅 DATE DU DERNIER VOYAGE</div><div>⭐ POINTS 1 MOIS</div><div>STATUT</div></div>
+<div id="lignes"></div><audio id="player"></audio>
+<div class="pied"><div>📊 HSTV • Système de gestion des chauffeurs</div><div>Mise à jour auto : 30s 🔄</div></div>
 <script>
-var ID="1FYl26h_Z2G1woJeJt1yT-ttPmypw8wXj-jHcyZGmYj8";
-var ICON="<svg viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='#dcfce7'/><path d='M24 64 V50 a26 26 0 0 1 52 0 V64' fill='none' stroke='#166534' stroke-width='8' stroke-linecap='round'/><rect x='13' y='55' width='20' height='30' rx='9' fill='#e67e22'/><rect x='67' y='55' width='20' height='30' rx='9' fill='#e67e22'/><rect x='19' y='62' width='8' height='16' rx='4' fill='#fff'/><rect x='73' y='62' width='8' height='16' rx='4' fill='#fff'/><circle cx='41' cy='72' r='3.5' fill='#c9a227'/><circle cx='50' cy='72' r='5' fill='#c9a227'/><circle cx='59' cy='72' r='3.5' fill='#c9a227'/></svg>";
-function horloge(){
-  document.getElementById("clock").innerHTML=new Date().toLocaleTimeString("fr-FR");
-}
-horloge();setInterval(horloge,1000);
-var prev=null,queue=[],playing=false;
-function playNext(){
-  if(playing||!queue.length)return;
-  playing=true;
-  var item=queue.shift(),p=document.getElementById("player");
-  var chauffeur=item[0].trim(),ville=item[1].trim();
-    var noms={"ghziyel":"Ghziyel Mohamed","qara":"Qara Mohamed","samir":"Samir Sbibih","kabir":"Kabir Ghziyel"};
-  chauffeur=noms[chauffeur.toLowerCase()]||chauffeur;
-  function done(){playing=false;playNext();}
-  if(ville=="Ghayeb"||ville=="Attente"){
-    p.onended=done;
-    p.src="../audio/"+(ville=="Ghayeb"?"ghayeb_":"attente_")+encodeURIComponent(chauffeur)+".mp3?v="+Date.now();
-    p.play().catch(done);
-    return;
-  }
-  var f2="../audio/ville_"+encodeURIComponent(ville)+".mp3?v="+Date.now();
-  var pre=new Audio(f2);pre.load();
-  p.onended=function(){p.onended=done;p.src=f2;p.play().catch(done);};
-  p.src="../audio/chauffeur_"+encodeURIComponent(chauffeur)+".mp3?v="+Date.now();
-  p.play().catch(done);
-}
-function parler(btn){
-  queue.push([btn.dataset.chauffeur,btn.dataset.ville]);
-  playNext();
-}
-function load(){
-  document.getElementById("datetxt").innerHTML="AFFECTATIONS - "+new Date().toLocaleDateString("fr-FR");
-  var x=new XMLHttpRequest();
-  x.open("GET","https://docs.google.com/spreadsheets/d/"+ID+"/gviz/tq?tqx=out:csv&sheet=Affectation%20Auto&range=A5:H11&t="+new Date().getTime(),true);
-  x.onreadystatechange=function(){
-    if(x.readyState==4&&x.status==200){
-      var lines=x.responseText.trim().split("\n"),html="",ticker="",data=[],now={};
-      for(var i=0;i<lines.length;i++){
-        var c=lines[i].split('","');
-        for(var j=0;j<c.length;j++)c[j]=c[j].replace(/"/g,"");
-        data.push(c);
-      }
-      data.sort(function(a,b){return (parseFloat(b[7])||0)-(parseFloat(a[7])||0);});
-      for(var i=0;i<data.length;i++){
-        var c=data[i];
-        var statut=(c[5]||"Non").replace("▼","").trim();
-        var ghayeb=(statut.toLowerCase().indexOf("oui")>-1);
-        var attente=(statut.toLowerCase().indexOf("attente")>-1);
-        var ville=ghayeb?"Absent":attente?"En attente":(c[6]||"Absent").trim();
-        var code=ghayeb?"Ghayeb":attente?"Attente":ville;
-        now[c[0]]=code;
-        if(prev&&prev[c[0]]!==undefined&&prev[c[0]]!=code)queue.push([c[0],code]);
-        var bouton="<button class='btn-son' data-chauffeur='"+c[0]+"' data-ville='"+code+"' onclick='parler(this)'>"+ICON+"</button>";
-        if(ghayeb)ticker+="<span class='absent-name'>"+c[0]+"</span> &nbsp;&nbsp;•&nbsp;&nbsp; ";
-        var coupe=(i==0&&(parseFloat(c[7])||0)>0)?" 🏆":"";
-        html+="<tr><td"+(ghayeb?" class='absent-cell'":attente?" class='attente-cell'":"")+">"+c[0]+coupe+"</td><td class='dest"+(ghayeb?" absent-cell":attente?" attente-cell":"")+"'>"+ville+"</td><td class='pts'>"+(c[7]||0)+" pts</td><td class='icon-cell'>"+bouton+"</td></tr>";
-      }
-      prev=now;
-      document.getElementById("rows").innerHTML=html;
-      playNext();
-      var texte=(ticker?"⚠️ Absents Aujourd'hui : "+ticker:"")+"HABITAT ET SERVICES &nbsp;&nbsp;•&nbsp;&nbsp; Merci de respecter les horaires &nbsp;&nbsp;•&nbsp;&nbsp; Bonne journée à tous &nbsp;&nbsp;•&nbsp;&nbsp; ";
-      var t=document.getElementById("ticker");if(t.dataset.txt!=texte){t.dataset.txt=texte;t.innerHTML=texte+texte;}
-    }
-  };
-  x.send();
-}
-load();setInterval(load,30000);
-</script>
-</body>
-</html>
+const ID="1FYl26h_Z2G1woJeJt1yT-ttPmypw8wXj-jHcyZGmYj8";let DATA=[],prev=null,queue=[],playing=false;
+const TRUCK='<svg viewBox="0 0 24 24" fill="#fff"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9 1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>';
+const CLOCK='<svg viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+const ABS='<svg viewBox="0 0 24 24" fill="#f87171"><circle cx="10" cy="8" r="4"/><path d="M2 21c0-4 3.6-6.5 8-6.5 1.5 0 2.9.3 4.1.9L12.6 17H10c-3 0-5.4 1.6-6.2 4H2z"/><path d="M16 13l5 5M21 13l-5 5" stroke="#f87171" stroke-width="2.4" stroke-linecap="round"/></svg>';
+const PIN='<svg viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const CAL='<svg viewBox="0 0 24 24" fill="none" stroke="#cbd5e1" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14" r="1" fill="#cbd5e1"/><circle cx="12" cy="14" r="1" fill="#cbd5e1"/><circle cx="16" cy="14" r="1" fill="#cbd5e1"/></svg>';
+const SON="<svg viewBox='0 0 100 100'><path d='M24 64V50a26 26 0 0 1 52 0v14' fill='none' stroke='#ff8c00' stroke-width='8' stroke-linecap='round'/><rect x='13' y='55' width='20' height='30' rx='9' fill='#00c8ff'/><rect x='67' y='55' width='20' height='30' rx='9' fill='#00c8ff'/><rect x='19' y='62' width='8' height='16' rx='4' fill='#fff'/><rect x='73' y='62' width='8' height='16' rx='4' fill='#fff'/><circle cx='41' cy='72' r='3.5' fill='#ffbe00'/><circle cx='50' cy='72' r='5' fill='#ffbe00'/><circle cx='59' cy='72' r='3.5' fill='#ffbe00'/></svg>";
+compteurs.innerHTML=
+'<div class="c vert"><div class="rond">'+TRUCK+'</div><div style="flex:1"><div class="n" id="nDispo">0</div><div class="t">● DISPONIBLE</div><div class="barre"><i id="barDispo"></i></div></div></div>'+
+'<div class="c orange"><div class="rond">'+CLOCK+'</div><div style="flex:1"><div class="n" id="nAttente">0</div><div class="t">EN ATTENTE</div><div class="barre"><i id="barAttente"></i></div></div></div>'+
+'<div class="c rouge"><div class="rond">'+ABS+'</div><div style="flex:1"><div class="n" id="nAbsent">0</div><div class="t">ABSENT</div><div class="barre"><i id="barAbsent"></i></div></div></div>'+
+'<div class="c bleu"><div class="rond">'+TRUCK+'</div><div style="flex:1"><div class="n" id="nTotal">0</div><div class="t">TOTAL CHAUFFEURS</div><div class="barre"><i style="width:100%"></i></div></div></div>'+
+'<div class="maj">📅 <span>Heure de la dernière mise à jour</span><b id="heure">--:--:--</b></div>';
+const CL={"Disponible":"b-vert","En attente":"b-orange","Absent":"b-rouge"};
+const LG={"Disponible":"ligne-vert","En attente":"ligne-orange","Absent":"ligne-rouge"};
+const AV={"Disponible":"a-vert","En attente":"a-orange","Absent":"a-rouge"};
+const IC={"Disponible":"✓","En attente":"🕐","Absent":"✕"};
+const DEST={"Disponible":PIN,"En attente":CLOCK,"Absent":ABS};
+const NOMS={"ghziyel":"Ghziyel Mohamed","qara":"Qara Mohamed","samir":"Samir Sbibih","kabir":"Kabir Ghziyel"};
+function av(x){return AV[x.statut]}
+function playNext(){if(playing||!queue.length)return;playing=true;let[ch,vi]=queue.shift(),p=player;
+ch=ch.trim();vi=vi.trim();ch=NOMS[ch.toLowerCase()]||ch;
+let done=()=>{playing=false;playNext()};
+if(vi=="Ghayeb"||vi=="Attente"){p.onended=done;p.src="../audio/"+(vi=="Ghayeb"?"ghayeb_":"attente_")+encodeURIComponent(ch)+".mp3?v="+Date.now();p.play().catch(done);return}
+let f2="../audio/ville_"+encodeURIComponent(vi)+".mp3?v="+Date.now();new Audio(f2).load();
+p.onended=()=>{p.onended=done;p.src=f2;p.play().catch(done)};
+p.src="../audio/chauffeur_"+encodeURIComponent(ch)+".mp3?v="+Date.now();p.play().catch(done)}
+function parler(b){queue.push([b.dataset.c,b.dataset.v]);playNext()}
+function dateHTML(x){
+if(x.statut=="En attente")return'<div><div class="d1">—</div><div class="d2" style="color:#fbbf24">En attente de confirmation</div></div>';
+if(x.statut=="Absent"||!x.date||x.date=="-")return'<div><div class="d1">—</div><div class="d2">—</div></div>';
+let p=String(x.date).split(/[\/\-]/),d=null;
+if(p.length==3)d=new Date(p[2].length==4?p[2]:2000+ +p[2],p[1]-1,p[0]);
+if(!d||isNaN(d))return'<div class="d1">'+x.date+'</div>';
+let j=Math.floor((new Date().setHours(0,0,0,0)-d.setHours(0,0,0,0))/864e5);
+let r=j<=0?"Aujourd'hui":j==1?"Hier":"Il y a "+j+" jours";
+return'<div class="datebox"><div class="cal">'+CAL+'</div><div><div class="d1">'+d.toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"})+'</div><div class="d2">'+r+'</div></div></div>'}
+async function lire(n,range){let u="https://docs.google.com/spreadsheets/d/"+ID+"/gviz/tq?tqx=out:json&headers=0&sheet="+encodeURIComponent(n)+(range?"&range="+range:"")+"&t="+Date.now();
+let t=await(await fetch(u)).text(),j=JSON.parse(t.substring(t.indexOf("{"),t.lastIndexOf("}")+1));
+return j.table.rows.map(r=>(r.c||[]).map(c=>c?(c.f||c.v||""):""))}
+async function charger(){try{
+let af=await lire("Affectation Auto","A5:H11"),der={};
+try{let su=await lire("Suivi");su.forEach(l=>{if(l[2]&&l[3])der[String(l[2]).trim()]={date:l[0]}})}catch(e){}
+DATA=af.filter(l=>l[0]&&String(l[0]).trim())
+.map(l=>{let nom=String(l[0]).trim();
+let statut=String(l[5]||"Non").replace("▼","").trim().toLowerCase();
+let ghayeb=statut.includes("oui"),attente=statut.includes("attente");
+let dest=ghayeb?"Absent":attente?"En attente":String(l[6]||"Absent").trim();
+let st=ghayeb?"Absent":attente?"En attente":"Disponible";
+return{nom,dest,points:l[7]||0,code:ghayeb?"Ghayeb":attente?"Attente":dest,date:der[nom]?der[nom].date:"-",statut:st}});
+let now={};DATA.forEach(x=>{now[x.nom]=x.code;if(prev&&prev[x.nom]!==undefined&&prev[x.nom]!=x.code)queue.push([x.nom,x.code])});
+prev=now;afficher();playNext()}catch(e){lignes.innerHTML='<div class="ligne ligne-rouge"><div class="nom">Erreur Sheets</div></div>'}}
+function afficher(){
+let tri=[...DATA].sort((a,b)=>(parseFloat(b.points)||0)-(parseFloat(a.points)||0));
+lignes.innerHTML=tri.map(x=>`<div class="ligne ${LG[x.statut]}">
+<div class="chauffeur"><div class="avatar ${av(x)}">${x.nom[0]}</div><div class="nom">${x.nom}</div></div>
+<div><button class="btn-son" data-c="${x.nom}" data-v="${x.code}" onclick="parler(this)">${SON}</button></div>
+<div class="dest">${DEST[x.statut]}<span>${x.dest}</span></div>
+<div>${dateHTML(x)}</div>
+<div><span class="points">⭐ ${x.points} <small>pts</small></span></div>
+<div><span class="badge ${CL[x.statut]}">${IC[x.statut]} ${x.statut.toUpperCase()}</span></div></div>`).join("");
+let d=DATA.filter(x=>x.statut=="Disponible").length,a=DATA.filter(x=>x.statut=="En attente").length,ab=DATA.filter(x=>x.statut=="Absent").length;
+nDispo.textContent=d;nAttente.textContent=a;nAbsent.textContent=ab;nTotal.textContent=DATA.length;
+barDispo.style.width=DATA.length?d/DATA.length*100+"%":"0%";
+barAttente.style.width=DATA.length?a/DATA.length*100+"%":"0%";
+barAbsent.style.width=DATA.length?ab/DATA.length*100+"%":"0%";
+heure.textContent=new Date().toLocaleTimeString("fr-FR")}
+charger();setInterval(charger,30000);
+</script></body></html>
