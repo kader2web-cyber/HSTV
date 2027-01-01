@@ -3,13 +3,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Solo+Remorque</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:sans-serif;height:100vh;display:flex;flex-direction:column;background:#0f172a}
-#tabs{display:flex;gap:6px;padding:8px;background:#0f172a}
-button{flex:1;border:none;border-radius:12px;padding:13px 0;font-size:17px;font-weight:bold;cursor:pointer;background:#334155;color:#cbd5e1}
-button.on{background:#2563eb;color:#fff}
-#rem.on{background:#16a34a}
-#mute{flex:none;width:52px;background:#dcfce7;font-size:20px}
-iframe{flex:1;width:100%;border:none;background:#fff}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
+body{height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#071426,#030812)}
+#tabs{display:flex;gap:10px;padding:10px 12px;background:radial-gradient(circle at 90% 0,rgba(59,130,246,.35),transparent 40%),linear-gradient(90deg,#071426,#0a1c36);border-bottom:1px solid rgba(125,211,252,.25)}
+button{flex:1;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:13px 0;font-size:17px;font-weight:bold;letter-spacing:1px;cursor:pointer;color:#94a3b8;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));transition:.25s}
+button:active{transform:scale(.97)}
+#solo.on{color:#fff;border:2px solid #3b82f6;background:linear-gradient(135deg,rgba(59,130,246,.55),rgba(37,99,235,.25));box-shadow:0 0 22px rgba(59,130,246,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+#rem.on{color:#fff;border:2px solid #22c55e;background:linear-gradient(135deg,rgba(34,197,94,.55),rgba(22,163,74,.25));box-shadow:0 0 22px rgba(34,197,94,.5),inset 0 1px 0 rgba(255,255,255,.35)}
+#mute{flex:none;width:58px;font-size:21px;color:#fff;border:2px solid #f59e0b;background:linear-gradient(135deg,rgba(245,158,11,.5),rgba(234,88,12,.25));box-shadow:0 0 18px rgba(245,158,11,.45)}
+#mute.off{border-color:#ef4444;background:linear-gradient(135deg,rgba(239,68,68,.5),rgba(153,27,27,.3));box-shadow:0 0 18px rgba(239,68,68,.5)}
+iframe{flex:1;width:100%;border:none;background:#030812}
+@media(max-width:700px){#tabs{gap:8px;padding:8px}button{font-size:15px;padding:12px 0;border-radius:12px}#mute{width:52px}}
 </style></head><body>
 <div id="tabs">
 <button id="solo" class="on" onclick="go('solo')">📺 SOLO</button>
@@ -31,7 +35,7 @@ function toggleMute(){
   muted=!muted;
   var b=document.getElementById('mute');
   b.textContent=muted?'🔇':'🔊';
-  b.style.background=muted?'#fee2e2':'#dcfce7';
+  b.className=muted?'off':'';
   applyMute();
 }
 setInterval(applyMute,1000);
