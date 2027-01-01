@@ -114,8 +114,10 @@ try{let su=await lire("Suivi");su.forEach(l=>{if(l[2]&&l[3])der[String(l[2]).tri
 DATA=af.filter(l=>l[0]&&String(l[0]).trim())
 .map(l=>{let nom=String(l[0]).trim();
 let statut=String(l[5]||"Non").replace("▼","").trim().toLowerCase();
-let ghayeb=statut.includes("oui"),attente=statut.includes("attente");
-let dest=ghayeb?"Absent":attente?"En attente":String(l[6]||"Absent").trim();
+let destBrute=String(l[6]||"Absent").trim();
+let ghayeb=statut.includes("oui")||destBrute=="Absent";
+let attente=!ghayeb&&(statut.includes("attente")||destBrute=="En attente");
+let dest=ghayeb?"Absent":attente?"En attente":destBrute;
 let st=ghayeb?"Absent":attente?"En attente":"Disponible";
 return{nom,dest,points:l[7]||0,code:ghayeb?"Ghayeb":attente?"Attente":dest,date:der[nom]?der[nom].date:"-",statut:st}});
 let now={};DATA.forEach(x=>{now[x.nom]=x.code;if(prev&&prev[x.nom]!==undefined&&prev[x.nom]!=x.code)queue.push([x.nom,x.code])});
