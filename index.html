@@ -6,8 +6,8 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
 html,body{margin:0;padding:0}
 body{height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#071426,#030812)}
-#tabs{display:flex;gap:10px;padding:10px 14px 6px;margin:0;background:#071426;flex:none}
-button{flex:1;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:8px 0;font-size:17px;font-weight:bold;letter-spacing:1px;cursor:pointer;color:#94a3b8;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));display:flex;align-items:center;justify-content:center;gap:10px}
+#tabs{display:flex;gap:0;padding:0;margin:0;background:#071426;flex:none}
+button{flex:1;border:1px solid rgba(255,255,255,.14);border-radius:0;padding:8px 0;font-size:17px;font-weight:bold;letter-spacing:1px;cursor:pointer;color:#94a3b8;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));display:flex;align-items:center;justify-content:center;gap:10px}
 button:active{transform:scale(.98)}
 button img{height:36px;width:auto;flex:none;display:block}
 #solo.on{color:#fff;border:2px solid #3b82f6;background:linear-gradient(135deg,rgba(59,130,246,.55),rgba(37,99,235,.25));box-shadow:inset 0 0 22px rgba(59,130,246,.55)}
@@ -15,21 +15,32 @@ button img{height:36px;width:auto;flex:none;display:block}
 #mute{flex:none;width:58px;font-size:21px;color:#fff;border:2px solid #f59e0b;background:linear-gradient(135deg,rgba(245,158,11,.5),rgba(234,88,12,.25))}
 #mute.off{border-color:#ef4444;background:linear-gradient(135deg,rgba(239,68,68,.5),rgba(153,27,27,.3))}
 iframe{display:block;flex:1;width:100%;border:none;margin:0;padding:0;background:#030812}
-@media(max-width:700px){button{font-size:15px;padding:7px 0;gap:7px}button img{height:30px}#mute{width:52px}#tabs{gap:8px;padding:8px 10px 5px}}
+@media(max-width:700px){button{font-size:15px;padding:7px 0;gap:7px}button img{height:30px}#mute{width:52px}}
 </style></head><body>
 <div id="tabs">
 <button id="solo" class="on" onclick="go('solo')"><img src="solo.png">SOLO</button>
 <button id="rem" onclick="go('remorque')"><img src="remorque.png">Remorque</button>
 <button id="mute" onclick="toggleMute()">🔊</button>
 </div>
-<iframe id="frame" src="solo/?v=3" allow="autoplay"></iframe>
+<iframe id="frame" src="solo/?v=4" allow="autoplay"></iframe>
 <script>
 var muted=false,frame=document.getElementById('frame');
 function go(p){
-  frame.src=p+'/?v=3';
+  frame.src=p+'/?v=4';
   document.getElementById('solo').className=p==='solo'?'on':'';
   document.getElementById('rem').className=p==='remorque'?'on':'';
 }
+function carre(){
+  try{
+    var d=frame.contentDocument;
+    if(!d||!d.head||d.getElementById('carre'))return;
+    var s=d.createElement('style');s.id='carre';
+    s.textContent='html,body{margin:0!important;padding:0!important}body>*{margin-left:0!important;margin-right:0!important;border-radius:0!important;width:100%!important;max-width:100%!important}';
+    d.head.appendChild(s);
+  }catch(e){}
+}
+frame.onload=carre;
+setInterval(carre,1000);
 function applyMute(){
   try{frame.contentDocument.querySelectorAll('audio,video').forEach(function(a){a.muted=muted;if(muted)a.pause();});}catch(e){}
 }
